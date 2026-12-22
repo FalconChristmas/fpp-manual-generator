@@ -37,7 +37,7 @@ video.
   Remember that the copy is plain text and a USB stick is not encrypted.
 
 Backups now also include plugins' JSON and XML configuration files, alongside
-their other settings.
+their other settings, and record the FPP version they were made with.
 
 > **Note:** This does **not** save media files such as sequences, music or
 > videos.
@@ -85,6 +85,12 @@ save to several locations.
 - **Backup Path** – for *Copy To*, defaults to this device's host name (change
   with care); for *Copy From*, lists the available backup directories.
 - **What to copy** – the items to include.
+- **Configuration** – this list appears on a restore when **Configuration** is ticked
+  above.
+  **Everything** puts back all of the configuration files as they were. Any other
+  choice restores only that area, such as the schedule or the channel outputs, in
+  the same way as a JSON restore. You can then also keep this player's **network
+  settings** and its **player/remote settings**.
 - **Delete extras** – on restore, delete any files on the device before restoring
   from the backup folder.
 

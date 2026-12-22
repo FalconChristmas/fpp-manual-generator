@@ -52,7 +52,11 @@ testing.png	testing.php	4500
 
 # ---- FPP Settings (one shot per tab, via hash) ----
 settings-playback.png	settings.php#settings-playback	4500
+# Shows whichever Media Backend the device is set to. The manual's settings-av.png
+# is the default (Simple) backend. settings-av-advanced.png is the same tab on a
+# device set to Advanced (Full PipeWire) - uncomment to re-shoot it on one.
 settings-av.png	settings.php#settings-av	4500
+# settings-av-advanced.png	settings.php#settings-av	4500
 settings-localization.png	settings.php#settings-localization	4000
 settings-ui.png	settings.php#settings-ui	4000
 settings-email.png	settings.php#settings-email	4000
@@ -61,7 +65,9 @@ settings-privacy.png	settings.php#settings-privacy	4000
 settings-output.png	settings.php#settings-output	4000
 settings-logging.png	settings.php#settings-logs	4000
 settings-services.png	settings.php#settings-services	4000
-settings-storage.png	settings.php#settings-storage	4000
+# Clipped above "Mounted USB Device Actions": since FPP 10.1 that section also
+# lists the SD card FPP runs from, with every open file on it (>20000px tall).
+settings-storage.png	settings.php#settings-storage	5000		735
 settings-system.png	settings.php#settings-system	4500
 # The Reset FPP Config dialog (Settings -> System -> Reset FPP Config).
 reset-config-modal.png	settings.php#settings-system	5500	ShowResetConfigPopup()	1150
@@ -86,6 +92,8 @@ sound-card-aliases.png	audio-card-aliases.php	5000
 filemanager.png	filemanager.php	4500
 # The Images tab. filemanager.php does not read location.hash on load, so the
 # tab is selected by clicking its link via js_after_load (as with networkconfig.php).
+# The Audio tab, showing Listen and Normalize.
+filemanager-audio.png	filemanager.php	4500	document.getElementById('tab-audio-tab').click()
 filemanager-images.png	filemanager.php	4500	document.getElementById('tab-images-tab').click()
 playlists.png	playlists.php	4500
 # The playlist entry dialog. ?playlist= must name a playlist that exists on this
@@ -109,7 +117,9 @@ recurring-tasks.png	recurringtasks.php	4500
 
 # ---- Input / Output Setup ----
 channel-inputs.png	channelinputs.php	4500
-channel-outputs.png	channeloutputs.php	5000
+# Fills in one example DDP row so the per-row controls (Ping / Open) are visible.
+# Nothing is saved: the row only exists in the browser until Save is clicked.
+channel-outputs.png	channeloutputs.php	5000	$('#txtUniverseCount').val(1);SetUniverseCount(0);$('#E131Enabled').prop('checked',true);$('.universeType').val(4).trigger('change');$('.txtDesc').val('Mega Tree');$('.txtIP').val('192.168.1.50').trigger('change');$('#outputOffWarning').hide()
 output-processors.png	outputprocessors.php	4500
 gpio-inputs.png	gpio.php	4500
 # The Configure GPIO Trigger dialog. Needs at least one trigger already defined
@@ -135,8 +145,11 @@ help.png	help.php	4000
 # needs a long settle for the spec to load and the reference to draw.
 api-explorer.png	api/	9000
 credits.png	credits.php	4000
-system-health.png	system-stats.php	5000
-troubleshooting.png	troubleshooting.php	4500
+# The checks run one after another; shoot too early and some still say Checking.
+system-health.png	system-stats.php	14000
+# Clipped to the tabs and command links: the output below them contains MAC
+# addresses, neighbouring Wi-Fi networks and other details of the local network.
+troubleshooting.png	troubleshooting.php	6000		500
 
 # ---- Cape-hardware screens (capture on a cape-enabled device) ----
 # Cape Info renders on any device with a cape/hat fitted.

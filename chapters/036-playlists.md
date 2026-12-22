@@ -75,7 +75,8 @@ it at a chosen position instead.
 The available types are:
 
 - **Sequence and Media** – the most common entry: an `.fseq` plus its associated
-  audio and/or video (with a **Video Out** option).
+  audio and/or video (with a **Video Out** option, which lists your displays,
+  Pixel Overlay models and xLights model groups).
 - **Branch** – change the playlist while it runs, branching to another position
   based on test conditions (e.g. lowering the volume at a certain time of day).
   Several test conditions and settings are available.
@@ -83,7 +84,8 @@ The available types are:
 - **FPP Command** – run any FPP Command as a playlist item (see [Command Presets](#command-presets)).
 - **Image** – display images through the HDMI port (a virtual "picture frame").
   Enter `/home/fpp/media/images` to use all images (played in random order), or an
-  individual file name; choose a transition, and add a **Pause** entry for how long
+  individual file name; choose a **Pixel Overlay Model** (or an xLights model group)
+  if you want it on your pixels; choose a transition, and add a **Pause** entry for how long
   each image shows.
 - **Media Only** – play media with no lights controlled (e.g. pictures on a matrix
   or TV).
@@ -102,7 +104,8 @@ Drag items to reorder them, including between sections. Hover over an item for
 **Edit** and **delete** options. Save the playlist when done; it is then available
 on the Status page and to the Scheduler. FPP checks every entry the way it will
 play it — files exist where FPP looks for them, sub‑playlists exist and are valid
-themselves (with loops and over‑deep nesting reported), and command entries name
+themselves (with loops and over‑deep nesting reported), the chosen **Video Out**
+exists on this device, and command entries name
 a command that still exists with arguments that point at real playlists, files or
 presets — and flags any entry with a problem.
 
@@ -110,6 +113,10 @@ presets — and flags any entry with a problem.
 > button, the FPP menu or any other link — an **Unsaved Changes** dialog offers
 > **Save**, **Discard Changes** or **Cancel**. Closing or reloading the browser
 > tab gets the browser's own "leave page?" warning instead.
+
+> **Note:** Back‑to‑back songs play with no gap in the sound between them, and the
+> display stays on between videos. If you want silence between songs, add a
+> **Pause** entry.
 
 ## Companion media
 

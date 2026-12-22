@@ -85,16 +85,9 @@ Configures general playback behaviour.
 The **Audio/Video** tab is substantially expanded in FPP 10, which uses a
 **PipeWire**‑based audio/video pipeline (with GStreamer) for flexible routing.
 
-![Settings — Audio/Video tab (PipeWire pipeline).](images/settings-av.png)
+![Settings — Audio/Video tab with the default Simple media backend.](images/settings-av.png)
 
 - **A/V Mode → Media Backend** – selects the media backend. **Simple Pipewire** is the default setting for most systems. **PipeWire (Advanced)** enables the full routing capabilities but is an advanced concept. See [PipeWire](#pipewire)
-- **Audio Output Device** – which device audio plays through: on‑board analogue
-  audio, a Raspberry Pi's HDMI output, or a USB sound card. FPP stores the choice
-  by the sound card's stable ALSA name rather than its index, so it survives cards
-  being probed in a different order (for example a USB device being added or
-  removed).
-- **Default Video Output Device** – where video plays by defaul
-  (Advanced)** enables the full routing capabilities below.
 - **Audio Output Device** – which device audio plays through: on‑board analogue
   audio, a Raspberry Pi's HDMI output, or a USB sound card. FPP stores the choice
   by the sound card's stable ALSA name rather than its index, so it survives cards
@@ -104,8 +97,8 @@ The **Audio/Video** tab is substantially expanded in FPP 10, which uses a
   system a video in a playlist can be shown on a Pixel Overlay model; on a
   Raspberry Pi it can also go to the HDMI or composite outputs.
 - **Audio Sample Rate** – the rate PipeWire's audio graph runs at. The **Default**
-  uses 44100 unless the selected sound card clocks at something else; 44100, 48000
-  and 96000 can be forced. The bit depth is not set here — FPP probes the card and
+  uses 44100 unless the selected sound card clocks at something else. The list
+  shows only the rates your sound card supports. The bit depth is not set here — FPP probes the card and
   uses the widest format that holds the rate. *(Advanced.)*
 - **Audio Period Size** – how many samples PipeWire hands the sound card at a time
   (the graph quantum), from 1024 up to 8192. Smaller values lower latency; larger
@@ -115,20 +108,9 @@ The **Audio/Video** tab is substantially expanded in FPP 10, which uses a
 > PipeWire Audio Groups settings instead — see [PipeWire Audio & Video
 > Pipeline](#pipewire)
 
-- **Force Audio Card ID** – override the card ID that FPP normally reads from the
-  sound card's `id` file. Occasionally that ID is wrong; setting it by hand can
-  clear the error *"Could not open audio device — ALSA: Couldn't open audio
-  device: Invalid argument"*. *(Experimental.)*
 - **Hardware Decoding** – use the hardware video decoder. Turning it off greatly
   increases CPU use but can give finer control over the video output.
   *(Advanced.)*
-- **Force HDMI Display** – force a Raspberry Pi to treat HDMI as the default
-  display. Sometimes needed when the display is not detected properly, or is not
-  powered on when the Pi boots. While this is on, the Pi's composite output cannot
-  be used.
-- **Force HDMI Resolution** (and **Force Port 2 HDMI Resolution** on a Pi with two
-  HDMI ports) – pin the output to a given resolution instead of whatever the
-  monitor reports at boot.
 - **General Audio** – master audio behaviour, including **Global Audio/Sequence
   Offset** (a fine sync trim in ms) and **Disable Volume Slider**. **Configure
   Sound Card Aliases** gives friendly names to audio devices.
@@ -170,7 +152,50 @@ The **Audio/Video** tab is substantially expanded in FPP 10, which uses a
   video‑to‑pixel mapping and serving a video output (with its audio) as an RTSP
   stream.
 
-> **Note:** Each of these buttons opens a dedicated configuration page with
+- **AES67 Sets the Audio Clock Rate** – runs the audio graph at AES67's 48 kHz even
+  when a sound card shares an output group with an AES67 send. The network stream
+  then needs no conversion, and the sound card converts instead. It helps most on a
+  cape whose sound card is fixed at 88.2 kHz. Leave it off for the best local
+  sound. Takes effect the next time you apply the Output Audio Groups.
+  *(Advanced.)*
+
+The PipeWire sections above appear only when **Media Backend** is set to
+**PipeWire (Advanced)**. (This picture is from an earlier release, so it does not show
+the AES67 clock setting or the **HDMI Display** section described below.)
+
+![Settings — Audio/Video tab with the Advanced (Full PipeWire) media backend.](images/settings-av-advanced.png)
+
+**HDMI Display** sub‑settings (Raspberry Pi and BeagleBone Black, with either media
+backend). All of them need a reboot:
+
+- **Force HDMI Display** – force a Raspberry Pi to treat HDMI as the default
+  display. Sometimes needed when the display is not detected properly, or is not
+  powered on when the Pi boots. While this is on, the Pi's composite output cannot
+  be used.
+- **Enable HDMI Display** *(BeagleBone Black)* – turns on the board's HDMI port.
+  Many GPIO pins are disabled while it is on, which stops most capes from working.
+  *(Advanced.)*
+- **Force HDMI Resolution** (and **Force Port 2 HDMI Resolution** on a Pi 4 or 5) –
+  pin the output to a given resolution instead of whatever the monitor reports at
+  boot. The list shows the modes your board can drive.
+- **Force HDMI Mode Timing** (and **Force Port 2 HDMI Mode Timing**) – how the
+  signal is timed when you force a resolution the display does not list itself, as
+  is common with LED wall senders above 60 Hz. *(Advanced.)*
+    - **Auto** – the default.
+    - **Standard VESA (CVT)** – try this first if a forced resolution gives no
+      picture.
+    - **CVT Reduced Blanking** – for a high refresh rate at a large resolution. Some
+      displays refuse it.
+
+> **Tip:** For an LED wall sender, choose a refresh rate that is a whole multiple of
+> your sequence's frame rate, such as 80 Hz for a 40 fps sequence. Scrolling text
+> and other movement then looks smoothest.
+
+> **Note:** Some projectors and displays report a screen shape that does not match
+> the mode they are running, and video may not play on them. FPP shows a banner
+> naming the **Force HDMI Resolution** value that fixes it.
+
+> **Note:** Each of the PipeWire buttons opens a dedicated configuration page with
 > substantial functionality of its own. The whole pipeline — sound card aliases,
 > audio output groups (delay/EQ per card), input mixing, the routing matrix, the
 > live pipeline graph, AES67, Opus RTP and VBAN audio streaming, video input/output
@@ -556,6 +581,11 @@ change the location FPP offers to copy all existing files across.
 - **Force Unmount** – unmount a USB device that is still mounted. If files are
   open on it, FPP lists the processes holding them so you can see what is in the
   way.
+
+> **Warning:** This list can also include the SD card FPP is running from — for
+> example `mmcblk0p1` mounted at `/boot/firmware` and `mmcblk0p2` mounted at `/`,
+> followed by a very long list of open files. Do **not** use **Force Unmount** on
+> those. Use it only on a USB device you plugged in.
 
 ## System {#settingsSystem}
 

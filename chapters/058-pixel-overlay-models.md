@@ -1,4 +1,4 @@
-# Pixel Overlay Models
+# Pixel Overlay Models {#pixel-overlay-models}
 
 **Pixel Overlay Models** let you manually manipulate a particular model in
 real time — via plugins, scripts, the API or MQTT — before its data is sent to the
@@ -78,7 +78,9 @@ overlay commands as models and submodels, but it renders across the whole group 
 a single canvas laid out by **real‑world position**: an effect sweeping across the
 group sweeps across it in *physical space* (the familiar xLights "moving across the
 group" look). This makes it easy to run one coherent effect across a symmetrical
-arrangement of props.
+arrangement of props. You can also choose a group on [Display
+Testing](#display-testing) and as the **Video Out** or image target of a playlist
+entry.
 
 > **Note:** Model groups render as RGB (an RGBW member's white channel is not
 > driven), and FPP provides a single sensible spatial layout rather than every

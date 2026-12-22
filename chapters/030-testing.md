@@ -26,6 +26,15 @@ The page has three tabs — **Channel Testing**, **Channel Fader** and
 **Model Testing** lets you pick a **Model Name** from your Pixel Overlay models
 instead of working in raw channels; the channel range is filled in for you.
 
+Or pick a **Group Name** to test an xLights **model group**. The list shows the
+groups on [Pixel Overlay Models](#pixel-overlay-models), which FPP Connect uploads
+from xLights. Only the group's own models light up: **Start** and **End** show the
+whole span the group covers, but the channels between its models stay off. RGBW
+models are tested as RGB, so their white stays off.
+
+> **Note:** A very large group may not fit in a MultiSync command. It is then tested
+> on this device only, and a note under **Group Name** says so.
+
 **Channel Testing** sets the range by hand:
 
 - **Channel Range** – **Start** and **End** channels. By default FPP loads this

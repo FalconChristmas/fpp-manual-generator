@@ -65,6 +65,10 @@ upload the configuration is the recommended method, as it avoids typing errors.
   **Disabled** sends at full line rate. A note beside it estimates the maximum
   frame rate your largest controller can be fed at that rate, and each output row
   has its own **Pacing** override.
+- **ArtSync** – broadcasts an ArtSync packet after each frame, so ArtNet controllers
+  that support it show the whole frame at the same moment. Leave it off if more than
+  one player (or xLights) sends ArtNet on the same network, because a controller can
+  react to another player's sync. It has no effect on E1.31 or DDP. *(Advanced.)*
 - **Outputs Count** – the number of output rows, typically one **per controller**
   (even when a controller uses several universes). Click **Set** to create the
   rows.
@@ -90,6 +94,13 @@ For each output row:
   universe (commonly 512 or 510 — keep it consistent across your show).
 - **Universe Priority** – priority for the E1.31 packets when more than one source
   targets a device.
+- **Ping / Open** – **Ping** checks that the controller answers on the network.
+  **Open** opens the controller's own web page in a new tab, through this FPP's
+  proxy if the controller is on the [Proxy Settings](#proxy-settings) list.
+
+> **Changed in FPP 10.6:** **ArtSync** is now **off** unless you turn it on. Earlier
+> releases always sent it with ArtNet. If your ArtNet controllers rely on it, tick
+> **ArtSync** after upgrading.
 
 > **Note:** If a paced controller needs more data per frame than its pacing rate
 > can carry, its frames arrive late or cut short and its lights stutter. FPP now
@@ -112,6 +123,7 @@ to the hat/cape or GPIO. Common controls:
 - **Testing** – output test patterns (stays active until turned off): **Port
   Number** (white pixels at the start of each string indicate its port), **Pixel
   Count by Port**, **Pixel Count by String**, and **Red/Green/Blue/White Fade**.
+  To test only some ports, tick them in the **Test** column (see below).
 - **Pixel Timing** – selects the timing group the ports run at. Changing it
   re‑offers each port's protocol list; a port set to a protocol the new group does
   not contain moves to that group's first protocol.
@@ -149,6 +161,12 @@ Per port:
   power draw.
 - **Gamma** – correction for the non‑linear way we perceive brightness, and to
   match pixels from different vendors.
+- **Test** – the last column. Tick the ports that **Testing** should light; the
+  others carry on showing whatever is playing. The box in the heading ticks or
+  clears every port. If you choose a pattern with nothing ticked, FPP ticks them
+  all. You can change the ticks while a test runs, which is a quick way to find
+  which prop is on which port. Ports need a **Pixel Count** to light, and the ticks
+  are not saved.
 
 ### Configuring the Virtual EEPROM
 
@@ -221,7 +239,8 @@ through them one tab at a time; the settings below apply per matrix.
   32×16, P5 = 64×32).
 - **Model Start Corner** – typically **Top Left** for xLights, **Bottom Left** for
   Vixen (match your sequencer).
-- **Panel Gamma** / **Brightness** – gamma correction and overall brightness.
+- **Panel Gamma** / **Brightness** – gamma correction and overall brightness. Brightness is a
+  percentage, for ColorLight as well as for capes.
 - **Panel Interleave** – for panels using non‑standard data transmission.
 - **Color Depth** – number of colours; reduce to minimise flicker on large sets
   (Hat/Cape only; ColorLight uses LEDVision for this).
@@ -237,6 +256,12 @@ through them one tab at a time; the settings below apply per matrix.
   profile is saved, in the output configuration, so it travels with a backup. FPP
   also lets the FM6373 family's output‑enable timing and register upload be tuned
   for panels that need it. *(Cape hardware only.)*
+  For **FM6353** and **ICND2153** panels you can only paste values: 4 or 5 register
+  words for each colour, in the form `R|G|B`, as shown by receiving‑card software
+  such as LEDVision.
+- **PWM GCLK Pulses** – FM6353 and ICND2153 panels on a BeagleBone cape only. Change
+  these if the panel shows only some of its rows, or none. **first row** and **each
+  row** both default to 138; leave them blank to keep that.
 - **Row addressing** – BeagleBone capes now support panels that use **ABC shift
   register** row addressing.
 

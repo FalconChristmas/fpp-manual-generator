@@ -248,6 +248,9 @@ There are three Wi‑Fi tethering modes:
 - **If no connection** *(default)* – FPP starts the **FPP** access point at boot
   only if it detects no network on any interface. (A device connected to an
   Ethernet port usually counts as a connection, so AP mode will not start.)
+  If your Wi‑Fi network was only late to start, FPP leaves the access point and
+  joins it once it appears. It checks about once a minute, and does not switch
+  while a phone or computer is connected to the access point.
 - **Enabled** – FPP always starts the access point at boot.
 - **Off** – the access point is never started.
 - 

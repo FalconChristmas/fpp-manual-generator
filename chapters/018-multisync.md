@@ -33,13 +33,14 @@ header colour, and the header fields/arrows to filter and sort. Columns include:
   when your network supports IP Multicast and IGMP Snooping; if it does not, or
   you get dropped/unreliable connections, set your remotes to **Unicast** and
   disable "Send MultiSync to all remotes via Multicast".
-- **Platform** – the SBC model and other information. As well as FPP systems,
+- **Platform** – the SBC model, any cape fitted, and other information. As well as FPP systems,
   discovery identifies many controllers by type — Falcon, WLED, Baldrick,
   SanDevices, AlphaPix, ESPixelStick and **Twinkly** among them — and learns a
   stable identity for each, so a controller keeps its row even if its address
   changes.
 - **Mode** – the FPP mode each device is running.
-- **Status** – the current status; if playing, the sequence name.
+- **Status** – the current status; if playing, the sequence name. A system that has
+  stopped answering shows **Unreachable** with the time it was **Last Seen**.
 - **Elapsed** – elapsed time of the playing sequence on player and remotes, or an
   indication that the device is bridging.
 - **Version** – the FPP branch, version and OS installed.
@@ -61,8 +62,14 @@ header colour, and the header fields/arrows to filter and sort. Columns include:
       – send via IP Multicast.
     - **Send MultiSync to all Remotes via Broadcast** *(Player)* – send via network
       broadcast; helpful on networks without IP Multicast / IGMP Snooping.
-    - **Send MultiSync to ALL KNOWN remotes via Unicast** This will send the MultySync packets
+    - **Send MultiSync to ALL KNOWN remotes via Unicast** This will send the MultiSync packets
       via unicast.
+    - **Limit ALL KNOWN Unicast to these subnets (CSV list)** – restricts the
+      option above to remotes on the networks you list, for example
+      `192.168.2.0/24`. Use it when FPP also discovers systems on a network you do
+      not want to send to. Leave it blank to send to every known remote. Remotes you
+      ticked individually, or listed under *Unicast Discovery IPs*, still get their
+      packets. *(Advanced.)*
     - **MultiSync Unicast Discovery IPs (CSV list)** – for instances/controllers
       not found by normal discovery. *(Advanced.)*
     - **HTTP Discovery IPs & subnets** – add devices on a different subnet so they

@@ -65,6 +65,12 @@ never as up to date. Updating a plugin also installs any new dependencies it
 needs, and an upgrade reloads the plugin inside FPPD rather than needing a
 restart.
 
+**Plugins that change FPP's own files.** Plugins are meant to stay in their own
+directory. If one edits FPP's files while installing or updating, FPP shows a
+warning naming it. To clear the warning, update FPP: the update sets the edits aside
+and saves a copy of them in the logs folder. The plugin may then stop working
+properly; if it does, report it to the plugin's author.
+
 > **Note:** In FPP 10 plugins can be loaded and unloaded while FPP is running, so
 > installing or removing one no longer always means restarting FPPD. FPP will tell
 > you when a restart *is* needed. After an FPPOS upgrade, FPP prompts you to

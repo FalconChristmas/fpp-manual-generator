@@ -89,6 +89,27 @@ The most visible and important changes since 9.x include:
 - **Guided first‑time setup** – a four‑step setup wizard (location, privacy,
   password, network) — see [Initial Configuration](#initial-configuration).
 
+### Added in FPP 10.4 to 10.6 {-}
+
+- **Normalize** – evens out the loudness of your songs and videos without changing
+  the files. It replaces **MP3Gain** — see [Normalizing loudness](#normalize).
+- **Smoother playback** – no gap in the sound between songs, and the display stays
+  on between videos.
+- **Model groups in more places** – test an xLights model group on [Display
+  Testing](#display-testing), or send a playlist's video or images to one.
+- **Testing chosen ports** – test only the pixel ports you tick, and open a
+  controller's web page straight from [Channel Outputs](#channel-outputs).
+- **ArtSync is off by default** *(10.6)* – if your ArtNet controllers rely on it, turn
+  it on after upgrading — see [Channel Outputs](#channel-outputs).
+- **Wi‑Fi recovery** – a player that fell back to its own access point rejoins your
+  Wi‑Fi when it returns — see [Tethering](#tethering).
+- **Scheduler warnings** – entries that will never run are flagged — see
+  [Scheduler](#scheduler).
+- **HDMI Display settings** – forced resolutions suited to each board, and a timing
+  choice for displays that show no picture — see [Audio/Video](#audio-video).
+- **Restoring one area** – a File Copy restore can bring back just the schedule, for
+  example — see [Backup and Restore](#backup-restore).
+
 Each of these areas is covered in detail in the relevant chapter.
 
 > **Note:** FPP 10 continues to be developed after release, so a very recent

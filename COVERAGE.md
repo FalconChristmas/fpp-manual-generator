@@ -9,6 +9,12 @@ that no longer exists · `—` n/a.
 
 Last audited: FPP `10.x-master-2840-gb08fe4a62` (Pi 5, 2026-10-20). Previous audit: `10.0-370e62ed7` (2026-08).
 
+Updated for FPP `10.6-1-ge80770217` (Pi 5, 2026-12-22): changes since the audit above
+were found by comparing screenshots and FPP's code history, and written up. This was
+not a full re-audit. Screenshots still to take: Pixel Strings and LED Panels (needs a
+cape), Settings → Audio/Video on the Advanced backend, Settings → Developer, and
+MultiSync with its remotes online.
+
 > Chapter numbers below were refreshed 2026-08-30 for the 3-digit chapter
 > restructuring (`chapters/` renumbered and several chapters split into smaller,
 > single-topic files). The Content Setup chapters that were split — Scripts,

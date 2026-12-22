@@ -38,6 +38,8 @@ lives. It is organised into three panels.
   and on I/O expanders, the chip/line numbers can change between boots, so they
   are not shown.) A trigger saved before a cape claimed its pin keeps that pin,
   marked *reserved*.
+  On a **PocketBeagle 2** the list also includes **BOOT**, the board's own BOOT
+  button, so you can trigger something without wiring a button.
 - **Enabled** – whether this trigger is active. Leave it unticked to keep a
   configuration without it firing.
 - **Description** – what the input is for, e.g. *Start button* or *Emergency

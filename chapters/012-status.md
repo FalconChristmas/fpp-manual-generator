@@ -64,7 +64,8 @@ status. You should remedy any abnormal conditions.**
        scheduled playlist starts.
     b. **Previous** – step to the previous playlist item.
     c. **Next** – step to the next playlist item.
-    d. **Stop Gracefully** – finish the current song, then stop.
+    d. **Stop Gracefully** – finish the current song, then stop. **Previous** and
+       **Next** still work while a playlist is stopping.
     e. **Stop After Loop** – stop when the end of the current playlist loop is
        reached.
     f. **Stop Now** – stop immediately.

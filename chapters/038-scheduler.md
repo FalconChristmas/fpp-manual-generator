@@ -74,6 +74,16 @@ page.
 > wrong — and a scheduled playlist that has problems of its own is flagged too.
 > The same command check runs on the Command Presets, GPIO Inputs and Recurring
 > Tasks pages. Flagged entries can still be saved.
+
+> **Note:** FPP also puts a **warning icon** (⚠) on entries that will never run:
+>
+> - the **End Date** is before the **Start Date**, or has already passed;
+> - the **Start Time** and **End Time** are the same. For an entry that runs all
+>   day, end it at midnight (24:00) instead.
+>
+> A playlist or sequence that has been deleted or renamed stays in its entry, marked
+> **(missing)**, so that saving does not lose it.
+
 - **Add** – create a new entry, then fill in its columns.
 
 ## Schedule entry fields
