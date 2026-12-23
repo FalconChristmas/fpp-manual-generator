@@ -21,7 +21,7 @@ buttons (Apply regenerates the pipeline and re‑links it).
 
 *Audio/Video → Configure Sound Card Aliases.*
 
-![Sound Card Aliases.](images/sound-card-aliases.png)
+![Sound Card Aliases.](images/soundCardAliases.png)
 
 Audio devices have long, cryptic system names (for example
 `usb-Creative_Technology_Ltd_Sound_Blaster_Play__3...`). This page lets you give
@@ -32,7 +32,7 @@ throughout the audio pages, making groups much easier to configure.
 
 *Audio/Video → Configure Output Audio Groups.*
 
-![PipeWire Audio Output Groups, with per‑card channel mapping, delay and parametric EQ.](images/pw-audio.png)
+![PipeWire Audio Output Groups, with per‑card channel mapping, delay and parametric EQ.](images/pipewireAudio.png)
 
 An **audio output group** is a virtual sink that plays the same audio through
 several sound cards at once. Click **Add Group**, name it, and add the sound cards
@@ -62,7 +62,7 @@ the per‑card delays.
 
 *Audio/Video → Configure Input Mixing.*
 
-![PipeWire Input Mixing — input groups and their sources.](images/pw-input-mixing.png)
+![PipeWire Input Mixing — input groups and their sources.](images/pipewireInputMixing.png)
 
 An **input group** (mix bus) gathers one or more audio **sources** and routes them
 to output groups. For each input group you set its name, whether it is **Enabled**,
@@ -76,7 +76,7 @@ view).
 
 *Audio/Video → Open Routing Matrix.*
 
-![The Routing Matrix — audio input×output grid with per‑path volume, input‑group EQ, and video routing.](images/pw-routing-matrix.png)
+![The Routing Matrix — audio input×output grid with per‑path volume, input‑group EQ, and video routing.](images/pipewireRoutingMatrix.png)
 
 The **Routing Matrix** is the single place to connect everything:
 
@@ -117,7 +117,7 @@ had made them on the corresponding settings page.
 
 *Audio/Video → Visualise Current Pipeline.*
 
-![The live PipeWire pipeline graph.](images/pw-graph.png)
+![The live PipeWire pipeline graph.](images/pipewireGraph.png)
 
 This page draws the **live PipeWire graph** — the media streams, combine sinks,
 filter chains (delay/EQ), sound cards and video nodes, and the links between them.
@@ -129,7 +129,7 @@ confirming that audio and video are flowing where you expect.
 *Audio/Video → Configure AES67 Instances.*
 
 ![AES67 Audio‑over‑IP configuration: the global PTP clock settings above a send and
-a receive instance.](images/aes67-config.png)
+a receive instance.](images/aes67.png)
 
 **AES67** streams uncompressed, PTP‑synchronised audio over the network as
 multicast RTP — the professional standard used by many consoles, DSPs and powered
@@ -231,7 +231,7 @@ are:
 
 *Audio/Video → Configure Opus RTP Instances.*
 
-![Opus RTP audio streaming configuration.](images/opus-rtp-config.png)
+![Opus RTP audio streaming configuration.](images/opusRtp.png)
 
 **Opus RTP** streams **compressed** (Opus‑encoded) audio over the network — far
 lower bandwidth than AES67 and tolerant of packet loss, which makes it the right
@@ -277,7 +277,7 @@ Each instance has:
 
 *Audio/Video → Configure VBAN Streams.*
 
-![VBAN audio streaming configuration.](images/vban-config.png)
+![VBAN audio streaming configuration.](images/vban.png)
 
 **VBAN** (VB‑Audio Network) carries uncompressed audio over UDP on your local
 network. It is the protocol spoken by **Voicemeeter**, VBAN Talkie and the other
@@ -329,7 +329,7 @@ matching packet arrives), **Not applied** or **Disabled**.
 
 *Audio/Video → Configure Video Output Groups.*
 
-![PipeWire Video Output Groups.](images/pw-video.png)
+![PipeWire Video Output Groups.](images/pipewireVideo.png)
 
 A **video output group** fans a single video stream out to several destinations at
 once. (The primary HDMI display is always driven directly by GStreamer for
@@ -366,7 +366,7 @@ between the source and output shapes.
 
 *Audio/Video → Configure RTSP Outputs.*
 
-![RTSP Video Outputs — the server settings and the streams it is serving.](images/rtsp-outputs.png)
+![RTSP Video Outputs — the server settings and the streams it is serving.](images/pipewireRtspOutputs.png)
 
 FPP can serve video, **with its audio**, as an **RTSP** stream that a player opens
 by URL — point VLC, ffplay, OBS or a video wall at it and it negotiates the rest.
@@ -393,7 +393,7 @@ page lists the streams currently being served, with their URLs.
 
 *Audio/Video → Configure Video Input Sources.*
 
-![PipeWire Video Input Sources.](images/pw-video-inputs.png)
+![PipeWire Video Input Sources.](images/pipewireVideoInputs.png)
 
 **Video input sources** are persistent video producers that video output groups can
 route from (they survive consumers connecting and disconnecting). Supported types

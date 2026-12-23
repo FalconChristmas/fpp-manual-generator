@@ -49,7 +49,7 @@ entry dialog. FPP 10 redesigned it: instead of one long list of fields, the
 options are grouped into labelled **sections**, and individual fields carry help
 tooltips — hover the **?** beside a field to read it.
 
-![Adding a playlist entry.](images/playlist-entry-modal.png)
+![Adding a playlist entry.](images/playlists-entryModal.png)
 
 Two options at the top make building a playlist quicker:
 

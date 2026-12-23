@@ -36,7 +36,7 @@ that a holiday entry lands on the right date. Open it from the **Calendar View**
 button on the Scheduler page, or from the **Preview** drop‑down on the Status
 page.
 
-![The Schedule Preview calendar.](images/schedule-calendar.png)
+![The Schedule Preview calendar.](images/scheduler-calendarModal.png)
 
 - Switch between **Month**, **Week**, **Day** and **List** views with the buttons
   at the top right, and move around with the **‹** / **›** arrows and **Today**.
@@ -61,7 +61,7 @@ page.
   configured **Locale**. They can then be picked by name in an entry's Start/End
   Date.
 
-  ![Editing user-defined holidays.](images/holiday-editor.png)
+  ![Editing user-defined holidays.](images/scheduler-holidaysModal.png)
 
   **+ Add Holiday** adds a row, where you give the holiday a **Display Name** (what
   you see in the date lists), a **Config Name** (the identifier FPP stores), and

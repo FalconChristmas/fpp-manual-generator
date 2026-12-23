@@ -12,7 +12,7 @@ You can use MultiSync on a wired setup too, to save network traffic, though the
 benefit there is usually small. For deeper background on layout and function, see
 [Networking → Overview](#networking-overview).
 
-![The MultiSync page listing discovered FPP systems.](images/multisync.png)
+![The MultiSync page listing discovered FPP systems.](images/multiSync.png)
 
 > **Note:** The MultiSync page appears differently depending on your UI Level and
 > the device's mode. It also shows the UI header colours for easy identification.

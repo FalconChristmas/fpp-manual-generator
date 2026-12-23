@@ -6,4 +6,4 @@ the variables/recurring‑tasks automation added in FPP 10. Its first entry is t
 **File Manager**, where sequences, audio, video and other show files are uploaded
 and organised.
 
-![Content Setup Navigation](images/nav-content-setup.png)
+![The Content Setup menu.](images/menu-contentSetup.png)

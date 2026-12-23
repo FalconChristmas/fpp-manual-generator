@@ -4,7 +4,7 @@ The **File Manager** is where you manage the personalized files on your FPP —
 uploading, downloading and, in some cases, editing them. Open **Content Setup →
 File Manager**. 
 
-![The File Manager.](images/filemanager.png)
+![The File Manager.](images/fileManager.png)
 
 > **Note:** The available options depend on the FPP mode (Player or Remote).
 
@@ -47,7 +47,7 @@ You can multi-select files using shift-click or cmd/ctrl-click.
 - **Images** – image files. This will also display a thumbnail of the image and animated gifs will be animated. Additional options include: 
   - **View** this will allow you to see the image with an option to view full size.
   
-![The File Manager-Images.](images/filemanager-images.png)
+![The File Manager-Images.](images/fileManager-images.png)
 
 - **Effects** – effect sequences (`.eseq`), Additional options include: 
   - **Sequence Info** shows a summary of the effect: format, length, frame rate and
@@ -105,7 +105,7 @@ Songs from different sources are often mastered at very different volumes.
 have to ride the volume control during a show. It replaces the **MP3Gain** button
 of earlier FPP 10 releases.
 
-![The File Manager's Audio tab, with the Normalize button.](images/filemanager-audio.png)
+![The File Manager's Audio tab, with the Normalize button.](images/fileManager-audio.png)
 
 FPP measures how loud each selected file is and stores a volume change for it,
 which it applies whenever that file plays. **The files themselves are never

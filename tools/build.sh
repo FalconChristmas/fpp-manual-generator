@@ -28,6 +28,9 @@ fi
 echo "Building manual from ${#CH[@]} chapters ->"
 printf '  %s\n' "${CH[@]##*/}"
 
+# Stop on badly named images or wrong-case references; missing ones only warn.
+python3 "$HERE/check-images.py" "$MANUAL_DIR"
+
 # If any screenshot annotations exist, bake them onto a mirror of images/ in
 # build/images/ and use that instead (raw images/ stays pristine). See
 # annotations/README.md. Falls back to images/ if the annotate step fails.

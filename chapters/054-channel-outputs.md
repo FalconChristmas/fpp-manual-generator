@@ -4,7 +4,7 @@ The **Channel Outputs** page configures how FPP outputs channel data to the
 controllers, hats and capes connected to it. Open **Input/Output Setup → Channel
 Outputs**. The available tabs depend on your SBC and any attached cape.
 
-![Channel Outputs — the E1.31 / ArtNet / DDP / KiNet tab.](images/channel-outputs.png)
+![Channel Outputs — the E1.31 / ArtNet / DDP / KiNet tab.](images/channelOutputs.png)
 
 Set up your outputs to match the controller connected to FPP and the settings in
 your sequencing software. The output types are:
@@ -196,6 +196,7 @@ output. Examples:
 > **rPi‑28D** is a special case — its third output is ws2801 over SPI, which DPI
 > cannot drive, so it maps to the 4‑output variant and that protocol is rewritten
 > to ws2811.
+
 - **RGB‑123 / PB‑16 / PocketScroller / Spixel** – various boards (Spixel drives 16
   strings of APA102/LPD6803/LPD8806 directly from the Pi GPIO).
 

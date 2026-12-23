@@ -5,7 +5,7 @@ motion sensor, a switch. Each input connects to a pin on the FPP's GPIO header o
 to an add‑on I/O board such as the PiFace. Open **Input/Output Setup → GPIO
 Inputs**.
 
-![The GPIO Input Triggers page.](images/gpio-inputs.png)
+![The GPIO Input Triggers page.](images/gpioInputs.png)
 
 Each configured pin is shown as a card listing, at a glance, whether it is
 enabled, which pin it uses, its description, its pull and debounce settings, and
@@ -25,7 +25,7 @@ store your changes.
 Adding or editing a trigger opens a dialog where all of a pin's configuration
 lives. It is organised into three panels.
 
-![Configuring a GPIO trigger.](images/gpio-edit-modal.png)
+![Configuring a GPIO trigger.](images/gpioInputs-editModal.png)
 
 ### Pin & General Settings
 

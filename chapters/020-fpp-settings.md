@@ -160,10 +160,9 @@ The **Audio/Video** tab is substantially expanded in FPP 10, which uses a
   *(Advanced.)*
 
 The PipeWire sections above appear only when **Media Backend** is set to
-**PipeWire (Advanced)**. (This picture is from an earlier release, so it does not show
-the AES67 clock setting or the **HDMI Display** section described below.)
+**PipeWire (Advanced)**.
 
-![Settings — Audio/Video tab with the Advanced (Full PipeWire) media backend.](images/settings-av-advanced.png)
+![Settings — Audio/Video tab with the Advanced (Full PipeWire) media backend.](images/settings-av-pipewire.png)
 
 **HDMI Display** sub‑settings (Raspberry Pi and BeagleBone Black, with either media
 backend). All of them need a reboot:
@@ -315,7 +314,7 @@ FPP has a few **system shortcuts** that work on every page:
 | **F8** | Open or close the [Diagnostic Report](#diagnostic-report) wizard — unless you assign a custom shortcut to F8. |
 | **Esc** | Close the Help or Diagnostic Report window. Cannot be changed. |
 
-![The Configure Key Bindings dialog.](images/keybindings-modal.png)
+![The Configure Key Bindings dialog.](images/settings-ui-keyBindingsModal.png)
 
 *(Advanced.)* **Configure Key Bindings** opens a dialog listing those system
 shortcuts and your own **custom shortcuts**, which also work on every page. For
@@ -431,7 +430,7 @@ records *that* you made the choice (a withdrawal is recorded just like a consent
 
 Global input/output settings *(Advanced UI Level or higher)*.
 
-![Settings — Input/Output tab.](images/settings-output.png)
+![Settings — Input/Output tab.](images/settings-inputOutput.png)
 
 **Input Control:**
 
@@ -652,7 +651,7 @@ separate Raspberry Pi and BeagleBone variants).
 **Reset FPP Config** opens a dialog where you choose exactly what to clear, rather
 than resetting everything blindly.
 
-![Choosing what to reset.](images/reset-config-modal.png)
+![Choosing what to reset.](images/settings-system-resetConfigModal.png)
 
 Three shortcut buttons set the tick boxes for you: **Everything** (everything
 below *except* network), **Common** (sequences, media and playlists), and

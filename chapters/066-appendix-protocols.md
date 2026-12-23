@@ -47,7 +47,7 @@ scripts, home‑automation platforms, or your own applications.
 New in FPP 10 is a built‑in, interactive **API explorer**. Open it from
 **Help → REST API**, or browse directly to `http://<fpp-host>/api/`.
 
-![The interactive API explorer (Help → REST API).](images/api-explorer.png)
+![The interactive API explorer (Help → REST API).](images/apiExplorer.png)
 
 The explorer is a live, browsable reference for every endpoint on *this* device:
 

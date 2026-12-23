@@ -3,7 +3,7 @@
 ## Player Status Page
 
 There are several sections on the Player Status page.
-![The Status page in Player mode.](images/Status-Playing.png)
+![The Status page in Player mode.](images/status-playing.png)
 
 ### Scheduler Status
 
@@ -12,7 +12,7 @@ that is playing.
 **Note: This screenshot is showing Abnormal Conditions and this is not a normal
 status. You should remedy any abnormal conditions.**
 
-![Scheduler Status in Player mode.](images/Status-Scheduler.png)
+![Scheduler Status in Player mode.](images/status-scheduler.png)
 
 1. **Current Playlist** – shows the currently playing playlist. If nothing is
    playing it shows **Idle**. If the playlist was started by hand it shows
@@ -47,7 +47,7 @@ status. You should remedy any abnormal conditions.**
 
 ### Player Status
 
-![Player Status in Player mode.](images/Status-Player.png)
+![Player Status in Player mode.](images/status-player.png)
 
 1. **Player Status** – lists the sequence/song currently playing. It also shows a
    "breadcrumb" when an inserted playlist is playing — for example when using
@@ -87,7 +87,7 @@ is shutting down gracefully (finishing the song, then stopping).
 This section shows the details of the currently selected/playing playlist (see the
 [Playlists](#playlists) chapter for more).
 
-![Player Status in Player mode.](images/Status-Playlist.png)
+![Player Status in Player mode.](images/status-playlist.png)
 
 1. **Lead In** – any Lead In items, with total items and per‑item durations. If there are
    no Lead In items, this section is not shown.
@@ -107,7 +107,7 @@ This section shows the details of the currently selected/playing playlist (see t
 When **FPP Mode** is set to **Remote**, the Status page instead reflects
 synchronisation with a player:
 
-![Player Status in Remote mode.](images/Status-Remote.png)
+![Player Status in Remote mode.](images/status-remote.png)
 
 1. **Abnormal Conditions** – as above, any conditions that need remedying.
 2. **Remote Status** – the Remote‑mode sync status: whether it is actively
@@ -138,7 +138,7 @@ If you have **Channel Inputs** enabled (see the [Channel Inputs](#channel-inputs
 has received input data, an additional panel appears in the lower part of the
 Status page 
 
-![Player Status Channel Inputs.](images/Status-ChannelInputs.png)
+![Player Status Channel Inputs.](images/status-channelInputs.png)
 
 It shows the configured universes / DDP data and packet statistics per row:
 **Universe**, **Start Address**, **Packets**, **Bytes** and **Errors**. 

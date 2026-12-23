@@ -6,7 +6,7 @@ when a controller does not support dimming. You can apply a processor to an
 absolute start channel or to one of your Pixel Overlay Models. Open **Input/Output
 Setup → Output Processors**.
 
-![The Output Processors page.](images/output-processors.png)
+![The Output Processors page.](images/outputProcessors.png)
 
 > **Note:** Output Processors are only available at the **Advanced** UI Level or
 > higher. They apply to all content (sequences, effects, bridge data) and are

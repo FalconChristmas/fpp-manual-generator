@@ -8,11 +8,11 @@ right pins and choosing between an external or internal pull resistor.
 Before making any connections, confirm the GPIO pinout of the SBC you are
 using, and always wire with the power disconnected.
 
-![Raspberry Pi 3 GPIO header pinout.](images/gpio-pinout-rpi3.png)
+![Raspberry Pi 3 GPIO header pinout.](images/gpioPinout-rpi3.png)
 
-![BeagleBone Black pinout diagram.](images/gpio-pinout-beaglebone-black.jpg)
+![BeagleBone Black pinout diagram.](images/gpioPinout-beagleboneBlack.jpg)
 
-![pocketBeagle GPIO header pinout.](images/gpio-pinout-pocketbeagle.png)
+![pocketBeagle GPIO header pinout.](images/gpioPinout-pocketBeagle.png)
 
 ## Pull‑up and pull‑down resistors
 
@@ -35,18 +35,18 @@ connections it makes.
 With the resistor wired to 3.3 V, the pin rests **high**; pressing the button
 pulls it to ground, producing a **falling** trigger.
 
-![Wiring an external resistor pulling GPIO14 high.](images/gpio-wiring-external-pullup.png)
+![Wiring an external resistor pulling GPIO14 high.](images/gpioWiring-externalPullUp.png)
 
-![Schematic: external resistor pulling the GPIO pin high.](images/gpio-schematic-external-pullup.png)
+![Schematic: external resistor pulling the GPIO pin high.](images/gpioSchematic-externalPullUp.png)
 
 ### External resistor, pulled low
 
 With the resistor wired to ground, the pin rests **low**; pressing the button
 connects it to 3.3 V, producing a **rising** trigger.
 
-![Wiring an external resistor pulling GPIO14 low.](images/gpio-wiring-external-pulldown.png)
+![Wiring an external resistor pulling GPIO14 low.](images/gpioWiring-externalPullDown.png)
 
-![Schematic: external resistor pulling the GPIO pin low.](images/gpio-schematic-external-pulldown.png)
+![Schematic: external resistor pulling the GPIO pin low.](images/gpioSchematic-externalPullDown.png)
 
 ### Internal resistor, pulled low
 
@@ -54,9 +54,9 @@ No external resistor is needed — enable the **Pull Down** option for this pin
 on the [GPIO Inputs](#gpio-inputs) page instead. The pin rests low, and
 pressing the button (wired to 3.3 V) produces a **rising** trigger.
 
-![Wiring for an internal pull-down resistor on GPIO14.](images/gpio-wiring-internal-pulldown.png)
+![Wiring for an internal pull-down resistor on GPIO14.](images/gpioWiring-internalPullDown.png)
 
-![Schematic: internal resistor pulling the GPIO pin low.](images/gpio-schematic-internal-pulldown.png)
+![Schematic: internal resistor pulling the GPIO pin low.](images/gpioSchematic-internalPullDown.png)
 
 ### Internal resistor, pulled high
 
@@ -64,9 +64,9 @@ Enable the **Pull Up** option for this pin on the
 [GPIO Inputs](#gpio-inputs) page. The pin rests high, and pressing the button
 (wired to ground) produces a **falling** trigger.
 
-![Wiring for an internal pull-up resistor on GPIO14.](images/gpio-wiring-internal-pullup.png)
+![Wiring for an internal pull-up resistor on GPIO14.](images/gpioWiring-internalPullUp.png)
 
-![Schematic: internal resistor pulling the GPIO pin high.](images/gpio-schematic-internal-pullup.png)
+![Schematic: internal resistor pulling the GPIO pin high.](images/gpioSchematic-internalPullUp.png)
 
 ## Switch types and trigger direction
 

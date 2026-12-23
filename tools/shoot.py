@@ -167,7 +167,10 @@ def main():
             # pixels from the top of a fixed-height viewport -- use it to frame a
             # centred modal or the top of a very tall page.
             clip_h = int(parts[4]) if len(parts) > 4 and parts[4].strip() else None
-            shots.append((out, path, settle, js, clip_h))
+            # optional 6th field: CSS selector. Crops the shot to the first match
+            # (plus a small margin), e.g. one panel without the page header/footer.
+            crop = parts[5].strip() if len(parts) > 5 and parts[5].strip() else None
+            shots.append((out, path, settle, js, clip_h, crop))
 
     proc, page_ws = start_chrome()
     try:
@@ -177,7 +180,7 @@ def main():
         page.call("Emulation.setDeviceMetricsOverride",
                   width=WIDTH, height=1000, deviceScaleFactor=1, mobile=False)
 
-        for out, path, settle, js, clip_h in shots:
+        for out, path, settle, js, clip_h, crop in shots:
             url = path if path.startswith("http") else base_url.rstrip("/") + "/" + path.lstrip("/")
             try:
                 # A fixed clip height gets its own viewport so centred modals frame
@@ -204,6 +207,18 @@ def main():
                     h = min(int(size["height"]), 20000)  # sanity cap
                     w = int(size.get("width", WIDTH)) or WIDTH
                 clip = {"x": 0, "y": 0, "width": w, "height": h, "scale": 1}
+                if crop:
+                    res = page.call("Runtime.evaluate", returnByValue=True, expression=(
+                        "(function(){var e=document.querySelector(" + json.dumps(crop) + ");"
+                        "if(!e)return null;var r=e.getBoundingClientRect(),m=12;"
+                        "return {x:Math.max(0,Math.floor(r.left+scrollX-m)),"
+                        "y:Math.max(0,Math.floor(r.top+scrollY-m)),"
+                        "width:Math.ceil(r.width+2*m),height:Math.ceil(r.height+2*m)}})()"))
+                    box = res.get("result", {}).get("value")
+                    if not box or box["height"] <= 24:
+                        raise RuntimeError(f"crop selector {crop!r} matched nothing visible")
+                    clip = dict(box, scale=1)
+                    w, h = box["width"], box["height"]
                 shot = page.call(
                     "Page.captureScreenshot",
                     format="png", captureBeyondViewport=True, clip=clip,

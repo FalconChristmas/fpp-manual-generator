@@ -54,10 +54,11 @@ the card first.
 
 - **Raspberry Pi Imager** — can download the FPP image for both Raspberry Pi and
   BeagleBone hardware directly, as part of the installation process.
-- **Balena Etcher** ([https://www.balena.io/etcher/](https://www.balena.io/etcher/)) — Windows, Mac and Linux.
 - **dotNet Disk Imager** ([https://sourceforge.net/projects/dotnetdiskimager/](https://sourceforge.net/projects/dotnetdiskimager/)) —
   a good option for Windows; it can also wipe the SD card, so you won't need a
   separate formatter.
+- **Balena Etcher** ([https://www.balena.io/etcher/](https://www.balena.io/etcher/)) — Windows, Mac and Linux.
+
 
 ### Getting the FPP software
 
@@ -102,11 +103,16 @@ part of the process — you do not need to download the file separately. (Steps
 below match Imager 1.8.5; other versions differ slightly.)
 
 1. Open Raspberry Pi Imager. Click **Choose OS** (do not use *Choose Device*).
+![Raspberry Pi Imager Choose OS.](images/rpiImager-chooseOS.png)
 2. Select **Other specific‑purpose OS**, then **FPP OS**.
+![Raspberry Pi Imager Other Specific Purpose OS.](images/rpiImager-chooseOtherSpecific.png)
 3. Choose the FPP version to image — the most current is recommended — matching
    your device (**Pi** or **BBB**).
+   ![Raspberry Pi Imager Choose FPP.](images/rpiImager-chooseFPP.png)
 4. Click **Choose Storage** and select your SD card, then click **Next**.
+![Raspberry Pi Imager Choose OS.](images/rpiImager-selectStorage.png)
 5. Click **Yes** to accept overwriting the card, and wait for the progress page.
+![Raspberry Pi Imager Choose OS.](images/rpiImager-eraseConfirm.png)
 
 > **Note:** If you are asked that the SD card is "not readable" and whether to
 > format it, **do not** select yes.
@@ -150,8 +156,9 @@ the device.** You access it from a web browser on another computer.
 
 Before you begin, decide how the device will ultimately connect to your network —
 Wi‑Fi, Ethernet, or (in a few cases) both — and make sure the appropriate
-connection or adapter is fitted first. You will also need to know your home
-router's IP address (commonly `192.168.0.1` or `192.168.1.1`, among others).
+connection or adapter is fitted first. If you are unsure, refer to
+[Networking Explained](#networking-explained).
+You will also need to know your home router's IP address (commonly `192.168.0.1` or `192.168.1.1`, among others).
 
 > **Important:** If your home router uses a subnet of `192.168.6.x`,
 > `192.168.7.x` or `192.168.8.x`, FPP will likely have communication problems —
@@ -163,8 +170,8 @@ There are three basic ways to install and configure FPP:
 
 - **USB Tethering** — probably the easiest method: connect your computer directly
   to the device with a USB cable. Only a few devices support USB Tethering: Raspberry Pi
-  Zero W, BeagleBone Black, PocketBeagle, BeagleBone Green, and BeagleBone Green
-  Gateway. (The PocketBeagle 2 does **not** support USB tethering.)
+  Zero W, BeagleBone Black, PocketBeagle, PocketBeagle 2, BeagleBone Green, and
+  BeagleBone Green Gateway.
 - **Network Connection** — connect the device to your **router** with an Ethernet
   cable **(not directly to your computer)**. Any Pi or BeagleBone with an Ethernet
   port or adapter can use this method.
@@ -185,7 +192,8 @@ There are three basic ways to install and configure FPP:
 > remove the cape before connecting the USB cable.
 
 > **Note:** Only a few devices support USB Tethering: Raspberry Pi Zero W, BeagleBone Black, 
-> PocketBeagle, BeagleBone Green, and BeagleBone Green Gateway. (The PocketBeagle 2 does not support USB tethering.)
+> PocketBeagle, PocketBeagle 2, BeagleBone Green, and BeagleBone Green Gateway.
+
 1. Make sure the SD card with the correct image is inserted.
 2. Fit any network adapters you will need for your final configuration.
 3. Connect one end of the USB cable to your computer. (Do **not** also connect a
@@ -222,6 +230,7 @@ There are three basic ways to install and configure FPP:
 Use this if your device supports Wi‑Fi tethering, or to make changes when the
 device cannot otherwise connect to your network (without re‑imaging). You need a
 computer with a wireless connection.
+
 > **Note:** Many USB Wi‑Fi adapters do **not** support Wi‑Fi tethering
 > (on‑board Wi‑Fi on Raspberry Pis usually does).
    
@@ -243,8 +252,6 @@ common or required settings in four steps. The step you are on is highlighted
 along the top; use **Next** and **Back** to move between them, and **Finish
 Setup** on the last step.
 
-![The Initial Setup wizard.](images/initial-setup.png)
-
 1. **Location** — **Holiday List** (which holidays the scheduler knows about),
    **Time Zone**, **Latitude / Longitude** (for sunrise/sunset scheduling), the
    **WIFI Regulatory Domain**, and the **Legal Jurisdiction** — which privacy
@@ -253,23 +260,34 @@ Setup** on the last step.
    location is taken from your browser instead. The jurisdiction must be
    answered before you can continue. See [FPP Settings →
    Localization](#localization).
+
+    ![Initial Setup — step 1, Location.](images/initialSetup-location.png)
+
 2. **Device** — **FPP Player Mode** (if unsure, leave it at **Player**; see [The
    Status Page → FPP Mode](#fpp-mode)), **Host Name** and **Host description** (a
    meaningful name for this device; see *Network → Host Settings*), **Installed
    Cape/Hat** (if your cape/hat has no EEPROM, define the Virtual EEPROM here; see
    [Pixel Port Licensing](#pixel-port-licensing)) and the **User Interface
    Level**.
+
+    ![Initial Setup — step 2, Device.](images/initialSetup-device.png)
+
 3. **Privacy** — the same Allow / Deny table as [FPP Settings →
    Privacy](#privacy): usage statistics, cape logos (and serial number), crash
    reports and how much they include, and an optional contact e‑mail. Each row
    says what is sent and to whom. Depending on the jurisdiction you chose, the
    rows start either pre‑filled or unanswered — in regions that require a device
    to ask first, you must answer every row before continuing.
+
+    ![Initial Setup — step 3, Privacy.](images/initialSetup-privacy.png)
+
 4. **Security** — the **UI Password** (the recommended choice is **No Password**;
    see [FPP Settings → UI](#ui)) and **OS Password** used for SSH (the recommended
    choice is **falcon (Default)**; see [FPP Settings →
    System](#settingsSystem)). At an Advanced UI level you can also add **SSH
    Keys** here.
+
+    ![Initial Setup — step 4, Security.](images/initialSetup-security.png)
 
 The wizard also offers **Restore from Backup** to **restore a previous configuration**, which
 saves time in setting a replacement or rebuilt device up from scratch. As well as
@@ -304,11 +322,11 @@ better option.
 > recommended for their better range. To configure Wi‑Fi with no adapter fitted,
 > see [Network → Interface Settings](#interface-settings).
 
-![The Network Configuration page.](images/network-interface-settings-eth0.png)
+![The Network Configuration page.](images/network-interface-eth0.png)
 
 1. Click the **wlan0** interface (the wireless interface).
    
-![Wlan0 Settings](images/Wlan0Initial.png)
+![The Interface Settings tab with wlan0 selected.](images/network-interface-wlan0Static.png)
 
 2. Enter your **WPA SSID** exactly as configured in your router (including
    capitalization); you can usually pick it from the available networks.
@@ -329,7 +347,9 @@ better option.
 *(Skip to Finishing up if you do not need Ethernet.)*
 
 1. Click the **eth0** interface (the wired interface).
-   ![Eth0 Settings](images/Eth0Initial.png)
+
+    ![The Interface Settings tab with eth0 selected.](images/network-interface-eth0Static.png)
+
 2. Select your **interface mode** (Static or DHCP)
 
    > **Note:** With DHCP, a correctly configured **host name** and **DNS server**
@@ -341,7 +361,9 @@ better option.
 
 ### Finishing up
 1. Click on the Global Network settings button on the top of the page
-![GlobalNetwork](images/GlobalNetwork.png)
+
+    ![The Global Network Settings tab.](images/network-global-manualDns.png)
+
 2. **Host Name** Change the Host name if you need to.
 3. **Default Gateway** — usually the IP address of your home/show router; it is often
    filled in automatically, but check it. Click on **Update Gateway**.If you are using DHCP, leave it blank.

@@ -58,6 +58,7 @@ tools/
   update_toc_and_export_pdf.py  Drives LibreOffice over its UNO API to
                     recalculate the .docx's table of contents before PDF
                     export; invoked by build.sh
+  check-images.py   Checks image names and references before each build
   annotate.py       Bakes annotations/ onto images/ at build time (Pillow)
   shoot.py          Headless-Chromium screenshot driver (Chrome DevTools
                     Protocol; Python standard library only)
@@ -89,7 +90,7 @@ remote):
 ```bash
 ./capture.sh                      # captures from http://localhost
 ./capture.sh http://192.168.1.50  # ...or a remote FPP
-./capture.sh --only network.png   # ...or just one (or a few) shots, by name
+./capture.sh --only multiSync.png   # ...or just one (or a few) shots, by name
 ./generate.sh                     # rebuild with the new images
 ```
 
@@ -103,6 +104,19 @@ built-in search (in the style of the xLights manual), using
 ./generate-web.sh          # build the static site into web/site/
 ./generate-web.sh serve    # live preview at http://localhost:8000
 ```
+
+Both commands run entirely on your machine; neither one publishes anything.
+
+- **`./generate-web.sh`** writes the finished site to `web/site/` and exits. Use it
+  to check that the build works, or to get a copy to host yourself.
+- **`./generate-web.sh serve`** runs a temporary preview until you press `Ctrl+C`.
+  Use it while reviewing or editing. It does not update `web/site/`. The preview
+  is built from a staged copy of the chapters, so it does not pick up edits made in
+  `chapters/` while it is running: stop it and run the command again to see them.
+
+The public site is built separately by GitHub when you push to `main` (see
+[Publishing to GitHub Pages](#publishing-to-github-pages)). Your local `web/site/`
+is git-ignored and is never uploaded.
 
 `web/site/` is a self-contained folder of static HTML — host it on any web server,
 GitHub Pages, Netlify, etc., or open `web/site/index.html` locally. It needs only
@@ -190,6 +204,9 @@ for the regular build:
   string sort, not numeric), so the 3-digit, zero-padded prefixes (`000-`, `002-`,
   `100-` …) set the book order — leave gaps so new chapters can be inserted without
   renumbering everything else.
+- Name images `page[-part][-detail].png` (e.g. `settings-av.png`,
+  `playlists-entryModal.png`); the full rules are under *Image names* in
+  [`CLAUDE.md`](CLAUDE.md), and the build stops on a name that breaks them.
 - Reference images as `images/<name>.png`; the build adds `images/` to Pandoc's
   resource path.
 - Each chapter file should have a single top-level `#` heading (its chapter
@@ -276,7 +293,7 @@ formatter, and these default shortcuts:
 `tools/shotlist.txt` lists every page to capture. Each line is tab‑separated:
 
 ```
-outfile.png <TAB> path_or_url <TAB> settle_ms [ <TAB> js_after_load [ <TAB> clip_height_px ] ]
+outfile.png <TAB> path_or_url <TAB> settle_ms [ <TAB> js_after_load [ <TAB> clip_height_px [ <TAB> crop_selector ] ] ]
 ```
 
 - **settings tabs** are captured with a `#hash` so the page's onload JavaScript
@@ -286,6 +303,9 @@ outfile.png <TAB> path_or_url <TAB> settle_ms [ <TAB> js_after_load [ <TAB> clip
 - an optional **`clip_height_px`** captures just that many pixels from the top of a
   fixed‑height viewport — used to frame a centred modal or the top of a very tall
   page.
+- an optional **`crop_selector`** (CSS) crops the shot to one element, leaving out the
+  page header and footer — e.g. `.pageContent` for the main panel. Leave
+  `clip_height_px` empty (two tabs in a row) if you only need the crop.
 
 ### Capturing a tab
 
@@ -301,13 +321,13 @@ clicked with JavaScript. Check whether the page reads `location.hash` (as
 - **Click-driven tab** (e.g. `networkconfig.php`, `filemanager.php`) — put the JS
   that clicks the tab's link in the `js_after_load` column:
   ```
-  filemanager-images.png	filemanager.php	4500	document.getElementById('tab-images-tab').click()
+  fileManager-images.png	filemanager.php	4500	document.getElementById('tab-images-tab').click()
   ```
 
 Either way, add the line to `tools/shotlist.txt` and capture just that shot with:
 
 ```bash
-./capture.sh --only filemanager-images.png
+./capture.sh --only fileManager-images.png
 ```
 
 ### Capturing a modal
@@ -317,13 +337,13 @@ page already defines, or a jQuery `.click()` on the button that opens it — plu
 `clip_height_px` to frame it tightly instead of the whole page:
 
 ```
-command-editor-modal.png	commandPresets.php	6000	ShowCommandEditor('demo',{command:'Start Playlist'},function(){})	1150
+global-commandEditorModal.png	commandPresets.php	6000	ShowCommandEditor('demo',{command:'Start Playlist'},function(){})	1150
 ```
 
 Then capture just that shot the same way:
 
 ```bash
-./capture.sh --only command-editor-modal.png
+./capture.sh --only global-commandEditorModal.png
 ```
 
 By default `./capture.sh` (re)captures *every* line in the shotlist. To touch up
@@ -333,11 +353,11 @@ output image name *or* the page it's captured from (whichever you actually know
 at the time), resolved by `tools/filter_shotlist.py`:
 
 ```bash
-./capture.sh --only network.png                       # by output image name
-./capture.sh --only networkconfig.php                  # by page (same shot either way)
+./capture.sh --only network-interface-eth0.png        # by output image name
+./capture.sh --only networkconfig.php                  # by page (every shot of that page)
 ./capture.sh --only settings.php                       # by page's base, no #tab --
                                                          # captures every settings.php#... tab at once
-./capture.sh --only network.png,multisync.png http://192.168.1.50  # multiple tokens, remote FPP
+./capture.sh --only network-global.png,multiSync.png http://192.168.1.50  # multiple tokens, remote FPP
 ```
 
 A page can have more than one shotlist entry (a plain shot plus one or more

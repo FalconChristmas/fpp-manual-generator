@@ -6,7 +6,7 @@ used directly in playlists and on GPIO inputs, you no longer *need* to create a
 preset first — but if you will use the same command in more than one place, a
 preset makes it easier to reuse. Open **Status/Control → Command Presets**.
 
-![The Command Presets page.](images/command-presets.png)
+![The Command Presets page.](images/commandPresets.png)
 
 ## How presets are triggered
 
@@ -136,7 +136,7 @@ FPP has some built-in commands that are triggered by system events. These comman
 Wherever FPP lets you choose a command — a preset, a playlist entry, a GPIO
 trigger, a scheduler entry — it opens the same **FPP Command Editor** dialog.
 
-![The FPP Command Editor, with the *Start Playlist* command selected.](images/command-editor-modal.png)
+![The FPP Command Editor, with the *Start Playlist* command selected.](images/global-commandEditorModal.png)
 
 Pick the **Command** at the top and the dialog rebuilds itself to show just that
 command's arguments — in the example above, *Start Playlist* offers **Playlist
@@ -153,7 +153,7 @@ Hover the **?** beside any argument for help on what it expects.
 > **Tip:** The bottom bar's **Run FPP Command** button opens a cut‑down version of
 > this dialog on any page, for firing a command by hand.
 
-![The Run FPP Command popup.](images/run-command-popup.png)
+![The Run FPP Command popup.](images/global-runCommandModal.png)
 
 > Choose a **Command** and the same argument fields appear beneath it. **Run Now**
 > runs it and leaves the popup open, **Run and Close** runs it and closes.

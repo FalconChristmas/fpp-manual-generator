@@ -111,19 +111,19 @@ are also screenshotted.
 
 | Dialog | Opened from | Chapter | Shot |
 |---|---|---|---|
-| Configure / Edit GPIO Trigger | GPIO Inputs → Add / Edit | 060 | `gpio-edit-modal.png` |
-| FPP Command Editor | anywhere a command is chosen | 026 | `command-editor-modal.png` |
-| Run FPP Command | bottom bar, every page | 026 | `run-command-popup.png` |
-| Playlist entry (New / Edit Entry) | Playlists → Add a Sequence/Entry | 036 | `playlist-entry-modal.png` |
-| Reset FPP Config | Settings → System | 020 | `reset-config-modal.png` |
-| Configure Key Bindings | Settings → UI | 020 | `keybindings-modal.png` |
-| Diagnostic Report | F8 / Get Help / Troubleshooting / File Manager → Logs | 064 | `diagnostic-report-modal.png` |
+| Configure / Edit GPIO Trigger | GPIO Inputs → Add / Edit | 060 | `gpioInputs-editModal.png` |
+| FPP Command Editor | anywhere a command is chosen | 026 | `global-commandEditorModal.png` |
+| Run FPP Command | bottom bar, every page | 026 | `global-runCommandModal.png` |
+| Playlist entry (New / Edit Entry) | Playlists → Add a Sequence/Entry | 036 | `playlists-entryModal.png` |
+| Reset FPP Config | Settings → System | 020 | `settings-system-resetConfigModal.png` |
+| Configure Key Bindings | Settings → UI | 020 | `settings-ui-keyBindingsModal.png` |
+| Diagnostic Report | F8 / Get Help / Troubleshooting / File Manager → Logs | 064 | `global-diagnosticReportModal.png` |
 | Unsaved Changes (playlist editor) | leaving the playlist editor | 036 | described in text |
 | Plugin privacy disclosure / install note | Plugins → a card or Install | 042 | described in text |
-| Edit User-Defined Holidays | Scheduler → Edit Holidays | 038 | `holiday-editor.png` |
-| Start Effect | Effects → Start | 028 | `start-effect-modal.png` |
-| Schedule Preview: Calendar View | Scheduler / Status → Preview | 038 | `schedule-calendar.png` |
-| Overlay model / submodel preview | Pixel Overlay Models | 058 | `pov-*-preview.png` |
+| Edit User-Defined Holidays | Scheduler → Edit Holidays | 038 | `scheduler-holidaysModal.png` |
+| Start Effect | Effects → Start | 028 | `effects-startModal.png` |
+| Schedule Preview: Calendar View | Scheduler / Status → Preview | 038 | `scheduler-calendarModal.png` |
+| Overlay model / submodel preview | Pixel Overlay Models | 058 | `pixelOverlayModels-*Modal.png` |
 | Add New Interface, Create Persistent Names | Network → Interface Settings | 016 | described in text |
 | Sequence Info / Video Info | File Manager → Sequences / Video | 034 | described in text |
 | Plugin detail | Plugins → a plugin card | 042 | described in text |

@@ -6,18 +6,18 @@ devices that need them. It can also configure most of the settings in FPP for
 your port outputs. You can upload to one, all, or selected FPP devices in a
 single step, which greatly simplifies keeping show data up to date.
 
-![FPP Connect in xLights' Tools menu (Windows).](images/fpp-connect-windows.png)
+![FPP Connect in xLights' Tools menu (Windows).](images/fppConnect-windows.png)
 
-![FPP Connect in xLights' Tools menu (Mac).](images/fpp-connect-mac.png)
+![FPP Connect in xLights' Tools menu (Mac).](images/fppConnect-mac.png)
 
 Once opened, FPP Connect discovers all of the FPP devices on your network.
 
-![The FPP Connect upload list, showing discovered FPP devices.](images/fpp-connect-upload.png)
+![The FPP Connect upload list, showing discovered FPP devices.](images/fppConnect-upload.png)
 
 If one of your FPP devices does not show up in the list, add it manually with
 **Add FPP** and enter its address.
 
-![The Add FPP Instance dialog.](images/fpp-connect-add-fpp.png)
+![The Add FPP Instance dialog.](images/fppConnect-addFppModal.png)
 
 > **Note:** A device often fails to be discovered because another device
 > shares the same Host Name (e.g. both left at the default `FPP`), or because

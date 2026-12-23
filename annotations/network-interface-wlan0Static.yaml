@@ -1,0 +1,3 @@
+# Redact the real network name in the "Available Networks" message.
+annotations:
+  - {type: blur, at: [532, 374, 639, 397], radius: 10}

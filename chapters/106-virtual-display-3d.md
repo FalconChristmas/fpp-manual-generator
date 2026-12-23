@@ -7,7 +7,7 @@ in real time, so you can preview a running sequence from any angle without any
 lights connected. It is ideal for testing at your desk, for demonstrating a show,
 or for driving a dedicated on‑screen display.
 
-![The 3D Virtual Display showing a running sequence in true 3D space.](images/virtual-display-3d.png)
+![The 3D Virtual Display showing a running sequence in true 3D space.](images/virtualDisplay3d.png)
 
 ## 2D vs. 3D virtual display
 

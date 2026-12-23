@@ -5,7 +5,7 @@ the controllers connected to FPP, and other input/output settings. The **Channel
 Inputs** page identifies incoming data this FPP should "listen to" — turning FPP
 into a **bridge**. Open **Input/Output Setup → Channel Inputs**.
 
-![The Channel Inputs page.](images/channel-inputs.png)
+![The Channel Inputs page.](images/channelInputs.png)
 
 Configuring inputs lets you control your lights/props directly from **xLights**,
 **xSchedule** or other software, and is useful for testing from xLights. If you

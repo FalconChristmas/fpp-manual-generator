@@ -71,7 +71,7 @@ reports it; the version in the header refreshes by itself.
 If a cape/hat is installed, **Help → Cape Info** shows information about it and
 lets you upgrade or sign the EEPROM.
 
-![The Cape Info page.](images/cape-info.png)
+![The Cape Info page.](images/capeInfo.png)
 
 The page has four tabs:
 
@@ -138,7 +138,7 @@ useful, **Donate to FPP** links to support the developers.
 The **System Health Check** (**Help → System Health Check**) is a consolidated
 dashboard, new in FPP 10, that checks the device and surfaces anything wrong.
 
-![The System Health Check (Health and Status) page.](images/system-health.png)
+![The System Health Check (Health and Status) page.](images/systemHealth.png)
 
 A **System Health** panel runs checks and summarises them as **Passed / Warnings /
 Issues**, including: **FPPD Daemon** and **FPPD Warnings**; **Unique Hostname** and
@@ -237,7 +237,7 @@ press **F8** on any page — or use the **Diagnostic Report** button on the Get 
 page, at the top right of Troubleshooting Commands, or on File Manager → Logs. The
 Diagnostic Report replaces the older *Download Support Bundle* / logs‑zip buttons.
 
-![The Diagnostic Report wizard.](images/diagnostic-report-modal.png)
+![The Diagnostic Report wizard.](images/global-diagnosticReportModal.png)
 
 The wizard has three steps, shown as buttons across the top (a finished step gets
 a green tick and can be revisited); the green button at the bottom moves you on:

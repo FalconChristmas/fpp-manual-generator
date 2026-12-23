@@ -91,6 +91,11 @@ sidecars skips the step and needs neither. `annotations/` is the source of truth
   for sections.
 - Reference images as `images/<name>.png`. If you add a new screenshot, also add a
   capture line to `tools/shotlist.txt` so it can be (re)captured from a live FPP.
+- Name images by the *Image names* rules below; both builds stop on a bad name.
+- Capture screenshots with FPP set to the **Advanced** UI level, so one shot per page
+  covers both levels (Advanced settings carry their own icon). Only add a second
+  shot of a page when a setting changes what it shows, e.g. `settings-av` (Simple
+  media backend) and `settings-av-pipewire` (Advanced backend).
 - Match the surrounding prose style: user-focused (web UI), with `> **Note:**` /
   `> **Tip:**` blockquotes for asides.
 - The web edition's sidebar uses an explicit `nav:` in `mkdocs.yml`, grouped to
@@ -98,3 +103,24 @@ sidecars skips the step and needs neither. `annotations/` is the source of truth
   Help) so related pages show up indented under their menu. A new chapter must be
   added to that `nav:` list (under the matching menu, or top-level for front-/
   back-matter) — unlike the `.docx` build, MkDocs will not pick it up on its own.
+
+## Image names
+
+`page[-part][-detail].png` — for example `scheduler`, `settings-av`,
+`network-interface-wlan0`, `playlists-entryModal`.
+
+- Hyphens only separate levels (three at most). Each level is one camelCase word
+  starting in lowercase.
+- `page` is the FPP page as its menu names it, not the manual chapter.
+- `part` is a tab or section of that page. A dialog ends in `Modal`; a tab or section
+  does not.
+- `detail` is a sub-tab, a variation, or a dialog opened from a tab
+  (`settings-ui-keyBindingsModal`).
+- Images not tied to one FPP page use a fixed prefix: `menu-` (open menus), `global-`
+  (dialogs available from many pages), `rpiImager-`, `fppConnect-`, `gpioPinout-`,
+  `gpioWiring-`, `gpioSchematic-`, `router-`.
+- Names are case-sensitive on the web server, and no two may differ only by case.
+
+`tools/check-images.py` enforces this in both builds. When renaming an image, also
+update its chapter references, its `tools/shotlist.txt` line, its `annotations/`
+sidecar, and any mention in `README.md`, `COVERAGE.md` or `OUTLINE.md`.

@@ -14,7 +14,7 @@ change described below.
 category and install them for you. In FPP 10 that in‑app browser has been
 **deprecated**, and the page now shows only a notice explaining the change.
 
-![The Script Repository page in FPP 10.](images/scriptbrowser.png)
+![The Script Repository page in FPP 10.](images/scriptBrowser.png)
 
 Scripts contributed to the FPP‑sanctioned `fpp-scripts` repository over the years
 were often never revisited or updated for later FPP versions, and most of what

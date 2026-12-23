@@ -11,12 +11,12 @@ network cables, wiring, and so on).
 **Required items:**
 
 - A supported Raspberry Pi.
-- A micro‑SD memory card: 4 GB minimum, Class 10 or better, A1 recommended. 16 GB
+- A micro‑SD memory card: 8 GB minimum, Class 10 or better, A1 recommended. 16 GB
   or larger is recommended. (Samsung Evo Select and SanDisk Ultra are
   recommended.)
 
-  > **Note:** Some SanDisk High Endurance U3 cards have been reported as
-  > incompatible with recent FPP/OS versions.
+> **Note:** Some SanDisk High Endurance U3 cards have been reported as
+> incompatible with recent FPP/OS versions.
 
 - A power supply for the Pi:
     - 5 V DC 2.0 A micro‑USB for the Pi Zero and Pi 2 series
@@ -57,7 +57,7 @@ PocketBeagle 2. The BeagleBone Green Wireless cannot be used with capes.
 - A network cable (if connecting via Ethernet, or to use the Network
   Configuration process).
 - A USB cable — for the USB‑tether install method you need a USB‑to‑mini‑USB
-  cable (micro‑USB for a PocketBeagle or BeagleBone Green). USB tethering is
-  probably the easiest install method for BeagleBone‑based devices.
+  cable (micro‑USB for a PocketBeagle or BeagleBone Green, USB‑C for a PocketBeagle 2).
+  USB tethering is probably the easiest install method for BeagleBone‑based devices.
 - An Octoscroller‑type cape if connecting the BB to P10/P5 panels.
 - Another cape, if you are using one.

@@ -7,7 +7,7 @@ alongside the related [Variables](#variables) page.
 
 Open **Content Setup → Recurring Tasks**.
 
-![The Recurring Tasks page.](images/recurring-tasks.png)
+![The Recurring Tasks page.](images/recurringTasks.png)
 
 The point is to fetch data **ahead of time**, so it is already sitting in a
 variable when something time‑critical needs it. A slow URL fetch or script run

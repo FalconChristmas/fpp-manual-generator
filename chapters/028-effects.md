@@ -14,7 +14,7 @@ right show what is currently playing, so you can stop them again.
 
 Clicking **Start** opens a small dialog with the options for that effect:
 
-![Starting an effect.](images/start-effect-modal.png)
+![Starting an effect.](images/effects-startModal.png)
 
 - **Loop Effect** – repeat the effect until it is stopped, instead of playing once.
 - **Run in Background** – let the effect keep running underneath a playlist, so it

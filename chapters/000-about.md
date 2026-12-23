@@ -1,13 +1,15 @@
 # About This Manual {-}
 
-This manual covers **Falcon Player (FPP) version 10**. FPP 10 introduces a
+This manual covers **Falcon Player (FPP) version 10.6**. FPP 10 introduced a
 significant number of changes over the 9.x series, including a refreshed user
 interface, a reorganized Settings page, a new audio/video pipeline based on
 PipeWire and GStreamer, and expanded MultiSync and health‑monitoring features.
+There were also some significant changes in the User Interface since version 10.0
+was released, so if you are not on version 10.6, the screenshots could be a bit different.
 
 If you need a manual for an older version, see the [Falcon Christmas.github repository](https://github.com/FalconChristmas/FalconChristmas.github.io).
 
-The screenshots in this manual were taken from a running FPP 10 system. Your
+The screenshots in this manual were taken from a running FPP 10.6 system. Your
 screens may differ slightly depending on your hardware platform (Raspberry Pi,
 BeagleBone, or a generic Linux/Docker host), the capes or hats you have
 installed, and your **UI Level** setting (see the [FPP Settings → UI](#ui) section).
@@ -28,7 +30,7 @@ The most visible and important changes since 9.x include:
 - **Redesigned UI** – a new top navigation bar grouped into *Status/Control*,
   *Content Setup*, *Input/Output Setup*, and *Help*, with a persistent header
   showing host name, player state, CPU temperature, IP addresses and time.
-- **Reorganised FPP Settings** – settings are now split across clearly labelled
+- **Reorganized FPP Settings** – settings are now split across clearly labelled
   tabs (Playback, Audio/Video, Localization, UI, Email, MQTT, Privacy,
   Input/Output, Logging, Services, Storage, System, Developer). Each setting is
   tagged with a *UI Level* marker so you can choose how much detail to see.
@@ -42,7 +44,7 @@ The most visible and important changes since 9.x include:
   overlay commands.
 - **Improved MultiSync** – faster remote discovery, clearer remote status, and
   more reliable synchronised playback across players and remotes.
-- **System Health Check** – a consolidated health page that surfaces warnings
+- **System Health Check** – a consolidated health page that provides warnings
   about storage, services, audio/video, temperature and configuration issues.
 - **Expanded plugin and package management** – a reworked Plugin Manager and a
   Packages page for installing optional software.

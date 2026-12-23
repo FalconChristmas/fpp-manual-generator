@@ -2,7 +2,7 @@
 """Filter tools/shotlist.txt down to specific entries, for capture.sh --only.
 
 Each requested token is matched against the shotlist, in order:
-1. Exact match on the output filename (column 1), e.g. "network.png".
+1. Exact match on the output filename (column 1), e.g. "multiSync.png".
 2. Exact match on the page/URL (column 2), e.g. "settings.php#settings-playback".
 3. A "base page" match: column 2 with any #fragment or ?query stripped, e.g.
    "settings.php" matches every settings.php#settings-* tab. Several pages have

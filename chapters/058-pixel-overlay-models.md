@@ -7,7 +7,7 @@ typically used for matrices or mega‑trees (or other dense props), but work for
 model you want to take manual control of, and are handy for individually testing
 models through FPP. Open **Input/Output Setup → Pixel Overlay Models**.
 
-![The Pixel Overlay Models page.](images/pixel-overlay-models.png)
+![The Pixel Overlay Models page.](images/pixelOverlayModels.png)
 
 A model must match the settings in your sequencing software and the string ports
 in your controller.
@@ -46,7 +46,7 @@ diagram of the model's actual pixel layout, drawn from the display map uploaded 
 xLights FPP Connect. This lets you confirm a model's geometry — its shape,
 dimensions and pixel arrangement — without sending any data to the lights.
 
-![A Pixel Overlay Model preview, showing the model's pixel layout.](images/pov-model-preview.png)
+![A Pixel Overlay Model preview, showing the model's pixel layout.](images/pixelOverlayModels-previewModal.png)
 
 ## xLights Submodels
 
@@ -56,7 +56,7 @@ runs of a prop, or sections of a mega‑tree. When you upload from xLights FPP
 Connect, submodels appear **under their parent model**: a model with submodels
 shows a sitemap icon that expands a list of them, each with its own preview.
 
-![A submodel preview (a named region of its parent model).](images/pov-submodel-preview.png)
+![A submodel preview (a named region of its parent model).](images/pixelOverlayModels-submodelPreviewModal.png)
 
 Crucially, a submodel is addressable **by name** through *every* overlay
 command — **Overlay Model Effect**, **Fill**, **Clear**, **State** and **Text** —
