@@ -36,7 +36,7 @@ clashing with DHCP‑assigned addresses.
 - **[Separate Network](#separate-network)** – the controllers (and often the
   FPP's second interface) live on their own isolated network, keeping heavy
   pixel traffic off the home network.
-- **Player/Remote (MultiSync)** – one FPP **player** synchronises any number of
+- **Player/Remote (MultiSync)** – one FPP **player** synchronizes any number of
   FPP **remotes** with small sync packets, so each remote drives a nearby
   section of the display. Ideal for large or widespread displays where long
   cable runs are impractical. Each remote needs a copy of the sequences; the

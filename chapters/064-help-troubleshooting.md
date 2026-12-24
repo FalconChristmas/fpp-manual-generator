@@ -76,7 +76,7 @@ lets you upgrade or sign the EEPROM.
 The page has four tabs:
 
 - **About** – **Name**, **Version**, **Serial Number**, **Designer**, **Licensed
-  Outputs** (and licence status), **Output Driver**, and **Vendor Name/URL/E‑mail**.
+  Outputs** (and license status), **Output Driver**, and **Vendor Name/URL/E‑mail**.
 - **EEPROM Signature** – sign your EEPROM once you have an **Order number** and
   **License Key** for the pixel‑string outputs (see [Pixel Port Licensing](#pixel-port-licensing)). This
   is also where **Off‑Line Signing** is done, for a device with no internet access
@@ -140,7 +140,7 @@ dashboard, new in FPP 10, that checks the device and surfaces anything wrong.
 
 ![The System Health Check (Health and Status) page.](images/systemHealth.png)
 
-A **System Health** panel runs checks and summarises them as **Passed / Warnings /
+A **System Health** panel runs checks and summarizes them as **Passed / Warnings /
 Issues**, including: **FPPD Daemon** and **FPPD Warnings**; **Unique Hostname** and
 **Root Filesystem** usage; **Time Sync (NTP)** and **Browser Time Sync**;
 **PipeWire Audio** and **GStreamer**; **Scheduler**; and network checks (**Default
@@ -174,7 +174,7 @@ are investigating:
 
 | Tab | What it shows |
 |---|---|
-| **Networking** | Interfaces, addresses, the ARP / neighbour table (devices this one has talked to), routes, DNS and connectivity |
+| **Networking** | Interfaces, addresses, the ARP / neighbor table (devices this one has talked to), routes, DNS and connectivity |
 | **Disk** | Mounted file systems, free space and partition layout |
 | **Date / Time** | System clock, time zone and time-sync (chrony) status |
 | **Memory / CPU** | Memory use, load and processor information |

@@ -28,7 +28,7 @@ cape/hat rather than a network protocol (see *Capes* appendix).
 | 5004 | AES67 (RTP) | Uncompressed audio‑over‑IP (default, per instance) |
 | 5005 | Opus RTP | Compressed audio streaming (default, per instance) |
 | 9875 | SAP | AES67 stream announcement/discovery |
-| 319 / 320 | PTP (IEEE 1588) | AES67 clock synchronisation |
+| 319 / 320 | PTP (IEEE 1588) | AES67 clock synchronization |
 
 (The audio streaming ports are per instance and are set on the AES67 and Opus RTP
 pages reached from [FPP Settings → Audio/Video](#audio-video); PTP's domain and clock role are

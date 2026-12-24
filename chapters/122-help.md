@@ -15,7 +15,7 @@ There are several resources available for help. Some of the more popular ones:
 > download it.
 
 > [www.xLights.org](http://www.xlights.org/) – Links to several resources
-> including a forum. The information is geared towards xLights users, but it
+> including a forum. The information is geared toward xLights users, but it
 > is not exclusively about xLights.
 
 > [videos.xLights.org](http://videos.xlights.org/) – Several videos covering

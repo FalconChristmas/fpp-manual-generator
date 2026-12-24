@@ -20,7 +20,7 @@ your sequencing software. The output types are:
   a Raspberry Pi, FPP 10 drives these pins with **DPI** on every model.
 - **LED Panel Matrices** – P10/P5 panels via a BeagleBone Octoscroller‑type cape, a
   Pi matrix hat, or a ColorLight card.
-- **PWM** – PWM outputs (servos, single‑colour dimming) on a cape that provides
+- **PWM** – PWM outputs (servos, single‑color dimming) on a cape that provides
   them and has a signed EEPROM.
 
 Every other output type — **DMX / Serial**, **GPIO**, **Virtuals**, **SPI**,
@@ -30,7 +30,7 @@ this chapter.
 
 > **Changed in v10:** The Channel Outputs screen was redesigned. The old single
 > **Other** tab, which held DMX, serial, control and virtual types together, has
-> been **removed**. Those outputs are now organised into categories that you add
+> been **removed**. Those outputs are now organized into categories that you add
 > as tabs with **+ Add Output Group**, so the page shows only the output types you
 > actually use.
 
@@ -51,9 +51,9 @@ upload the configuration is the recommended method, as it avoids typing errors.
 - **Enable Output** – enable network output.
 - **Sending** – the send strategy *(Advanced)*:
     - **Multi‑Threaded Blocking** *(default)* – multiple threads; send a packet and
-      wait for acknowledgement before the next. Uses FPP's multi‑threading for
+      wait for acknowledgment before the next. Uses FPP's multi‑threading for
       better performance.
-    - **Single‑Threaded Blocking** – one thread, wait for acknowledgement.
+    - **Single‑Threaded Blocking** – one thread, wait for acknowledgment.
     - **Multi‑Threaded Non‑Blocking** – multiple threads, send the next packet as
       soon as it is ready.
     - **Single‑Threaded Non‑Blocking** – one thread, send as soon as ready.
@@ -151,7 +151,7 @@ Per port:
   **GS8206** / **GS8208**, and **SK6812** / **SK6812RGBW**. The column is hidden on
   capes where every port offers only one protocol, so you will not see it on a
   ws281x‑only cape.
-- **Color Order** – match your pixels' colour order.
+- **Color Order** – match your pixels' color order.
 - **Start Nulls / End Nulls** – number of null nodes used to boost transmission
   distance at each end.
 - **Zig Zag** – for props like a mega‑tree where one string feeds several strands;
@@ -175,9 +175,9 @@ hat/cape has none, configure a **Virtual EEPROM**, choosing the type for your
 output. Examples:
 
 - **PiHat** – two ports (two GPIO pins), driven via DPIPixels so on‑board audio
-  keeps working; limited to 50 pixels per port without a licence.
+  keeps working; limited to 50 pixels per port without a license.
 - **DPIPixels‑24** – up to 24 ports without disabling on‑board audio; 50 pixels per
-  port without a licence.
+  port without a license.
 - **rPi‑28D / rPi‑MFC** – Hanson Electronics boards.
 - **F16‑B / F32‑B / F4‑B / F8‑B / F8‑Bv2 / F8‑PB** – Falcon/Kulp DIY boards.
 
@@ -201,9 +201,9 @@ output. Examples:
   strings of APA102/LPD6803/LPD8806 directly from the Pi GPIO).
 
 Some types offer additional board‑specific options — get the correct EEPROM and
-board type from your vendor. If a Virtual EEPROM needs a licence for its advanced
+board type from your vendor. If a Virtual EEPROM needs a license for its advanced
 features, a blue banner explains this; the **Cape Info** link opens the [Cape Info](#cape-info)
-page with more detail and a link to obtain the licence (see
+page with more detail and a link to obtain the license (see
 [Pixel Port Licensing](#pixel-port-licensing)).
 
 > **Screenshots pending — cape hardware required.** Full captures of the Pixel
@@ -243,7 +243,7 @@ through them one tab at a time; the settings below apply per matrix.
 - **Panel Gamma** / **Brightness** – gamma correction and overall brightness. Brightness is a
   percentage, for ColorLight as well as for capes.
 - **Panel Interleave** – for panels using non‑standard data transmission.
-- **Color Depth** – number of colours; reduce to minimise flicker on large sets
+- **Color Depth** – number of colors; reduce to minimize flicker on large sets
   (Hat/Cape only; ColorLight uses LEDVision for this).
 - **Panel Row Address Type** / **LED Panel Type** – for panels with different row
   addressing or specialty panels (Pi Hat/Cape only).
@@ -252,13 +252,13 @@ through them one tab at a time; the settings below apply per matrix.
 - **PWM Register Profile** – shown for panels whose driver chips need a register
   profile uploaded (FM6373, ICND1065L, SM16380SH). Either load a `.profiles`
   capture catalog and pick a profile from the list (profiles captured at this
-  panel's scan rate are listed first, labelled with the row driver and pitch they
+  panel's scan rate are listed first, labeled with the row driver and pitch they
   came from), or paste a single profile your supplier sent. Only the chosen
   profile is saved, in the output configuration, so it travels with a backup. FPP
   also lets the FM6373 family's output‑enable timing and register upload be tuned
   for panels that need it. *(Cape hardware only.)*
   For **FM6353** and **ICND2153** panels you can only paste values: 4 or 5 register
-  words for each colour, in the form `R|G|B`, as shown by receiving‑card software
+  words for each color, in the form `R|G|B`, as shown by receiving‑card software
   such as LEDVision.
 - **PWM GCLK Pulses** – FM6353 and ICND2153 panels on a BeagleBone cape only. Change
   these if the panel shows only some of its rows, or none. **first row** and **each
@@ -301,7 +301,7 @@ What each category is for:
   with no UART transmit, FPP sends from the PRU instead, so those outputs work
   unchanged.
   **LOR Enhanced** now defaults to **1 Mbps** and keeps its channel count in step
-  with the number of units; the speed choices are labelled with roughly how many
+  with the number of units; the speed choices are labeled with roughly how many
   *all‑changing* pixels each can carry at 40 fps (e.g. 800 at 1 Mbps). Because FPP
   now sends only the pixels that changed, paced to the line rate, real sequences
   usually fit far more. *Generic
@@ -313,12 +313,12 @@ What each category is for:
   Virtual Display** the 2D one — see the [3D Virtual Display](#3d-virtual-display) chapter. *Virtual
   Matrix* renders channel data to a framebuffer/display.
 - **SPI** – devices on the SPI bus, including ws2801 pixels and MAX7219 matrices.
-- **PWM** – PCA9685 PWM controllers, for servos and single-colour dimming.
+- **PWM** – PCA9685 PWM controllers, for servos and single-color dimming.
   (A cape with its own PWM hardware gets a dedicated PWM tab instead, provided the
   cape's EEPROM is signed.)
 - **Control Signal** – outputs that signal rather than light: publish channel
   values over **MQTT**, drive a **USB Relay**, or use a **Control Channel** to
-  trigger FPP behaviour from channel data.
+  trigger FPP behavior from channel data.
 
 After any change, click **Save** and, when prompted, **Restart FPPD**.
 

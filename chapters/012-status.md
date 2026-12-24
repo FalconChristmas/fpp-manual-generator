@@ -105,7 +105,7 @@ This section shows the details of the currently selected/playing playlist (see t
 ## Remote Mode Status Page
 
 When **FPP Mode** is set to **Remote**, the Status page instead reflects
-synchronisation with a player:
+synchronization with a player:
 
 ![Player Status in Remote mode.](images/status-remote.png)
 

@@ -10,7 +10,7 @@ File Manager**.
 
 The upper‑right of the screen shows the number of items of the file type you
 are viewing and total size of those files. With the filter turned on, the count is
-labelled **Filtered items** and covers only the files the filter is showing. Tabs with no files in them can be
+labeled **Filtered items** and covers only the files the filter is showing. Tabs with no files in them can be
 hidden with **Hide Empty Tabs**; that switch and **Enable Filter** are repeated at
 the bottom of the page (and live on [FPP Settings → UI](#ui)).
 You can sort the columns by clicking on the up or down arrows above the column or 

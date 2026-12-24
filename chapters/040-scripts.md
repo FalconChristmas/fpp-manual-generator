@@ -19,7 +19,7 @@ category and install them for you. In FPP 10 that in‑app browser has been
 Scripts contributed to the FPP‑sanctioned `fpp-scripts` repository over the years
 were often never revisited or updated for later FPP versions, and most of what
 they did has since been replaced by **FPP Commands**, **Pixel Overlay Models** and
-better‑maintained **plugins** — so keeping a separate catalogue and installer
+better‑maintained **plugins** — so keeping a separate catalog and installer
 around no longer made sense.
 
 The [fpp-scripts GitHub repository](https://github.com/FalconChristmas/fpp-scripts)

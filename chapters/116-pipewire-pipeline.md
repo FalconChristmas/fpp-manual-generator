@@ -4,7 +4,7 @@ FPP 10 replaces the simple audio/video handling of the 9.x series with a flexibl
 pipeline built on **PipeWire** (the audio/video graph), **WirePlumber** (which
 links the graph together) and **GStreamer** (which decodes media and handles
 network streaming). This lets FPP route one audio or video source to **multiple
-simultaneous outputs**, each with its own volume, delay, equalisation and format —
+simultaneous outputs**, each with its own volume, delay, equalization and format —
 and to send and receive audio and video over the network.
 
 Everything in this chapter is reached from the buttons on **FPP Settings →
@@ -121,7 +121,7 @@ had made them on the corresponding settings page.
 
 This page draws the **live PipeWire graph** — the media streams, combine sinks,
 filter chains (delay/EQ), sound cards and video nodes, and the links between them.
-Producers and consumers are colour‑coded. It is a valuable troubleshooting view for
+Producers and consumers are color‑coded. It is a valuable troubleshooting view for
 confirming that audio and video are flowing where you expect.
 
 ## AES67 Audio‑over‑IP
@@ -131,7 +131,7 @@ confirming that audio and video are flowing where you expect.
 ![AES67 Audio‑over‑IP configuration: the global PTP clock settings above a send and
 a receive instance.](images/aes67.png)
 
-**AES67** streams uncompressed, PTP‑synchronised audio over the network as
+**AES67** streams uncompressed, PTP‑synchronized audio over the network as
 multicast RTP — the professional standard used by many consoles, DSPs and powered
 speakers. Each **AES67 instance** you define appears in the PipeWire graph as a
 virtual sink (Send) or a virtual source (Receive), so you can add it to an audio
@@ -151,10 +151,10 @@ streams have been **discovered** on the network. It refreshes every ten seconds,
 it is worth watching for the first minute after FPPD starts — PTP moves from
 *listening* to master or follower as the clock election settles.
 
-### PTP clock synchronisation
+### PTP clock synchronization
 
 **PTP** (IEEE 1588 Precision Time Protocol) provides sample‑accurate clock
-synchronisation between AES67 devices. These settings apply to the whole device,
+synchronization between AES67 devices. These settings apply to the whole device,
 not to a single instance:
 
 - **Enable PTP** – run the PTP clock. Enable it when you need tight sync between
@@ -216,7 +216,7 @@ are:
   output group feeding a Send stream must be set to the same channel count.
 - **Network Interface** – the wired interface used for the multicast traffic;
   **(Default)** uses the PTP interface set above.
-- **Packet Time (ptime)** – the packetisation interval: **1 ms** (the default —
+- **Packet Time (ptime)** – the packetization interval: **1 ms** (the default —
   mandatory for every AES67 device, the only packet time Dante transmits, and it
   gives tighter timing) or **4 ms** (optional, less CPU, stereo only — wider
   streams would not fit in one packet). It must match at both ends.
@@ -266,12 +266,12 @@ Each instance has:
 - **Forward Error Correction** – Opus in‑band FEC, which adds redundancy so lost
   packets can be reconstructed. Recommended on WiFi.
 - **Discontinuous Transmission (DTX)** – send fewer packets during silence to save
-  bandwidth, at the cost of slight artefacts when audio resumes.
+  bandwidth, at the cost of slight artifacts when audio resumes.
 - **Expected Packet Loss** – tunes the FEC encoder for the loss rate you expect;
   5% is typical for WiFi, 0–1% for wired.
 
 > **Note:** Opus RTP audio is marked **AF41** (DSCP 34) automatically, so switches
-> and access points that honour QoS give it priority over bulk traffic.
+> and access points that honor QoS give it priority over bulk traffic.
 
 ## VBAN Audio Streaming {#vban}
 
@@ -400,7 +400,7 @@ route from (they survive consumers connecting and disconnecting). Supported type
 include:
 
 - **Test Pattern** (`videotestsrc`) – e.g. SMPTE bars, a moving ball or a solid
-  colour at a chosen size/frame rate.
+  color at a chosen size/frame rate.
 - **USB Camera** (`v4l2src`) – a connected camera or capture card
   (`/dev/video0`, …). FPP lists the modes the device actually supports
   (resolution, frame rate and format — raw, Motion JPEG and so on) to choose
@@ -417,7 +417,7 @@ check framing and exposure on the page itself. Define a source here, then select
 it as the **Video Source** of a video output group to send a live camera or test
 pattern to HDMI, an overlay model, or the network.
 
-## A note on remote synchronisation
+## A note on remote synchronization
 
 When FPP runs as a **remote**, the GStreamer pipeline continuously fine‑adjusts its
 playback rate to converge on the player's position, keeping audio and video

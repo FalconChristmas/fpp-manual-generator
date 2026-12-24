@@ -30,7 +30,7 @@ The available processors are:
   instead. Useful for servos or moving heads that you do not want returning to 0
   between sequences.
 - **Set Value** – set a fixed value for a channel range.
-- **Reorder Colors** – change the colour order (e.g. when replacing part of a
+- **Reorder Colors** – change the color order (e.g. when replacing part of a
   string with pixels of a different order).
 - **Clamp Value** – set a maximum output value.
 - **Scale Value** – scale values up or down (useful for servo control).
@@ -40,12 +40,12 @@ The available processors are:
       or **WRGB**. Match your pixels.
     - **White Algorithm** – how the white channel is derived: **No White** leaves
       it at zero; **R=G=B->W** lights white only where the RGB values are equal
-      (so greys and whites use the white element, and colours are untouched);
-      **Advanced** extracts the white component from every colour, which gives a
+      (so grays and whites use the white element, and colors are untouched);
+      **Advanced** extracts the white component from every color, which gives a
       cleaner result on pixels with a good white element.
 - **Override Zero** – force any zero RGB values to a remapped value.
 - **Fold** – similar to a zig‑zag.
 
 > **Tip:** Because processors apply to *all* content, they are ideal for
 > display‑wide corrections such as a global brightness cap. Order matters — apply a
-> colour‑order fix before a brightness limit, for example.
+> color‑order fix before a brightness limit, for example.

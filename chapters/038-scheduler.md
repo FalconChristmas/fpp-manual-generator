@@ -21,8 +21,8 @@ higher in the list has a higher priority and preempts lower ones.
 ## Understanding the schedule (Preview)
 
 **Preview** shows a graphical view of the saved schedule for the week, which helps
-identify problems. Each entry is colour‑coded by start/stop time and stop mode. If
-the colours are not in pairs it *may* indicate a problem — but not always, if you
+identify problems. Each entry is color‑coded by start/stop time and stop mode. If
+the colors are not in pairs it *may* indicate a problem — but not always, if you
 are using priorities. Items skipped due to a priority conflict are marked in red;
 if a higher‑priority schedule ends while a lower‑priority one should still be
 playing, the lower‑priority schedule starts when the higher one finishes. Hover
@@ -40,7 +40,7 @@ page.
 
 - Switch between **Month**, **Week**, **Day** and **List** views with the buttons
   at the top right, and move around with the **‹** / **›** arrows and **Today**.
-- Entries are colour‑coded by type — **Playlist**, **Sequence**, **Command** — plus
+- Entries are color‑coded by type — **Playlist**, **Sequence**, **Command** — plus
   **Overridden** (an entry a higher‑priority one preempts) and **Disabled**.
 - **Show disabled entries** adds inactive entries to the view; **Hide overridden**
   (on by default) removes the ones that will not actually run, so you see what

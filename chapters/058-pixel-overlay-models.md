@@ -95,7 +95,7 @@ than wiring order. When present, the page lists these in a separate **Polar
 Buffers** section, showing each one's name, the model it is a **View Of**, its
 pixel count and buffer size. A polar buffer is addressable by name like any other
 model, but effects behave differently on it: an ordinary *Horizontal* sweep
-radiates out from the centre, and a *Vertical* one rotates around it.
+radiates out from the center, and a *Vertical* one rotates around it.
 
 > **Note:** A polar buffer paints the same channels as the model it is a view of,
 > so if you drive both at once, whichever writes last wins.

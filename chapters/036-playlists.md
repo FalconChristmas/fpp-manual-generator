@@ -1,7 +1,7 @@
 # Playlists {#playlists}
 
 A playlist can be far more than a list of songs — it is one of FPP's most
-versatile features. A **playlist** is an organised group of sequences, commands,
+versatile features. A **playlist** is an organized group of sequences, commands,
 scripts, videos and more, played in a particular order, and it is where you
 combine everything to create your light show. You can keep several playlists for
 different time frames or days, and you can even nest a playlist within a playlist.
@@ -23,8 +23,8 @@ options at the top right:
 - **Settings** – edit saved settings such as the description, **Verbose** details,
   and **Randomize**:
     - **Off** – play in the configured order.
-    - **Once Per Load** – randomise each time the playlist begins.
-    - **Every Iteration** – randomise after each song (with logic to prevent the
+    - **Once Per Load** – randomize each time the playlist begins.
+    - **Every Iteration** – randomize after each song (with logic to prevent the
       same song playing back‑to‑back).
 - **Playlist Actions** – **Copy Playlist**, **Rename Playlist**, **Randomize
   Playlist** (reorder now), **Reset Playlist** (revert to the saved version), and
@@ -46,7 +46,7 @@ A playlist has three sections, each showing its item count and total duration:
 
 Adding to any section is the same: click **Add a Sequence/Entry**, which opens the
 entry dialog. FPP 10 redesigned it: instead of one long list of fields, the
-options are grouped into labelled **sections**, and individual fields carry help
+options are grouped into labeled **sections**, and individual fields carry help
 tooltips — hover the **?** beside a field to read it.
 
 ![Adding a playlist entry.](images/playlists-entryModal.png)

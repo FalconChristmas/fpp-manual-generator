@@ -15,7 +15,7 @@ benefit there is usually small. For deeper background on layout and function, se
 ![The MultiSync page listing discovered FPP systems.](images/multiSync.png)
 
 > **Note:** The MultiSync page appears differently depending on your UI Level and
-> the device's mode. It also shows the UI header colours for easy identification.
+> the device's mode. It also shows the UI header colors for easy identification.
 > (In the example image, several errors are shown deliberately to illustrate
 > potential problems — this is not normal.)
 
@@ -23,7 +23,7 @@ benefit there is usually small. For deeper background on layout and function, se
 
 FPP automatically discovers other FPP instances on the network. Use **Select
 Columns to Display** to choose columns, **Sort Systems by Color** to group by
-header colour, and the header fields/arrows to filter and sort. Columns include:
+header color, and the header fields/arrows to filter and sort. Columns include:
 
 - **Hostname** – every discovered device (the current device is in **bold**). If
   two devices share a host name the display may be inaccurate.
@@ -106,7 +106,7 @@ Tick one or more devices in the right‑hand column, choose an **Action**, and c
 
 - **Upgrade FPP** – upgrade software on any or all devices simultaneously (red =
   out of date, green = up to date, black = could not determine, usually a DNS
-  problem). A progress screen is shown; afterwards you can Reboot or Restart FPPD.
+  problem). A progress screen is shown; afterward you can Reboot or Restart FPPD.
   While a remote is updating its Status shows **Upgrading** — click it to open
   that remote's live update log, which follows each stage and keeps going while
   the remote restarts or reboots.

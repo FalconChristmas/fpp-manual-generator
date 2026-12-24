@@ -74,13 +74,13 @@ The command list is extensive; commonly used commands include:
 - **Insert Playlist After Current** – queue a playlist to run after the current one
   finishes (with optional start/stop items), then resume.
 - **Insert Playlist Immediate** – start a playlist immediately, stopping the
-  current one, then resume it afterwards.
+  current one, then resume it afterward.
 - **Insert Random Item From Playlist** – insert a random item (immediately or after
   the current song).
 - **Next / Prev / Restart Playlist Item** – navigate within a playing playlist.
 - **Outputs On / Off** – turn outputs on/off (on capable devices).
 - **Overlay Model Clear / Fill / State** – clear an overlay model, fill it with a
-  colour, or set its state (Enabled, Disabled, Transparent, Transparent RGB).
+  color, or set its state (Enabled, Disabled, Transparent, Transparent RGB).
 - **Overlay Model Effect** – apply an effect to an overlay model: **Bars**,
   **Blink**, **Color Fade**, **Text**, **Images** (draw or scroll an image across
   the model — new in FPP 10), **WLED Effects** (some sound‑reactive, marked with a
@@ -89,8 +89,8 @@ The command list is extensive; commonly used commands include:
   brightness adjustment, and can be laid out radially or angularly (see [Polar
   Buffers](#polar-buffers)). The **Text** effect has optional **Color Effects**:
   a **Color Mode** (Single, Gradient, Per Letter / Word / Line, Random Letter /
-  Word, Sparkle or Chase), a **Palette** (Custom colours, Rainbow or a ready‑made
-  set) and a **Color Speed** for moving colours (Sparkle and Chase need it above
+  Word, Sparkle or Chase), a **Palette** (Custom colors, Rainbow or a ready‑made
+  set) and a **Color Speed** for moving colors (Sparkle and Chase need it above
   0).
 - **Pause / Resume Playlist** – pause or resume the current playlist.
 - **Play Media** – play a media file (optionally onto an overlay model). It can

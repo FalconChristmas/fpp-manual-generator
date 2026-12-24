@@ -9,7 +9,7 @@ with Windows computers.
 
 Open **Status/Control → Proxy Settings** and enter the IP address of the
 controller(s) attached to the FPP device. To reach a proxied controller's web
-UI afterwards, click its link on the Proxied Hosts list, or browse to the FPP
+UI afterward, click its link on the Proxied Hosts list, or browse to the FPP
 device's IP followed by `/proxy/` and the controller's address — for example
 `192.168.1.101/proxy/192.168.101.2`.
 

@@ -143,7 +143,7 @@ insert the card and proceed to [Software Installation](#software-installation).
 > Administrator, or by unblocking the image file in its properties.
 
 The written image is not in a format Windows or Mac can read, so you may see an
-error after flashing. **Do not** format the card afterwards. Turn the Pi/BB off,
+error after flashing. **Do not** format the card afterward. Turn the Pi/BB off,
 insert the card, and proceed to [Software Installation](#software-installation).
 
 ### Software Installation {#software-installation}
@@ -180,9 +180,8 @@ There are three basic ways to install and configure FPP:
 
 
 
-> **Warning:** If you are using the KulpLights **K4‑PB v2.0** or **K40‑PB v3.0**
-> (produced in 2022), do **not** use USB tethering — it could destroy the USB
-> circuitry.
+> **Warning:** If you are using the KulpLights **K4‑PB v2.0 (produced in 2022)** or **K40‑PB**,
+> do **not** use USB tethering — it could destroy the USB circuitry.
 
 #### USB Tethering Installation {#usb-tethering-installation}
 
@@ -248,46 +247,78 @@ computer with a wireless connection.
 ### Initial Configuration {#initial-configuration}
 
 Once FPP is installed, the **Initial Setup** wizard walks you through the
-common or required settings in four steps. The step you are on is highlighted
-along the top; use **Next** and **Back** to move between them, and **Finish
-Setup** on the last step.
+common or required settings in four steps: **Location**, **Device**, **Privacy** and
+**Security**. The step you are on is highlighted along the top; use **Next** and
+**Back** to move between them, and **Finish Setup** on the last step.
 
-1. **Location** — **Holiday List** (which holidays the scheduler knows about),
-   **Time Zone**, **Latitude / Longitude** (for sunrise/sunset scheduling), the
-   **WIFI Regulatory Domain**, and the **Legal Jurisdiction** — which privacy
-   rules apply where the device is used. **Lookup Time Zone**, **Lookup Location**
-   and **Show On Map** help fill these in; if the player has no internet, the
-   location is taken from your browser instead. The jurisdiction must be
-   answered before you can continue. See [FPP Settings →
-   Localization](#localization).
+#### Location {#setup-location}
 
-    ![Initial Setup — step 1, Location.](images/initialSetup-location.png)
+![Initial Setup — step 1, Location.](images/initialSetup-location.png)
 
-2. **Device** — **FPP Player Mode** (if unsure, leave it at **Player**; see [The
-   Status Page → FPP Mode](#fpp-mode)), **Host Name** and **Host description** (a
-   meaningful name for this device; see *Network → Host Settings*), **Installed
-   Cape/Hat** (if your cape/hat has no EEPROM, define the Virtual EEPROM here; see
-   [Pixel Port Licensing](#pixel-port-licensing)) and the **User Interface
-   Level**.
+The **Lookup Time Zone**, **Lookup Location** and **Show On Map** buttons at the top
+help fill these in; if the player has no internet, the location is taken from your
+browser instead.
 
-    ![Initial Setup — step 2, Device.](images/initialSetup-device.png)
+1. **Holiday List** – which holidays the scheduler knows about.
+2. **Time Zone** – the local time zone for this device.
+3. **Latitude / Longitude** – used to calculate sunrise and sunset times for
+   scheduling.
+4. **WIFI Regulatory Domain** – the country whose rules decide which Wi‑Fi channels
+   the adapter may use.
+5. **Legal Jurisdiction** – which privacy rules apply where the device is used. You
+   must answer this before you can continue.
 
-3. **Privacy** — the same Allow / Deny table as [FPP Settings →
-   Privacy](#privacy): usage statistics, cape logos (and serial number), crash
-   reports and how much they include, and an optional contact e‑mail. Each row
-   says what is sent and to whom. Depending on the jurisdiction you chose, the
-   rows start either pre‑filled or unanswered — in regions that require a device
-   to ask first, you must answer every row before continuing.
+For more detail, see [FPP Settings → Localization](#localization).
 
-    ![Initial Setup — step 3, Privacy.](images/initialSetup-privacy.png)
+#### Device {#setup-device}
 
-4. **Security** — the **UI Password** (the recommended choice is **No Password**;
-   see [FPP Settings → UI](#ui)) and **OS Password** used for SSH (the recommended
-   choice is **falcon (Default)**; see [FPP Settings →
-   System](#settingsSystem)). At an Advanced UI level you can also add **SSH
-   Keys** here.
+![Initial Setup — step 2, Device.](images/initialSetup-device.png)
 
-    ![Initial Setup — step 4, Security.](images/initialSetup-security.png)
+1. **FPP Player Mode** – if unsure, leave it at **Player**; see [The Status Page → FPP
+   Mode](#fpp-mode).
+2. **Host Name** – a meaningful name for this device. It is not recommended to keep the default of FPP for the Host Name. For more information see [Network → Host Settings](#global-network-settings). 
+3. **Host description** – an optional longer description of the device.
+4. **Installed Cape/Hat** – if your cape/hat has no EEPROM, you can define the Virtual EEPROM
+   here; see [Pixel Port Licensing](#pixel-port-licensing).
+5. **User Interface Level** – this defines how detailed the FPP user interface shows; 
+see [FPP Settings → UI](#ui). The Basic level is recommended. 
+
+#### Privacy {#setup-privacy}
+
+![Initial Setup — step 3, Privacy.](images/initialSetup-privacy.png)
+
+Choose **Allow** or **Deny** for each row, or use **Allow all** / **Deny all** to set
+them together. Each row says what is sent and to whom.
+
+1. **Share usage statistics** – this will send anonymous information to the developers that outlines
+how the device is being used to help in future development. Click **Preview data** to see exactly what will be sent.
+2. **Load cape logos from vendor website** – optionally including your cape's serial
+   number.
+3. **Send crash reports** – optionally including your settings, and your configuration
+   and logs.
+4. **E‑mail address** *(optional)* – a contact for following up on crash reports.
+
+Depending on the jurisdiction you chose, the rows start either pre‑filled or
+unanswered — in regions that require a device to ask first, you must answer every row
+before continuing. This is the same table as [FPP Settings → Privacy](#privacy), where
+you can change your answers later.
+
+#### Security {#setup-security}
+
+![Initial Setup — step 4, Security.](images/initialSetup-security.png)
+
+1. **UI password** – protects the only the FPP web pages. The recommended choice is **No
+   Password**; see [FPP Settings → UI](#ui).
+> **Note:** Setting a UI password might make FPP unavailable to other programs
+> that you might need.
+2. **OS password** – used for SSH. The recommended choice is **falcon (Default)**; see
+   [FPP Settings → System](#settingsSystem).
+3. **SSH Keys** *(Advanced UI level or higher)* – optional keys for logging in over SSH
+   without a password.
+
+Click **Finish Setup** to save your choices.
+
+#### Restoring from a backup {#setup-restore}
 
 The wizard also offers **Restore from Backup** to **restore a previous configuration**, which
 saves time in setting a replacement or rebuilt device up from scratch. As well as
@@ -305,7 +336,7 @@ main screen you will see a reboot warning — **do not reboot yet**. Instead ope
 
 You should decide how you want your network configured before editing these
 settings (see [Networking → Overview](#common-network-setups) if you are unsure). For a
-temporary arrangement you can use a **wired‑on‑home‑network** configuration so you
+temporary arrangement you can use a [wired‑on‑home‑network](#home-network) configuration so you
 can update the software and finish configuration before deploying the device in
 its final location — this is also a good testing configuration. If your device
 has no Ethernet port but has a Wi‑Fi adapter, a **separate show network** may be a
@@ -334,8 +365,9 @@ better option.
     configured (use the show/hide button to check it).
 4. Select your **interface mode** (Static or DHCP)
 
-   > **Note:** With DHCP, a correctly configured **host name** and **DNS server**
-   > become important.
+> **Note:** If you are not sure what IP addresses are already being used, then select DHCP
+> and use the host name in your browser to connect to the device.
+> With DHCP, a correctly configured **host name** and **DNS server** become important.
 
 5. If you are going to use a **Static** IP address, enter an **IP address** unique to this interface.
 6. **Netmask** — for most consumer networks this is `255.255.255.0` (match your
@@ -352,8 +384,9 @@ better option.
 
 2. Select your **interface mode** (Static or DHCP)
 
-   > **Note:** With DHCP, a correctly configured **host name** and **DNS server**
-   > become important.
+> **Note:** If you are not sure what IP addresses are already being used, then select DHCP
+> and use the host name in your browser to connect to the device.
+> With DHCP, a correctly configured **host name** and **DNS server** become important.
 
 3. If you are going to use a **Static** IP address, enter an **IP address** unique to this interface.
 3. **Netmask** — usually `255.255.255.0` (match your router).
@@ -366,7 +399,7 @@ better option.
 
 2. **Host Name** Change the Host name if you need to.
 3. **Default Gateway** — usually the IP address of your home/show router; it is often
-   filled in automatically, but check it. Click on **Update Gateway**.If you are using DHCP, leave it blank.
+   filled in automatically, but check it. If you are using DHCP, leave it blank. Click on **Update Gateway**.
 4.  **DNS Server Mode** — if any interface uses a static IP, set this to **Manual**
    and configure the addresses. Click on the **Update DNS** button
 5.  Select the **WiFI Regulatory Domain** to the country where you will use the device.
@@ -402,15 +435,13 @@ Upgrade**.
 This screen shows the FPP version you are running and, if an update is available,
 says so on the **Update FPP Software** card. Click **Update FPP Now**.
 
-> **Note:** If the version status stays unknown (a grey dot) or the update check
+> **Note:** If the version status stays unknown (a gray dot) or the update check
 > fails, FPP usually cannot reach the internet — most often a network/DNS
 > configuration problem. See the [Help and
 > Troubleshooting](#help-and-troubleshooting) chapter.
 
-You will get a progress screen; the update can take several minutes. When it
-finishes, click **Close** at the bottom. (You can **Hide** the window and keep
-working — a banner on every page lets you reopen the progress.) In FPP 10 the progress pop‑up also shows
-the current stage in its **title**, so you can tell how far along an FPP or FPPOS
+You will get a progress screen; the update can take several minutes. **Do not exit this screen
+while is is updating** When it finishes, click **Close** at the bottom. (You can **Hide** the window and keep working — a banner on every page lets you reopen the progress.) In FPP 10 the progress pop‑up also shows the current stage in its **title**, so you can tell how far along an FPP or FPPOS
 upgrade is at a glance — useful when the window is in the background.
 
 Sometimes a newer release is offered — if so, click **Upgrade to …**.
@@ -433,7 +464,7 @@ to the appropriate chapters that follow for details.
 > **Note:** After an **FPPOS** upgrade, FPP 10 prompts you to reinstall your
 > plugins — an OS upgrade replaces the underlying system, so plugins need to be
 > put back. Accept the prompt, or reinstall them yourself from the *Plugins* page
-> (the **Reinstall All** button does the lot).
+> (the **Reinstall All** button will update all of them at once).
 
 > **Tip:** Always take an **FPP Backup** (see the [Backup and Restore](#backup-restore)
 > chapter) before a major upgrade, so you can roll back if needed.

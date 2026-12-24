@@ -40,7 +40,7 @@ models are tested as RGB, so their white stays off.
 - **Channel Range** – **Start** and **End** channels. By default FPP loads this
   device's configured channels, and shows the valid range beneath the heading.
 - **Channels per Pixel** – **1 — Single Color**, **3 — RGB** or **4 — RGBW**. This
-  sets the pixel size the patterns and the solid‑colour fill work in.
+  sets the pixel size the patterns and the solid‑color fill work in.
 - **Adjust Channels** – shift the range by the **Increment** value using the
   **−**/**+** buttons for **Start**, **End** or **Both**. With an increment of 3
   (one RGB pixel) this is the quickest way to find the exact start or end of a
@@ -48,38 +48,38 @@ models are tested as RGB, so their white stays off.
 
 > **Note:** Selecting a Pixel Overlay Model fills in its channel range *and*
 > automatically selects RGB or RGBW to match the model's pixels. Outputs
-> configured in FPP apply the physical wire colour order themselves, so test
-> patterns show true colours on those pixels — use the **R‑G‑B‑W** patterns for
+> configured in FPP apply the physical wire color order themselves, so test
+> patterns show true colors on those pixels — use the **R‑G‑B‑W** patterns for
 > 4‑channel RGBW pixels. The manual channel‑range path is for hardware FPP does
-> not reorder colours for.
+> not reorder colors for.
 
 ### RGB Test Patterns
 
-Test patterns light the string in colours you choose. They come in two families,
+Test patterns light the string in colors you choose. They come in two families,
 each offering **3‑Channel (RGB)**, **4‑Channel (RGBW)** and **Custom** variants.
 
 > **Note:** RGB **Chase** patterns do not take output settings into account, so
-> colours may not display as true Red/Green/Blue — use a **Cycle** pattern
+> colors may not display as true Red/Green/Blue — use a **Cycle** pattern
 > instead in that case.
 
-**Chase Patterns** light a repeating colour pattern that then shifts along the
+**Chase Patterns** light a repeating color pattern that then shifts along the
 string:
 
 - 3‑Channel: **Chase R‑G‑B**, **R‑G‑B‑All**, **R‑G‑B‑None**, **R‑G‑B‑All‑None**.
 - 4‑Channel: **Chase R‑G‑B‑W**, **R‑G‑B‑W‑All**, **R‑G‑B‑W‑None**,
   **R‑G‑B‑W‑All‑None** — the same idea with the white element included.
 
-**Cycle Patterns** light the whole string one colour, then cycle to the next, with
+**Cycle Patterns** light the whole string one color, then cycle to the next, with
 the same 3‑ and 4‑channel variants (**Cycle R‑G‑B** … **Cycle R‑G‑B‑W‑All‑None**).
 
 **Custom** – **Chase: Custom Pattern** and **Cycle: Custom Pattern** take a list of
-colours in hex: **6 hex digits per RGB pixel, 8 per RGBW pixel**. Use the colour
-box and **Add Color** to append the selected colour to the pattern, or **Clear** to
+colors in hex: **6 hex digits per RGB pixel, 8 per RGBW pixel**. Use the color
+box and **Add Color** to append the selected color to the pattern, or **Clear** to
 start again.
 
 ### Solid Color Fill
 
-Illuminate the whole range with one colour, set on the sliders or with the colour
+Illuminate the whole range with one color, set on the sliders or with the color
 picker.
 
 ### Single Channel
@@ -98,7 +98,7 @@ other devices where you need to work out what a particular channel actually does
 
 Channel numbers are absolute FPP channel numbers, counting from the configured
 **Start Channel**. Fixtures you have defined under *Input/Output Setup → Pixel
-Overlay Models* are highlighted with a coloured bar and labelled with the fixture
+Overlay Models* are highlighted with a colored bar and labeled with the fixture
 name and the channel's position within it (for example *Ch 3 / 16*), so you can
 tell at a glance which function a given absolute channel maps to.
 

@@ -94,7 +94,7 @@ time you install a plugin, FPP shows a short note saying so and asks you to
 continue (once per player, and again after each major FPP upgrade).
 
 To help you choose, each plugin's author fills in a short **privacy disclosure**,
-which FPP turns into six coloured lights — small dots on the card, and in full when
+which FPP turns into six colored lights — small dots on the card, and in full when
 you click the card or press **Install**:
 
 | Light | Question it answers |
@@ -108,7 +108,7 @@ you click the card or press **Install**:
 
 **Green** means the author says there is nothing to report under that heading;
 **amber** and **red** describe something you may want to know about, such as
-sending data to an online service or including closed‑source code. **Grey** means
+sending data to an online service or including closed‑source code. **Gray** means
 the author left that heading out. Hover a light to read what the author wrote, or
 tap it to open **Full disclosure**. If the author has written no disclosure at
 all, FPP says so in red, every light reads *not disclosed*, and the button reads
@@ -116,7 +116,7 @@ all, FPP says so in red, every light reads *not disclosed*, and the button reads
 
 > **Note:** The lights come from what the author wrote. Listed plugins are scanned
 > automatically to compare the disclosure with the code when they join the list
-> and from time to time afterwards, which catches many omissions — but it is not
+> and from time to time afterward, which catches many omissions — but it is not
 > an audit, it cannot see inside closed‑source parts, and a plugin loaded from a
 > URL has had no scan at all. The lights describe what a plugin says it does; they
 > do not limit what it can do.

@@ -13,7 +13,7 @@ The screenshots in this manual were taken from a running FPP 10.6 system. Your
 screens may differ slightly depending on your hardware platform (Raspberry Pi,
 BeagleBone, or a generic Linux/Docker host), the capes or hats you have
 installed, and your **UI Level** setting (see the [FPP Settings → UI](#ui) section).
-Screens that require specialised cape hardware are noted where they appear.
+Screens that require specialized cape hardware are noted where they appear.
 
 > **Tip:** Press **F1** on any FPP page to open context‑sensitive help.
 
@@ -30,7 +30,7 @@ The most visible and important changes since 9.x include:
 - **Redesigned UI** – a new top navigation bar grouped into *Status/Control*,
   *Content Setup*, *Input/Output Setup*, and *Help*, with a persistent header
   showing host name, player state, CPU temperature, IP addresses and time.
-- **Reorganized FPP Settings** – settings are now split across clearly labelled
+- **Reorganized FPP Settings** – settings are now split across clearly labeled
   tabs (Playback, Audio/Video, Localization, UI, Email, MQTT, Privacy,
   Input/Output, Logging, Services, Storage, System, Developer). Each setting is
   tagged with a *UI Level* marker so you can choose how much detail to see.
@@ -43,7 +43,7 @@ The most visible and important changes since 9.x include:
   xLights **submodels** and **model groups**, all addressable by name through the
   overlay commands.
 - **Improved MultiSync** – faster remote discovery, clearer remote status, and
-  more reliable synchronised playback across players and remotes.
+  more reliable synchronized playback across players and remotes.
 - **System Health Check** – a consolidated health page that provides warnings
   about storage, services, audio/video, temperature and configuration issues.
 - **Expanded plugin and package management** – a reworked Plugin Manager and a
@@ -72,7 +72,7 @@ The most visible and important changes since 9.x include:
   popularity, live counters and filtering, an *Installed / Available / Updates*
   tab strip, and a single search box that also accepts a `pluginInfo.json` URL.
   Plugins can now be loaded and unloaded without restarting FPP.
-- **Playlist improvements** – the entry editor has been redesigned into labelled
+- **Playlist improvements** – the entry editor has been redesigned into labeled
   sections with help tooltips, and a media entry can now carry **companion
   media** that lives and dies with it.
 - **Calendar view of the schedule** – alongside the weekly preview, the Scheduler
@@ -85,7 +85,7 @@ The most visible and important changes since 9.x include:
   page, custom shortcuts can trigger presets, commands or pages
   ([Keyboard Shortcuts](#keyboard-shortcuts)), and a search box on FPP Settings
   finds a setting without knowing its tab.
-- **Plugin privacy lights** – every plugin card shows six lights summarising
+- **Plugin privacy lights** – every plugin card shows six lights summarizing
   what its author says it sends, collects and changes, and FPP keeps a history of
   plugin installs — see [Plugins](#plugins).
 - **Guided first‑time setup** – a four‑step setup wizard (location, privacy,

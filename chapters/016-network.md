@@ -73,7 +73,7 @@ This will save your eth0 and eth1 configurations so that they will load up in th
   has a gateway (unusual), give your primary interface a **lower** number.
   *(This is only visible with an Advanced or higher level setting in the UI tab.)*
 
-- **IP Forwarding** – This is typacally used when FPP connects to Wi‑Fi and also feeds a
+- **IP Forwarding** – This is typically used when FPP connects to Wi‑Fi and also feeds a
   controller/switch over Ethernet and you are not using a Proxy Host (not needed
   with a cape/hat or in standalone mode):
     - **Off** – no forwarding.
@@ -125,7 +125,7 @@ It will also list Available Networks if your Wi-Fi adapter can scan the networks
 - **Route Metric** – leave at default for most setups. If more than one interface
   has a gateway (unusual), give your primary interface a **lower** number.
   *(This is only visible with an Advanced or higher level setting in the UI tab.)*
-- **IP Forwarding** – This is typacally used when FPP connects to Wi‑Fi and also feeds a
+- **IP Forwarding** – This is typically used when FPP connects to Wi‑Fi and also feeds a
   controller/switch over Ethernet and you are not using a Proxy Host (not needed
   with a cape/hat or in standalone mode):
     - **Off** – no forwarding.
@@ -188,7 +188,7 @@ It will also list Available Networks if your Wi-Fi adapter can scan the networks
 
   This saves the configurations so they load in the correct order.
 
-## Global Network Settings (Host & DNS)
+## Global Network Settings (Host & DNS) {#global-network-settings}
 
 ![Network — Global Network Settings.](images/network-global.png)
 

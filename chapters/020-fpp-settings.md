@@ -37,7 +37,7 @@ or higher. If a setting described here is not visible, raise your UI Level.
 
 ## Playback {#playback}
 
-Configures general playback behaviour.
+Configures general playback behavior.
 
 ![Settings — Playback tab.](images/settings-playback.png)
 
@@ -88,7 +88,7 @@ The **Audio/Video** tab is substantially expanded in FPP 10, which uses a
 ![Settings — Audio/Video tab with the default Simple media backend.](images/settings-av.png)
 
 - **A/V Mode → Media Backend** – selects the media backend. **Simple Pipewire** is the default setting for most systems. **PipeWire (Advanced)** enables the full routing capabilities but is an advanced concept. See [PipeWire](#pipewire)
-- **Audio Output Device** – which device audio plays through: on‑board analogue
+- **Audio Output Device** – which device audio plays through: on‑board analog
   audio, a Raspberry Pi's HDMI output, or a USB sound card. FPP stores the choice
   by the sound card's stable ALSA name rather than its index, so it survives cards
   being probed in a different order (for example a USB device being added or
@@ -111,12 +111,12 @@ The **Audio/Video** tab is substantially expanded in FPP 10, which uses a
 - **Hardware Decoding** – use the hardware video decoder. Turning it off greatly
   increases CPU use but can give finer control over the video output.
   *(Advanced.)*
-- **General Audio** – master audio behaviour, including **Global Audio/Sequence
+- **General Audio** – master audio behavior, including **Global Audio/Sequence
   Offset** (a fine sync trim in ms) and **Disable Volume Slider**. **Configure
   Sound Card Aliases** gives friendly names to audio devices.
 - **Keep Audio Output Open** – keep FPP's audio output running all the time,
   instead of starting it when media is about to play and stopping it a few seconds
-  afterwards. Media that starts with no warning — a sound effect triggered by a
+  afterward. Media that starts with no warning — a sound effect triggered by a
   GPIO input, a command or the API — then plays without the start‑up delay, which
   can be most of a second on a BeagleBone. Scheduled playlists and back‑to‑back
   media already avoid that delay, so most shows do not need it; it costs a little
@@ -247,7 +247,7 @@ Clock (RTC) or internet the time resets on reboot.
 
 ## UI {#ui}
 
-Changes the appearance and behaviour of the web interface.
+Changes the appearance and behavior of the web interface.
 
 ![Settings — UI tab.](images/settings-ui.png)
 
@@ -298,9 +298,9 @@ Changes the appearance and behaviour of the web interface.
 
 **UI Colors:**
 
-- **Header Background Color** – colour the header to tell devices apart at a
+- **Header Background Color** – color the header to tell devices apart at a
   glance.
-- **Color Pairs** – the colours used in tables such as the Schedule Preview,
+- **Color Pairs** – the colors used in tables such as the Schedule Preview,
   making scheduling problems easier to spot.
 
 ### Keyboard Shortcuts {#keyboard-shortcuts}
@@ -446,7 +446,7 @@ Global input/output settings *(Advanced UI Level or higher)*.
 
 - **Bridge Input Source Priority** – when several senders transmit to the same
   input universe, lock onto one source and suppress the others. For **E1.31** the
-  priority byte in the packet header is honoured, so a higher‑priority source
+  priority byte in the packet header is honored, so a higher‑priority source
   always wins; for **ArtNet**, which has no priority field, the first source seen
   wins. In both cases, if the active source stops sending for longer than the
   input timeout, the next packet from any source takes over. **DDP** is
@@ -608,7 +608,7 @@ separate Raspberry Pi and BeagleBone variants).
   Select your OLED model here — 128×32 and 128×64 SSD1306/SH1106 displays, and
   128×128 **SH1107** displays, each in normal and flipped orientations.
 - **FPPD Boot Delay** – delay FPP's startup, useful if you power everything on
-  together and want routers/switches to initialise first. The **Auto** setting
+  together and want routers/switches to initialize first. The **Auto** setting
   waits for a valid time source before booting (falling back to internal time
   after 10 minutes).
 - **Prevent HDMI CEC at Boot** – stop the Raspberry Pi firmware sending the HDMI

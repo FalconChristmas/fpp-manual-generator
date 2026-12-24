@@ -34,6 +34,14 @@ status.png	index.php	4500
 # (10-marker) annotation numbering for the header/nav-bar walkthrough in
 # 008-overview-navigation.md — see annotations/status-nav.yaml.
 status-nav.png	index.php	4500
+# Network icons in the page header, one per state. Example interface data is handed to
+# FPP's own header code in the capture browser only, so no real addresses are shown. The rest of the header
+# is hidden so neighbouring items don't show at the edges of the crop.
+status-header-ethernet.png	index.php	4500	$('<style>').text('body *,body *::before,body *::after{visibility:hidden!important}.ipTooltip,.ipTooltip *,.ipTooltip *::before{visibility:visible!important}html,body{background:#171720!important}').appendTo('head');lastStatusJSON=Object.assign({},lastStatusJSON,{interfaces:[{ifname:'eth0',operstate:'UP',flags:[],addr_info:[{family:'inet',local:'192.168.1.101',prefixlen:24}]}]});headerCache.Interfaces='';RefreshHeaderBar();window.RefreshHeaderBar=function(){}		#header_IPs .ipTooltip
+status-header-ethernetLinkLocal.png	index.php	4500	$('<style>').text('body *,body *::before,body *::after{visibility:hidden!important}.ipTooltip,.ipTooltip *,.ipTooltip *::before{visibility:visible!important}html,body{background:#171720!important}').appendTo('head');lastStatusJSON=Object.assign({},lastStatusJSON,{interfaces:[{ifname:'eth0',operstate:'UP',flags:['DYNAMIC'],addr_info:[{family:'inet',local:'169.254.10.20',prefixlen:16}]}]});headerCache.Interfaces='';RefreshHeaderBar();window.RefreshHeaderBar=function(){}		#header_IPs .ipTooltip
+status-header-ethernetDown.png	index.php	4500	$('<style>').text('body *,body *::before,body *::after{visibility:hidden!important}.ipTooltip,.ipTooltip *,.ipTooltip *::before{visibility:visible!important}html,body{background:#171720!important}').appendTo('head');lastStatusJSON=Object.assign({},lastStatusJSON,{interfaces:[{ifname:'eth0',operstate:'DOWN',flags:['STATIC'],addr_info:[{family:'inet',local:'192.168.1.101',prefixlen:24}]}]});headerCache.Interfaces='';RefreshHeaderBar();window.RefreshHeaderBar=function(){}		#header_IPs .ipTooltip
+status-header-wifi.png	index.php	4500	$('<style>').text('body *,body *::before,body *::after{visibility:hidden!important}.ipTooltip,.ipTooltip *,.ipTooltip *::before{visibility:visible!important}html,body{background:#171720!important}').appendTo('head');lastStatusJSON=Object.assign({},lastStatusJSON,{interfaces:[{ifname:'wlan0',operstate:'UP',flags:[],addr_info:[{family:'inet',local:'192.168.1.102',prefixlen:24}],wifi:{level:-57,unit:'dBm',desc:'good'}}]});headerCache.Interfaces='';RefreshHeaderBar();window.RefreshHeaderBar=function(){}		#header_IPs .ipTooltip
+status-header-accessPoint.png	index.php	4500	$('<style>').text('body *,body *::before,body *::after{visibility:hidden!important}.ipTooltip,.ipTooltip *,.ipTooltip *::before{visibility:visible!important}html,body{background:#171720!important}').appendTo('head');lastStatusJSON=Object.assign({},lastStatusJSON,{interfaces:[{ifname:'wlan0',operstate:'UP',flags:[],addr_info:[{family:'inet',local:'192.168.8.1',prefixlen:24}]}]});headerCache.Interfaces='';RefreshHeaderBar();window.RefreshHeaderBar=function(){}		#header_IPs .ipTooltip
 # networkconfig.php has three primary tabs (Interface Settings, Global Network
 # Settings, Tethering); Interface Settings has one secondary tab per detected
 # interface (eth0, wlan0, ...). Unlike settings.php this page does not read
@@ -43,7 +51,9 @@ network-interface-eth0.png	networkconfig.php	4500
 # wlan0 sub-tab under Interface Settings (default tab is eth0). Clicking the
 # link (rather than driving bootstrap.Tab directly) also fires its onclick
 # handler, which AJAX-loads the wlan0 config -- give it a moment to arrive.
-network-interface-wlan0.png	networkconfig.php	4500	document.getElementById('wlan0-tab').click()
+# The real Wi-Fi name is replaced with "YourNetwork" and neighbouring networks are
+# dropped from the scan, in the capture browser only. Keep that if you edit this line.
+network-interface-wlan0.png	networkconfig.php	4500	$.get('api/network/interface/wlan0').then(function(c){var own=[c.SSID,c.BACKUPSSID].filter(Boolean);$.ajaxPrefilter(function(o){if(o.url.indexOf('api/network')<0)return;o.dataFilter=function(t){try{return JSON.stringify(JSON.parse(t,function(k,v){if(typeof v==='string')own.forEach(function(n){v=v.split(n).join('YourNetwork')});if(k==='networks'&&Array.isArray(v))v=v.filter(function(n){return n.SSID==='YourNetwork'});return v}))}catch(e){return t}}});document.getElementById('wlan0-tab').click()})
 network-global.png	networkconfig.php	4500	document.getElementById('tab-global-network-tab').click()
 network-tethering.png	networkconfig.php	4500	document.getElementById('tab-tethering-tab').click()
 multiSync.png	multisync.php	4500

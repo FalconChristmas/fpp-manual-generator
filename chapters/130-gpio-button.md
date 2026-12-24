@@ -81,7 +81,7 @@ And the GPIO trigger itself fires on one of two edges:
 - **Rising trigger** – the voltage on the pin transitions from ground to a
   positive voltage (roughly 1.3 V or higher).
 - **Falling trigger** – the voltage transitions from a positive voltage back
-  towards ground.
+  toward ground.
 
 Which edge corresponds to a press depends on the combination of: whether the
 pin is pulled high or low, whether the switch is Normally Open or Normally

@@ -39,9 +39,9 @@ to it:
       old FPP versions.
     - **V2** – a compressed format, more efficient than V1, containing all of
       the sequence's channel data.
-    - **V2 Sparse/zstd** – a compressed format customised to the device,
+    - **V2 Sparse/zstd** – a compressed format customized to the device,
       containing only the channels that device needs — saves a lot of space.
-    - **V2 Sparse/zstd Uncompressed** – the same per‑device customisation as
+    - **V2 Sparse/zstd Uncompressed** – the same per‑device customization as
       above, but left uncompressed for controllers that cannot handle
       compression (uncommon).
 - **Media** – when ticked, uploads the media file (.mp3/.mp4) associated with
