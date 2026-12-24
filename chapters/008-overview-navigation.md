@@ -90,7 +90,7 @@ specific to the current page.
 At the bottom of every page are shortcuts to commonly used device functions:
 
 - **Run FPP Command** – opens a popup to run one of the pre‑programmed FPP
-  Commands (see *Commands, Effects and Testing*).
+  Commands (see [FPP Commands](#fpp-commands)).
 - **FPP Mode** – change the FPP mode (see below).
 - **Reboot** / **Shutdown** – restart or power down the device.
 - **Restart FPPD** – stop and restart the FPP daemon, reloading many
@@ -106,24 +106,43 @@ FPP runs in one of two primary modes:
    ways:
     - **a. Output E1.31/DDP/ArtNet** to other controllers or FPP devices — sending
       the full pixel data frame by frame. Common on a wired network driving one
-      or more controllers. This requires the appropriate **Channel Outputs** to
-      be configured.
+      or more controllers that do not support the Multisync protocol. This requires 
+      the appropriate **Channel Outputs** to be configured.
     - **b. Send MultiSync packets** — used when you have more than one FPP device
-      and want them synchronized via small sync packets. Each **remote** needs
-      only a copy of the sequence (`.fseq`) files; the **player** holds the
+      and want them synchronized via small sync packets (or devices that support MultiSync).
+      Each **remote** needs only a copy of the sequence (`.fseq`) files; the **player** holds the
       playlists and schedules.
 2. **Remote** – used to synchronize this device (and its attached controller or
    cape) to a player, in one of two ways:
     - **a. MultiSync** — the remote listens for MultiSync packets from a player and
       syncs its output to match. The remote needs a copy of every sequence
       (`.fseq`) that will be played (see the [MultiSync](#multisync) chapter).
+
+        > **Tip:** Use FPP Connect in xLights to upload your sequences using the v2 Sparse format;
+        > this will save a lot of space on your SD card.
+
     - **b. E1.31/DDP/ArtNet** — the remote receives streamed data instead; this
        requires the input to be configured (see [Channel Inputs](#channel-inputs) and
        [Separate Network](#separate-network)).
 
 ## Update indicators
 
-- A **minor** upgrade (same development branch) shows an orange icon in the
-  header; click it to go to *System Upgrade* and update.
-- A **major** upgrade (new branch) shows an orange bar offering the upgrade;
-  clicking the button takes you to *System Upgrade*.
+FPP tells you when an update is available. What you see depends on the kind of
+update:
+
+- **Fixes for your version** – an orange icon appears in the header, beside the
+  version number. Click it to go to *System Upgrade* and update.
+
+    ![The update icon beside the version number.](images/status-header-updateIcon.png)
+
+- **Minor upgrade** (a newer release of the same major version, e.g. 10.5 to
+  10.6) – the orange icon appears, along with an orange bar offering the upgrade.
+  Clicking the button in the bar opens the release notes; click **Upgrade** there
+  to install it.
+
+    ![The minor upgrade bar.](images/global-upgradeBanner.png)
+
+- **Major upgrade** (a new major version, e.g. 9.5 to 10.6) – only the orange icon
+  appears. A major upgrade needs a new operating system image, so click the icon
+  to go to *System Upgrade* and use **Upgrade OS**. Make an
+  [FPP Backup](#fpp-backup) first.

@@ -54,7 +54,7 @@ triggers, GPIO and MQTT commands, testing, pixel‑overlay commands, and the
 > field in the FPP Command Editor to find out what it expects — including the
 > newer *ifNotRunning* and MultiSync arguments.
 
-## Available FPP Commands (selection)
+## Available FPP Commands (selection) {#fpp-commands}
 
 The command list is extensive; commonly used commands include:
 
