@@ -59,16 +59,16 @@ status. You should remedy any abnormal conditions.**
 3. **Repeat** – if ticked when you manually start a playlist or sequence, it
    keeps playing until stopped manually.
 4. **Player controls** – control the currently queued playlist:
-    a. **Play** – play the queued playlist from the selected element. If
+
+    - a. **Play** – play the queued playlist from the selected element. If
        **Repeat** is ticked it keeps playing until stopped manually or a
        scheduled playlist starts.
-    b. **Previous** – step to the previous playlist item.
-    c. **Next** – step to the next playlist item.
-    d. **Stop Gracefully** – finish the current song, then stop. **Previous** and
+    - b. **Previous** – step to the previous playlist item.
+    - c. **Next** – step to the next playlist item.
+    - d. **Stop Gracefully** – finish the current song, then stop. **Previous** and
        **Next** still work while a playlist is stopping.
-    e. **Stop After Loop** – stop when the end of the current playlist loop is
-       reached.
-    f. **Stop Now** – stop immediately.
+    - e. **Stop After Loop** – stop when the end of the current playlist loop is reached.
+    - f. **Stop Now** – stop immediately.
 5. **Song Status** – shows how long the current song has been playing and how
    much time remains; it also indicates if the playlist is set to random order.   
 6. **Volume** – controls the output volume for the currently playing sequence.

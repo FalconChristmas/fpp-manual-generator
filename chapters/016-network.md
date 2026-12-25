@@ -9,7 +9,7 @@ The page has three tabs: **Interface Settings**, **Global Network Settings**
 ![Network — Interface Settings.](images/network-interface-eth0.png)
 
 > **Note:** This page shows some Advanced Level settings that you probably won't use.
-> see more information below.
+> See more information below.
 
 Because there are so many ways to configure a network, these settings cause many
 people difficulty. The basic setup earlier in this manual will get you running,

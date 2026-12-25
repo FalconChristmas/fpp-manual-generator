@@ -143,6 +143,5 @@ update:
     ![The minor upgrade bar.](images/global-upgradeBanner.png)
 
 - **Major upgrade** (a new major version, e.g. 9.5 to 10.6) – only the orange icon
-  appears. A major upgrade needs a new operating system image, so click the icon
-  to go to *System Upgrade* and use **Upgrade OS**. Make an
-  [FPP Backup](#fpp-backup) first.
+  appears. A major upgrade might need a new operating system image, so click the icon
+  to go to *System Upgrade* and use **Upgrade OS**. Make an [FPP Backup](#fpp-backup) first.
