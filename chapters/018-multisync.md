@@ -47,7 +47,7 @@ header color, and the header fields/arrows to filter and sort. Columns include:
 - **Git Version** – software status: **red** = an upgrade is available, **green**
   = up to date, **black** = the device could not report (usually a network/DNS
   configuration error).
-- Utilization- This will show the utilization of various system resources like CPU, 
+- **Utilization** - This will show the utilization of various system resources like CPU, 
 - Memory and uptime.
 
 ## Display and sending options

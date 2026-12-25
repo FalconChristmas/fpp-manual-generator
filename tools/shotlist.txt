@@ -6,7 +6,8 @@
 #
 # Output names follow page[-part][-detail].png - see "Image names" in CLAUDE.md.
 # Set the FPP being captured to the Advanced UI level first, so one shot per page
-# shows the Advanced settings too (they carry their own icon).
+# shows the Advanced settings too (they carry their own icon). The FPP Settings tabs are
+# the exception: shoot those at the Developer level (see that section).
 #
 # Requires a running FPP reachable at the base URL (default http://localhost).
 # Screens that need cape hardware or an xLights-uploaded show are noted below.
@@ -75,13 +76,18 @@ effects-startModal.png	effects.php	5500	$('#tblEffectLibraryBody .buttons').firs
 testing.png	testing.php	4500
 
 # ---- FPP Settings (one shot per tab, via hash) ----
+# Shoot these at the Developer UI level: the Developer tab only exists at that level.
+# Title and search bar only. A see-through box is laid over both to give the crop its
+# area; the page itself is not changed.
+settings-search.png	settings.php#settings-playback	4500	(function(){var a=document.querySelector('.mainContainer h1.title').getBoundingClientRect(),b=document.querySelector('#settingsSearchBar label').getBoundingClientRect(),c=document.querySelector('#settingsSearchBar .input-group').getBoundingClientRect();$('<div id="searchCrop">').css({position:'absolute',pointerEvents:'none',left:Math.min(a.left,c.left)+scrollX,top:a.top+scrollY,width:b.right-Math.min(a.left,c.left)+12,height:c.bottom-a.top}).appendTo('body')})()		#searchCrop
 settings-playback.png	settings.php#settings-playback	4500
 # Audio/Video tab, once per Media Backend. Each shot sets the dropdown in the browser
 # and calls the page's own show/hide function; nothing is saved, so the device keeps
 # its real backend. Don't trigger the dropdown's change event - that saves it.
 settings-av.png	settings.php#settings-av	4500	$('#MediaBackend').val('pipewire-simple');UpdateMediaBackendChildren(0)
 settings-av-pipewire.png	settings.php#settings-av	4500	$('#MediaBackend').val('pipewire');UpdateMediaBackendChildren(0)
-settings-localization.png	settings.php#settings-localization	4000
+# Example location, set in the browser only, so the device's real one is not shown.
+settings-localization.png	settings.php#settings-localization	4000	$('#TimeZone').val('America/Denver');$('#Latitude').val('39.7392');$('#Longitude').val('-104.9903')
 settings-ui.png	settings.php#settings-ui	4000
 settings-email.png	settings.php#settings-email	4000
 settings-mqtt.png	settings.php#settings-mqtt	4000
@@ -92,12 +98,15 @@ settings-services.png	settings.php#settings-services	4000
 # Clipped above "Mounted USB Device Actions": since FPP 10.1 that section also
 # lists the SD card FPP runs from, with every open file on it (>20000px tall).
 settings-storage.png	settings.php#settings-storage	5000		735
-settings-system.png	settings.php#settings-system	4500
+# Blanks the installed SSH keys in the browser only.
+settings-system.png	settings.php#settings-system	4500	$('#sshKeys').val('')
 # The Reset FPP Config dialog (Settings -> System -> Reset FPP Config).
 settings-system-resetConfigModal.png	settings.php#settings-system	5500	ShowResetConfigPopup()	1150
 settings-ui-keyBindingsModal.png	settings.php#settings-ui	5500	OpenKeyBindingsDialog()	1100
 global-diagnosticReportModal.png	troubleshooting.php	5500	DisplayErrorReportDialog()	1100
-settings-developer.png	settings.php#settings-developer	4000
+# This tab checks GitHub for branches before it appears, so wait for it (up to 60 s). The
+# GitHub user name and token are blanked in the browser only.
+settings-developer.png	settings.php#settings-developer	4000	new Promise(function(r){var n=0,t=setInterval(function(){if($('#gitBranch').length||++n>120){clearInterval(t);$('#gitHubUser,#gitHubPAT').val('');r()}},500)})
 
 # ---- PipeWire audio/video pipeline (Settings -> Audio/Video buttons) ----
 pipewireRoutingMatrix.png	pipewire-routing-matrix.php	6000

@@ -6,20 +6,6 @@ a row of tabs across the top of the page: **Playback**, **Audio/Video**,
 **Localization**, **UI**, **Email**, **MQTT**, **Privacy**, **Input/Output**,
 **Logging**, **Services**, **Storage**, **System** and **Developer**.
 
-> **Note:** The FPP Settings page displays differently depending on your UI Level,
-> hardware and mode. Most settings save immediately; some prompt you to **Restart
-> FPPD** or **Reboot** before they take effect.
-
-**Searching settings.** If you know what a setting does but not which tab it is on,
-type into the **search box** above the tabs. As you type, the tabs are replaced by
-one list of matching settings grouped under their tab name; you can change a
-setting right there in the results, or click a tab name to jump to that tab. Clear
-the box (or press **Esc**) to get the tabs back. The search matches each setting's
-name, its internal setting name, the choices in its drop‑down and its current
-value; tick **Include tooltip text** to search the help text behind each setting's
-help icon as well. Only settings visible at your current UI Level are searched, and
-the **Storage** tab is not included.
-
 ## UI Levels
 
 FPP has several **UI Levels** that show more or fewer settings so that advanced
@@ -34,6 +20,22 @@ level at which they appear:
 Settings with no icon appear at all levels. Throughout this chapter, items marked
 *(Advanced)*, *(Experimental)* or *(Developer)* are only visible at that UI Level
 or higher. If a setting described here is not visible, raise your UI Level.
+
+> **Note:** The FPP Settings page displays differently depending on your UI Level,
+> hardware and mode. Most settings save immediately; some prompt you to **Restart
+> FPPD** or **Reboot** before they take effect.
+
+![The search box and the Include tooltip text option.](images/settings-search.png)
+
+**Searching settings.** If you know what a setting does but not which tab it is on,
+type into the **search box** above the tabs. As you type, the tabs are replaced by
+one list of matching settings grouped under their tab name; you can change a
+setting right there in the results, or click a tab name to jump to that tab. Clear
+the box (or press **Esc**) to get the tabs back. The search matches each setting's
+name, its internal setting name, the choices in its drop‑down and its current
+value; tick **Include tooltip text** to search the help text behind each setting's
+help icon as well. Only settings visible at your current UI Level are searched, and
+the **Storage** tab is not included.
 
 ## Playback {#playback}
 
@@ -57,19 +59,14 @@ Configures general playback behavior.
   enabled, blank the screen after this many minutes with no activity.
   *(Developer.)*
 - **Open/Start Delay** – a delay (ms) before playback begins.
-- **Local Media/Sequence Offset** – trims the synchronization between media and
-  sequences on *this* device, in milliseconds. A positive value moves the media
-  ahead, a negative value moves it back. Requires an FPPD restart. *(Advanced.)*
-- **Remote Media/Sequence Offset** – the same trim applied to an FPP **remote**,
-  in milliseconds. Requires an FPPD restart on the remote. *(Advanced.)*
+- **Remote Media/Sequence Offset** *(Remote mode only)* – trims the timing of an FPP
+  **remote** against the player, in milliseconds. A positive value moves the remote
+  ahead, a negative value moves it back. Requires an FPPD restart on the remote.
+  *(Advanced.)*
 
-  > **Warning:** Both offsets apply to **every** media file, not one at a time. If
-  > individual files need different offsets, fix the audio files or sequences
-  > themselves rather than using these settings.
-
-- **Ignore Media Sync Packets** – on a remote, start and stop media when the
-  player says so, but make no attempt to keep it in sync during playback. The
-  media runs more smoothly but may drift away from the player. *(Advanced.)*
+  > **Warning:** This offset applies to **every** sequence and media file, not one at
+  > a time. If individual files need different offsets, fix the files themselves
+  > rather than using this setting.
 
 **Scheduler** sub‑settings:
 
@@ -111,9 +108,25 @@ The **Audio/Video** tab is substantially expanded in FPP 10, which uses a
 - **Hardware Decoding** – use the hardware video decoder. Turning it off greatly
   increases CPU use but can give finer control over the video output.
   *(Advanced.)*
+- **Local Media/Sequence Offset** *(Player mode only)* – trims the synchronization
+  between media and sequences on *this* device, in milliseconds. A positive value
+  moves the media ahead, a negative value moves it back. Requires an FPPD restart.
+  Only shown with the **Simple** media backend. *(Advanced.)*
+
+  > **Warning:** This offset applies to **every** media file, not one at a time. If
+  > individual files need different offsets, fix the audio files or sequences
+  > themselves rather than using this setting.
+
+- **Ignore Media Sync Packets** *(Remote mode only)* – start and stop media when the
+  player says so, but make no attempt to keep it in sync during playback. The
+  media runs more smoothly but may drift away from the player. Only shown with the
+  **Simple** media backend. *(Advanced.)*
 - **General Audio** – master audio behavior, including **Global Audio/Sequence
   Offset** (a fine sync trim in ms) and **Disable Volume Slider**. **Configure
   Sound Card Aliases** gives friendly names to audio devices.
+- **Disable IP announcement** – during boot FPP announces its IP addresses over
+  the audio output. Tick this for production use, when the audio output feeds
+  an FM transmitter or your show speakers.
 - **Keep Audio Output Open** – keep FPP's audio output running all the time,
   instead of starting it when media is about to play and stopping it a few seconds
   afterward. Media that starts with no warning — a sound effect triggered by a
@@ -172,8 +185,8 @@ backend). All of them need a reboot:
   powered on when the Pi boots. While this is on, the Pi's composite output cannot
   be used.
 - **Enable HDMI Display** *(BeagleBone Black)* – turns on the board's HDMI port.
-  Many GPIO pins are disabled while it is on, which stops most capes from working.
-  *(Advanced.)*
+  Many GPIO pins are disabled while it is on, which stops most capes from working,
+  so only turn it on if you are not using a cape. *(Advanced.)*
 - **Force HDMI Resolution** (and **Force Port 2 HDMI Resolution** on a Pi 4 or 5) –
   pin the output to a given resolution instead of whatever the monitor reports at
   boot. The list shows the modes your board can drive.
@@ -280,6 +293,9 @@ Changes the appearance and behavior of the web interface.
 - **File Manager Hide Empty Tabs** – hide File Manager tabs that contain no files.
   A tab reappears as soon as a file of that type is uploaded, and the tab you are
   on is never hidden. *(Advanced.)*
+- **Hide Cape Controlled GPIO Pins** – on by default. Hides GPIO pins the fitted
+  cape is already using from the GPIO pin control page, so you cannot change a pin
+  the cape depends on by accident. *(Advanced.)*
 - **Theme** – controls the web interface's appearance. **System Default** follows
   your browser or operating system's dark‑mode preference; **Light** and **Dark**
   override it and always use that theme.
@@ -451,9 +467,6 @@ Global input/output settings *(Advanced UI Level or higher)*.
   wins. In both cases, if the active source stops sending for longer than the
   input timeout, the next packet from any source takes over. **DDP** is
   unaffected. *(Advanced.)*
-- **Hide Cape Controlled GPIO Pins** – on by default. Hides GPIO pins the fitted
-  cape is already using from the GPIO pin control page, so you cannot change a pin
-  the cape depends on by accident. *(Advanced.)*
 
 **Output Control** *(Advanced)*:
 
@@ -597,9 +610,6 @@ separate Raspberry Pi and BeagleBone variants).
 - **Fan On Temperature** – the temperature above which that cooling fan switches
   on (default 70 C). Fan state is reported on the [System Health Check](#system-health-check) page.
   *(Advanced.)*
-- **Disable IP announcement** – during boot FPP announces its IP addresses over
-  the audio output. Turn this off for production use, when the audio output feeds
-  an FM transmitter or your show speakers.
 - **Override UUID** – set the UUID FPP uses for FPP Connect de‑duplication, stats
   and services, instead of deriving it from the board's serial number. Only needed
   when two devices end up reporting the same identity. *(Advanced.)*
@@ -618,23 +628,8 @@ separate Raspberry Pi and BeagleBone variants).
   until someone uses its remote. Only enable it if you would rather the display
   did not come on by itself. A plain monitor is unaffected, and it does not apply
   to a Pi 5. *(Pi only; requires a reboot.)*
-- **Enable HDMI Display** – enable the HDMI port on a BeagleBone.
-  *(BeagleBone only, Advanced.)*
-
-> **Warning:** Enabling the BeagleBone's HDMI port **disables many GPIO pins**,
-> which will stop most capes working. Only turn it on if you are not using a
-> cape.
-
 - **BeagleBone LEDs** – control or disable the five on‑board LEDs (commonly
   disabled if distracting; defaults recommended). *(BeagleBone only.)*
-- **Reboot If USB WiFi Adapter Fails** – on by default. Some USB Wi‑Fi adapters
-  intermittently lose their USB connection while booting: the adapter is detected
-  and the interface appears, but the radio never connects, leaving FPP running
-  normally yet unreachable over the network. When FPP detects this specific
-  failure it reboots to recover. It will only do so when USB errors are present
-  *and* no other connection has an IP address — so an access point being switched
-  off or out of range will not trigger one — and it gives up after two attempts so
-  it can never boot‑loop. *(Advanced.)*
 - **OS Password** – the password for SSH and similar access; the default `falcon`
   is recommended.
 - **SSH Keys** – configure SSH keys to authenticate with a key instead of a
