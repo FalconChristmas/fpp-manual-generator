@@ -6,6 +6,7 @@ a **Port Status** entry is available under *Status/Control*.
 ![The Port Status page.](images/portStatus.png)
 
 This will list all of the ports along with the status and current being passed through the fuses.
+
 - Enabled- The icon next to this will indicate the state of that port.
     - Green circle with check mark- Port is enabled and outputting voltage
     - Blue circle with x- The port is disabled and not outputting voltage

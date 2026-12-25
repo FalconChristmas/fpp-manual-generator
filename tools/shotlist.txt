@@ -154,11 +154,12 @@ channelInputs.png	channelinputs.php	4500
 # Fills in one example DDP row so the per-row controls (Ping / Open) are visible.
 # Nothing is saved: the row only exists in the browser until Save is clicked.
 channelOutputs.png	channeloutputs.php	5000	$('#txtUniverseCount').val(1);SetUniverseCount(0);$('#E131Enabled').prop('checked',true);$('.universeType').val(4).trigger('change');$('.txtDesc').val('Mega Tree');$('.txtIP').val('192.168.1.50').trigger('change');$('#outputOffWarning').hide()
-outputProcessors.png	outputprocessors.php	4500
-gpioInputs.png	gpio.php	4500
-# The Configure GPIO Trigger dialog. Needs at least one trigger already defined
-# (openEditModal(0) edits the first); use openAddModal() on a device with none.
-gpioInputs-editModal.png	gpio.php	5500	openEditModal(0)	1250
+# Example entries, added in the browser only; nothing is saved.
+outputProcessors.png	outputprocessors.php	4500	PopulateOutputProcessorTable({"outputProcessors":[{"type":"Remap","active":1,"description":"Mini tree moved to port 3","source":601,"destination":1201,"count":300,"loops":1,"reverse":0},{"type":"Brightness","active":1,"description":"Dim the arches","start":1801,"count":600,"brightness":60,"gamma":1.0}]},models)
+# Example triggers, added in the browser only; nothing is saved.
+gpioInputs.png	gpio.php	4500	gpioTriggers=[{"pin":"P1-11","enabled":true,"mode":"gpio_pu","desc":"Next song button","falling":[{"command":"Next Playlist Item","args":[]}],"holdTime":2000,"hold":[{"command":"Stop Now","args":[]}]},{"pin":"P1-13","enabled":false,"mode":"gpio_pd","desc":"Motion sensor","rising":[{"command":"Volume Set","args":["70"]}]}].map(normalizeTrigger);renderTriggerList()
+# The Configure GPIO Trigger dialog, opened on the first example trigger.
+gpioInputs-editModal.png	gpio.php	5500	gpioTriggers=[{"pin":"P1-11","enabled":true,"mode":"gpio_pu","desc":"Next song button","falling":[{"command":"Next Playlist Item","args":[]}],"holdTime":2000,"hold":[{"command":"Stop Now","args":[]}]},{"pin":"P1-13","enabled":false,"mode":"gpio_pd","desc":"Motion sensor","rising":[{"command":"Volume Set","args":["70"]}]}].map(normalizeTrigger);renderTriggerList();openEditModal(0)	1250
 # Overlay models page clipped to the top (full page can be >12000px tall):
 pixelOverlayModels.png	pixeloverlaymodels.php	5000		1500
 # Overlay preview modals below use model/submodel names present on this device;
@@ -185,9 +186,12 @@ systemHealth.png	system-stats.php	14000
 # addresses, neighbouring Wi-Fi networks and other details of the local network.
 troubleshooting.png	troubleshooting.php	6000		500
 
-# ---- Cape-hardware screens (capture on a cape-enabled device) ----
-# Cape Info renders on any device with a cape/hat fitted.
-capeInfo.png	cape-info.php	5000
-# Port Status (renamed from Current Monitor in FPP 10) only appears on capes
-# whose cape-info advertises "currentMonitoring".
-# port-status.png	currentmonitor.php	5000
+# ---- Port Status ----
+# Example readings, given to the page in the browser only, so every state shows and no
+# pixels need to be connected. Only the page body is captured, so this works on a device
+# without a current-monitoring cape too (though it has no menu entry for the page). The
+# wait lets replies already on their way arrive first, or they replace the example.
+portStatus.png	currentmonitor.php	6000	(function(){var d=[{"name":"Port 1","row":1,"col":1,"enabled":true,"status":true,"ma":1129},{"name":"Port 2","row":2,"col":1,"enabled":true,"status":true,"ma":12},{"name":"Port 3","row":1,"col":2,"enabled":true,"status":true,"ma":586},{"name":"Port 4","row":2,"col":2,"enabled":false,"status":true,"ma":0},{"name":"Port 5","row":1,"col":3,"enabled":true,"status":true,"ma":840},{"name":"Port 6","row":2,"col":3,"enabled":false,"status":false,"ma":0},{"name":"Port 7","row":1,"col":4,"enabled":true,"status":true,"ma":713},{"name":"Port 8","row":2,"col":4,"enabled":true,"status":true,"ma":19}],g=$.get;$.get=function(u,f){if(u==='api/fppd/ports'){f(d);return}return g.apply(this,arguments)}})();new Promise(function(r){setTimeout(r,5000)})		.mainContainer
+portStatus-countPixels.png	currentmonitor.php	6000	(function(){var d=[{"name":"Port 1","row":1,"col":1,"enabled":true,"status":true,"ma":228,"pixelCount":96},{"name":"Port 2","row":2,"col":1,"enabled":true,"status":true,"ma":13,"pixelCount":0},{"name":"Port 3","row":1,"col":2,"enabled":true,"status":true,"ma":119,"pixelCount":50},{"name":"Port 4","row":2,"col":2,"enabled":true,"status":true,"ma":5,"pixelCount":0},{"name":"Port 5","row":1,"col":3,"enabled":true,"status":true,"ma":171,"pixelCount":72},{"name":"Port 6","row":2,"col":3,"enabled":true,"status":true,"ma":5,"pixelCount":0},{"name":"Port 7","row":1,"col":4,"enabled":true,"status":true,"ma":239,"pixelCount":100},{"name":"Port 8","row":2,"col":4,"enabled":true,"status":true,"ma":18,"pixelCount":0}],g=$.get;$.get=function(u,f){if(u==='api/fppd/ports'){f(d);return}return g.apply(this,arguments)}})();new Promise(function(r){setTimeout(r,5000)})		.mainContainer
+
+# Cape Info and the Pixel Strings tab need a fitted cape: see shotlist-beaglebone.txt.

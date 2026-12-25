@@ -1,4 +1,4 @@
-# FPP v10 manual — screenshots that need a BeagleBone Black.
+# FPP v10 manual — screenshots that need a BeagleBone Black, some with a cape fitted.
 # Same columns and rules as shotlist.txt, kept apart because a normal capture run
 # points at a Raspberry Pi, which does not show these settings. Run with:
 #   ./capture.sh http://<beaglebone-address> tools/shotlist-beaglebone.txt
@@ -14,3 +14,9 @@ settings-system-beagleBone.png	settings.php#settings-system	15000	$('#sshKeys').
 settings-av-beagleBoneHdmi.png	settings.php#settings-av	15000	(function(){var h=$('#settings-av h2').filter(function(){return $(this).text().trim()=='HDMI Display'})[0].getBoundingClientRect(),r=$('#EnableBBBHDMIRow')[0].getBoundingClientRect();$('<div id="hdmiCrop">').css({position:'absolute',pointerEvents:'none',left:h.left+scrollX,top:h.top+scrollY,width:480,height:r.bottom-h.top}).appendTo('body')})()		#hdmiCrop
 # Clipped above "Mounted USB Device Actions", as in shotlist.txt.
 settings-storage-beagleBone.png	settings.php#settings-storage	17000		812
+
+# ---- Need a cape (shot with a K8-B) ----
+# Shows an example serial number, in the browser only.
+capeInfo.png	cape-info.php	12000	$('#eeprom-about').find('*').contents().filter(function(){return this.nodeType===3&&/^\s*[A-Z0-9]{8,}\s*$/.test(this.nodeValue)&&/\d{6}/.test(this.nodeValue)}).each(function(){this.nodeValue='W123456789012'})		.mainContainer
+# FPP opens this page on the cape's Pixel Strings tab when it is the one in use.
+channelOutputs-pixelStrings.png	channeloutputs.php	15000
