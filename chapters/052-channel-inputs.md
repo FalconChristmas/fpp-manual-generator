@@ -5,7 +5,7 @@ the controllers connected to FPP, and other input/output settings. The **Channel
 Inputs** page identifies incoming data this FPP should "listen to" — turning FPP
 into a **bridge**. Open **Input/Output Setup → Channel Inputs**.
 
-![The Channel Inputs page.](images/channel-inputs.png)
+![The Channel Inputs page.](images/channelInputs.png)
 
 Configuring inputs lets you control your lights/props directly from **xLights**,
 **xSchedule** or other software, and is useful for testing from xLights. If you
@@ -20,7 +20,7 @@ device, enable the input (and, for E1.31/ArtNet, configure it). Any events or
 output processes triggered by channel data are still processed.
 
 > **Note:** For **DDP** you do **not** need to configure inputs — just enable the
-> input, and FPP receives and recognises DDP packets automatically. Do not enter
+> input, and FPP receives and recognizes DDP packets automatically. Do not enter
 > E1.31/ArtNet universes that other FPPs are already using.
 
 ## E1.31/ArtNet/DDP Inputs
@@ -88,4 +88,4 @@ Click **Save** when done, then **Restart FPPD** when prompted.
 
 > **Note:** Serial ports only appear here when FPP detects the adapter, so plug it
 > in before loading the page. If the row you expect is missing, check the adapter
-> is recognised under *Help → Troubleshooting Commands → USB*.
+> is recognized under *Help → Troubleshooting Commands → USB*.

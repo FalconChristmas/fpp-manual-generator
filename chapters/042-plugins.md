@@ -65,6 +65,12 @@ never as up to date. Updating a plugin also installs any new dependencies it
 needs, and an upgrade reloads the plugin inside FPPD rather than needing a
 restart.
 
+**Plugins that change FPP's own files.** Plugins are meant to stay in their own
+directory. If one edits FPP's files while installing or updating, FPP shows a
+warning naming it. To clear the warning, update FPP: the update sets the edits aside
+and saves a copy of them in the logs folder. The plugin may then stop working
+properly; if it does, report it to the plugin's author.
+
 > **Note:** In FPP 10 plugins can be loaded and unloaded while FPP is running, so
 > installing or removing one no longer always means restarting FPPD. FPP will tell
 > you when a restart *is* needed. After an FPPOS upgrade, FPP prompts you to
@@ -88,7 +94,7 @@ time you install a plugin, FPP shows a short note saying so and asks you to
 continue (once per player, and again after each major FPP upgrade).
 
 To help you choose, each plugin's author fills in a short **privacy disclosure**,
-which FPP turns into six coloured lights — small dots on the card, and in full when
+which FPP turns into six colored lights — small dots on the card, and in full when
 you click the card or press **Install**:
 
 | Light | Question it answers |
@@ -102,7 +108,7 @@ you click the card or press **Install**:
 
 **Green** means the author says there is nothing to report under that heading;
 **amber** and **red** describe something you may want to know about, such as
-sending data to an online service or including closed‑source code. **Grey** means
+sending data to an online service or including closed‑source code. **Gray** means
 the author left that heading out. Hover a light to read what the author wrote, or
 tap it to open **Full disclosure**. If the author has written no disclosure at
 all, FPP says so in red, every light reads *not disclosed*, and the button reads
@@ -110,7 +116,7 @@ all, FPP says so in red, every light reads *not disclosed*, and the button reads
 
 > **Note:** The lights come from what the author wrote. Listed plugins are scanned
 > automatically to compare the disclosure with the code when they join the list
-> and from time to time afterwards, which catches many omissions — but it is not
+> and from time to time afterward, which catches many omissions — but it is not
 > an audit, it cannot see inside closed‑source parts, and a plugin loaded from a
 > URL has had no scan at all. The lights describe what a plugin says it does; they
 > do not limit what it can do.

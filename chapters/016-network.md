@@ -6,10 +6,10 @@ Networking works similarly whether wired or wireless, and the two work together.
 The page has three tabs: **Interface Settings**, **Global Network Settings**
 (host and DNS), and **Tethering**.
 
-![Network — Interface Settings.](images/network-interface-settings-eth0.png)
+![Network — Interface Settings.](images/network-interface-eth0.png)
 
 > **Note:** This page shows some Advanced Level settings that you probably won't use.
-> see more information below.
+> See more information below.
 
 Because there are so many ways to configure a network, these settings cause many
 people difficulty. The basic setup earlier in this manual will get you running,
@@ -33,7 +33,7 @@ if you add adapters, though that is uncommon): **eth0** for wired Ethernet and
 **wlan0** for wireless. If you have both, configure each separately.
 
 **eth0 Interface**
-![Network — eth0 Interface Settings.](images/network-interface-settings-eth0.png)
+![Network — eth0 Interface Settings.](images/network-interface-eth0.png)
 
 - **Interface Mode:**
     - **Static** – you assign the IP address. You must ensure each address is
@@ -73,7 +73,7 @@ This will save your eth0 and eth1 configurations so that they will load up in th
   has a gateway (unusual), give your primary interface a **lower** number.
   *(This is only visible with an Advanced or higher level setting in the UI tab.)*
 
-- **IP Forwarding** – This is typacally used when FPP connects to Wi‑Fi and also feeds a
+- **IP Forwarding** – This is typically used when FPP connects to Wi‑Fi and also feeds a
   controller/switch over Ethernet and you are not using a Proxy Host (not needed
   with a cape/hat or in standalone mode):
     - **Off** – no forwarding.
@@ -86,7 +86,7 @@ This will save your eth0 and eth1 configurations so that they will load up in th
 
 > **Note:** This replaces the old "Enable Routing between network interfaces"
 > option on the former Interface Routing tab and is typically used on the wlan0 interface **NOT the eth0**
-> 
+
 - **DHCP Server** – let FPP hand out IP addresses to connected devices — useful on a
   *Separate Show Network* with no router. Only **one** device on a network should
   issue DHCP, and it must have a static IP.
@@ -112,7 +112,7 @@ This will save your eth0 and eth1 configurations so that they will load up in th
 
 **wlan0** Interface
 
-![Network — Interface Settings, wlan0.](images/network-interface-settings-wlan0.png)
+![Network — Interface Settings, wlan0.](images/network-interface-wlan0.png)
 
 This page will have information about your current Wi-Fi connection such as **Connection Status** 
 It will also list Available Networks if your Wi-Fi adapter can scan the networks.
@@ -125,7 +125,7 @@ It will also list Available Networks if your Wi-Fi adapter can scan the networks
 - **Route Metric** – leave at default for most setups. If more than one interface
   has a gateway (unusual), give your primary interface a **lower** number.
   *(This is only visible with an Advanced or higher level setting in the UI tab.)*
-- **IP Forwarding** – This is typacally used when FPP connects to Wi‑Fi and also feeds a
+- **IP Forwarding** – This is typically used when FPP connects to Wi‑Fi and also feeds a
   controller/switch over Ethernet and you are not using a Proxy Host (not needed
   with a cape/hat or in standalone mode):
     - **Off** – no forwarding.
@@ -138,7 +138,7 @@ It will also list Available Networks if your Wi-Fi adapter can scan the networks
 
 > **Note:** This replaces the old "Enable Routing between network interfaces"
 > option on the former Interface Routing tab and is typically used on the wlan0 interface **NOT the eth0**
-> 
+
 - **DHCP Server** – let FPP hand out addresses to connected devices — useful on a
   *Separate Show Network* with no router. Only **one** device on a network should
   issue DHCP, and it must have a static IP.
@@ -188,9 +188,9 @@ It will also list Available Networks if your Wi-Fi adapter can scan the networks
 
   This saves the configurations so they load in the correct order.
 
-## Global Network Settings (Host & DNS)
+## Global Network Settings (Host & DNS) {#global-network-settings}
 
-![Network — Global Network Settings.](images/network-global-network-settings.png)
+![Network — Global Network Settings.](images/network-global.png)
 
 This tab assigns the device's **host name** and DNS settings.
 
@@ -231,9 +231,9 @@ computer by USB cable.
 
 ### Wi‑Fi Tethering
 > **Note:** Due to the number of various USB Wi-Fi adapters, the Wi-Fi Tethering might 
-> not work using some USB Wi-Fi adapters. Thay have to support AP mode.
+> not work using some USB Wi-Fi adapters. They have to support AP mode.
 > (this does not apply to the **internal** Wi-Fi adapters on the Raspberry Pis or BeagleBones). 
-> 
+
 Wi‑Fi Tethering lets you reach FPP when nothing is connected to the Ethernet or
 Wi‑Fi interfaces — especially useful on a Raspberry Pi whose on‑board Wi‑Fi
 supports AP mode (not all adapters do). Bring your computer near the device,
@@ -248,22 +248,25 @@ There are three Wi‑Fi tethering modes:
 - **If no connection** *(default)* – FPP starts the **FPP** access point at boot
   only if it detects no network on any interface. (A device connected to an
   Ethernet port usually counts as a connection, so AP mode will not start.)
+  If your Wi‑Fi network was only late to start, FPP leaves the access point and
+  joins it once it appears. It checks about once a minute, and does not switch
+  while a phone or computer is connected to the access point.
 - **Enabled** – FPP always starts the access point at boot.
 - **Off** – the access point is never started.
-- 
+
 > **Note:** It is not recommended to turn off the Wi-Fi tethering. This is a useful
 > setting that can often time save you from reformatting your SD card if you mis-configure
 > your network settings
  
 > **Warning:** If you set the Tethering to Enabled, the **only** way you will be
 > able to connect to the Wi-Fi interface of your FPP would be through the FPP AP
-> it will NOT conect to the configured wlan0 interface.
+> it will NOT connect to the configured wlan0 interface.
 >
 ### USB Tethering
 
 > **Note:** Only a few devices support USB Tethering: Raspberry Pi Zero W, BeagleBone Black, 
-> PocketBeagle, BeagleBone Green, and BeagleBone Green Gateway. (The PocketBeagle 2 does not support USB tethering.)
-> 
+> PocketBeagle, PocketBeagle 2, BeagleBone Green, and BeagleBone Green Gateway.
+
 USB Tethering connects FPP directly to your computer with a USB cable, as
 described in [Installing the FPP Software → USB Tethering Installation](#usb-tethering-installation). It is
 often the easiest way to reach a device for setup, on the hardware that supports

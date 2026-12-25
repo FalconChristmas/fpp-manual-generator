@@ -18,14 +18,14 @@ Up until the end of the 2015 Christmas season, most users ran FPP on the
 Raspberry Pi as the main player. Since then it has expanded, with the BeagleBone
 series of SBCs being widely used as well.
 
-FPP can interface to a number of controllers. It can also play synchronised audio
-(via an audio port / FM transmitter) and synchronised video (via HDMI), it
+FPP can interface to a number of controllers. It can also play synchronized audio
+(via an audio port / FM transmitter) and synchronized video (via HDMI), it
 supports USB devices and external interfaces via the GPIO bus, and it can drive
 pixels directly via the GPIO bus. Many people use FPP as the show player by
 connecting it to one or more DDP/E1.31/DMX controllers and running their light
 show sequences and audio from it. Others use several FPP‑based controllers
 operating in various modes to run their shows, play videos from a remote
-projector, control animatronics, or handle outside events — all synchronised to
+projector, control animatronics, or handle outside events — all synchronized to
 the main (Player) FPP.
 
 A Raspberry Pi running FPP can be used with a cape to act as a controller for a
@@ -46,7 +46,7 @@ F32‑B/K32A‑B, F8‑PB/K8‑PB, F40D‑PB, K40D‑PB, OctoPlus, and so on.
 
 This manual covers the functional aspects of installing, configuring and
 operating FPP — the most popular show player for animated holiday lighting
-displays. It has been updated for **FPP version 10**; see [About This Manual →
+displays. It has been updated for **FPP version 10.6**; see [About This Manual →
 What's new in FPP 10](#whatsnew) for a summary of the changes since the 9.x series.
 
 ## Supported hardware
@@ -76,7 +76,7 @@ for help.
 ## Acknowledgments
 
 FPP exists thanks to the work of a large community of volunteers. This manual
-builds on the Falcon Player Manual written by **Rick Harris (Poporacer)** 
+builds on the Falcon Player Manual written and maintained by **Rick Harris (Poporacer)** 
 
 FPP's ongoing development is led by a small core team, including **Chris Pinkham
 (CaptainMurdoch)**, **Daniel Kulp (dkulp)**, **Stuart Ledingham (OnlineDynamic)**,
@@ -89,4 +89,4 @@ The developers and authors of this software are volunteers. A very special thank
 Without their support we could not do this. If you find FPP useful please consider donating to help support future development of FPP. 
 Here is a link: ([Donate to FPP](https://www.paypal.com/donate/?hosted_button_id=ASF9XYZ2V2F5G))
 
-[![Donate to FPP](images/Donate.png)](https://www.paypal.com/donate/?hosted_button_id=ASF9XYZ2V2F5G/)
+[![Donate to FPP](images/about-donate.png)](https://www.paypal.com/donate/?hosted_button_id=ASF9XYZ2V2F5G/)

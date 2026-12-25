@@ -5,7 +5,7 @@ motion sensor, a switch. Each input connects to a pin on the FPP's GPIO header o
 to an add‑on I/O board such as the PiFace. Open **Input/Output Setup → GPIO
 Inputs**.
 
-![The GPIO Input Triggers page.](images/gpio-inputs.png)
+![The GPIO Input Triggers page.](images/gpioInputs.png)
 
 Each configured pin is shown as a card listing, at a glance, whether it is
 enabled, which pin it uses, its description, its pull and debounce settings, and
@@ -23,21 +23,23 @@ store your changes.
 ## The Configure GPIO Trigger dialog
 
 Adding or editing a trigger opens a dialog where all of a pin's configuration
-lives. It is organised into three panels.
+lives. It is organized into three panels.
 
-![Configuring a GPIO trigger.](images/gpio-edit-modal.png)
+![Configuring a GPIO trigger.](images/gpioInputs-editModal.png)
 
 ### Pin & General Settings
 
 - **GPIO Pin** – the pin this trigger uses. Pins already assigned to another
   trigger are not offered, so you cannot configure the same pin twice.
-  On a Raspberry Pi's 40‑pin header each pin is labelled with its GPIO number
+  On a Raspberry Pi's 40‑pin header each pin is labeled with its GPIO number
   (gpiochip/line), and a line under the selector describes the chosen pin —
   its GPIO number, whether it has an internal pull‑up/down, and, if the pin is
   reserved by your cape or a channel output, what is using it. (On other boards,
   and on I/O expanders, the chip/line numbers can change between boots, so they
   are not shown.) A trigger saved before a cape claimed its pin keeps that pin,
   marked *reserved*.
+  On a **PocketBeagle 2** the list also includes **BOOT**, the board's own BOOT
+  button, so you can trigger something without wiring a button.
 - **Enabled** – whether this trigger is active. Leave it unticked to keep a
   configuration without it firing.
 - **Description** – what the input is for, e.g. *Start button* or *Emergency
@@ -61,7 +63,7 @@ and commands can be reordered or deleted once added.
   being released).
 - **Long‑Press / Hold Commands** – optional. Set a **Hold Time (ms)** and the
   commands here fire once the input has been held for that long. **0 disables**
-  the hold behaviour; the maximum is 30000 ms.
+  the hold behavior; the maximum is 30000 ms.
 
 > **Note:** When a hold command fires for a press, the **falling** commands for
 > that same press are **suppressed** — so a short press and a long press can do

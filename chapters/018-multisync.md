@@ -12,10 +12,10 @@ You can use MultiSync on a wired setup too, to save network traffic, though the
 benefit there is usually small. For deeper background on layout and function, see
 [Networking → Overview](#networking-overview).
 
-![The MultiSync page listing discovered FPP systems.](images/multisync.png)
+![The MultiSync page listing discovered FPP systems.](images/multiSync.png)
 
 > **Note:** The MultiSync page appears differently depending on your UI Level and
-> the device's mode. It also shows the UI header colours for easy identification.
+> the device's mode. It also shows the UI header colors for easy identification.
 > (In the example image, several errors are shown deliberately to illustrate
 > potential problems — this is not normal.)
 
@@ -23,7 +23,7 @@ benefit there is usually small. For deeper background on layout and function, se
 
 FPP automatically discovers other FPP instances on the network. Use **Select
 Columns to Display** to choose columns, **Sort Systems by Color** to group by
-header colour, and the header fields/arrows to filter and sort. Columns include:
+header color, and the header fields/arrows to filter and sort. Columns include:
 
 - **Hostname** – every discovered device (the current device is in **bold**). If
   two devices share a host name the display may be inaccurate.
@@ -33,13 +33,14 @@ header colour, and the header fields/arrows to filter and sort. Columns include:
   when your network supports IP Multicast and IGMP Snooping; if it does not, or
   you get dropped/unreliable connections, set your remotes to **Unicast** and
   disable "Send MultiSync to all remotes via Multicast".
-- **Platform** – the SBC model and other information. As well as FPP systems,
+- **Platform** – the SBC model, any cape fitted, and other information. As well as FPP systems,
   discovery identifies many controllers by type — Falcon, WLED, Baldrick,
   SanDevices, AlphaPix, ESPixelStick and **Twinkly** among them — and learns a
   stable identity for each, so a controller keeps its row even if its address
   changes.
 - **Mode** – the FPP mode each device is running.
-- **Status** – the current status; if playing, the sequence name.
+- **Status** – the current status; if playing, the sequence name. A system that has
+  stopped answering shows **Unreachable** with the time it was **Last Seen**.
 - **Elapsed** – elapsed time of the playing sequence on player and remotes, or an
   indication that the device is bridging.
 - **Version** – the FPP branch, version and OS installed.
@@ -61,8 +62,14 @@ header colour, and the header fields/arrows to filter and sort. Columns include:
       – send via IP Multicast.
     - **Send MultiSync to all Remotes via Broadcast** *(Player)* – send via network
       broadcast; helpful on networks without IP Multicast / IGMP Snooping.
-    - **Send MultiSync to ALL KNOWN remotes via Unicast** This will send the MultySync packets
+    - **Send MultiSync to ALL KNOWN remotes via Unicast** This will send the MultiSync packets
       via unicast.
+    - **Limit ALL KNOWN Unicast to these subnets (CSV list)** – restricts the
+      option above to remotes on the networks you list, for example
+      `192.168.2.0/24`. Use it when FPP also discovers systems on a network you do
+      not want to send to. Leave it blank to send to every known remote. Remotes you
+      ticked individually, or listed under *Unicast Discovery IPs*, still get their
+      packets. *(Advanced.)*
     - **MultiSync Unicast Discovery IPs (CSV list)** – for instances/controllers
       not found by normal discovery. *(Advanced.)*
     - **HTTP Discovery IPs & subnets** – add devices on a different subnet so they
@@ -99,7 +106,7 @@ Tick one or more devices in the right‑hand column, choose an **Action**, and c
 
 - **Upgrade FPP** – upgrade software on any or all devices simultaneously (red =
   out of date, green = up to date, black = could not determine, usually a DNS
-  problem). A progress screen is shown; afterwards you can Reboot or Restart FPPD.
+  problem). A progress screen is shown; afterward you can Reboot or Restart FPPD.
   While a remote is updating its Status shows **Upgrading** — click it to open
   that remote's live update log, which follows each stage and keeps going while
   the remote restarts or reboots.

@@ -1,4 +1,4 @@
-# Pixel Overlay Models
+# Pixel Overlay Models {#pixel-overlay-models}
 
 **Pixel Overlay Models** let you manually manipulate a particular model in
 real time — via plugins, scripts, the API or MQTT — before its data is sent to the
@@ -7,7 +7,7 @@ typically used for matrices or mega‑trees (or other dense props), but work for
 model you want to take manual control of, and are handy for individually testing
 models through FPP. Open **Input/Output Setup → Pixel Overlay Models**.
 
-![The Pixel Overlay Models page.](images/pixel-overlay-models.png)
+![The Pixel Overlay Models page.](images/pixelOverlayModels.png)
 
 A model must match the settings in your sequencing software and the string ports
 in your controller.
@@ -46,7 +46,7 @@ diagram of the model's actual pixel layout, drawn from the display map uploaded 
 xLights FPP Connect. This lets you confirm a model's geometry — its shape,
 dimensions and pixel arrangement — without sending any data to the lights.
 
-![A Pixel Overlay Model preview, showing the model's pixel layout.](images/pov-model-preview.png)
+![A Pixel Overlay Model preview, showing the model's pixel layout.](images/pixelOverlayModels-previewModal.png)
 
 ## xLights Submodels
 
@@ -56,7 +56,7 @@ runs of a prop, or sections of a mega‑tree. When you upload from xLights FPP
 Connect, submodels appear **under their parent model**: a model with submodels
 shows a sitemap icon that expands a list of them, each with its own preview.
 
-![A submodel preview (a named region of its parent model).](images/pov-submodel-preview.png)
+![A submodel preview (a named region of its parent model).](images/pixelOverlayModels-submodelPreviewModal.png)
 
 Crucially, a submodel is addressable **by name** through *every* overlay
 command — **Overlay Model Effect**, **Fill**, **Clear**, **State** and **Text** —
@@ -78,7 +78,9 @@ overlay commands as models and submodels, but it renders across the whole group 
 a single canvas laid out by **real‑world position**: an effect sweeping across the
 group sweeps across it in *physical space* (the familiar xLights "moving across the
 group" look). This makes it easy to run one coherent effect across a symmetrical
-arrangement of props.
+arrangement of props. You can also choose a group on [Display
+Testing](#display-testing) and as the **Video Out** or image target of a playlist
+entry.
 
 > **Note:** Model groups render as RGB (an RGBW member's white channel is not
 > driven), and FPP provides a single sensible spatial layout rather than every
@@ -93,7 +95,7 @@ than wiring order. When present, the page lists these in a separate **Polar
 Buffers** section, showing each one's name, the model it is a **View Of**, its
 pixel count and buffer size. A polar buffer is addressable by name like any other
 model, but effects behave differently on it: an ordinary *Horizontal* sweep
-radiates out from the centre, and a *Vertical* one rotates around it.
+radiates out from the center, and a *Vertical* one rotates around it.
 
 > **Note:** A polar buffer paints the same channels as the model it is a view of,
 > so if you drive both at once, whichever writes last wins.

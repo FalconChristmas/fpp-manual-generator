@@ -20,12 +20,12 @@ devices that share a subnet — the same "area code" — can communicate
 
 If a device needs to reach another device on a *different* subnet, that's
 like calling a different area code: extra routing information is needed. When
-a device gets a request for an address it doesn't recognise as local, it
+a device gets a request for an address it doesn't recognize as local, it
 sends the request to its **Gateway** — similar to an old‑fashioned telephone
 operator. A Gateway is any device on the same subnet that is also able to
 route traffic onward; it is usually your home router, or an FPP device sitting
 between a controller and the show network. A Gateway only knows how to route
-addresses in its own small "phone book" — anything it doesn't recognise, it
+addresses in its own small "phone book" — anything it doesn't recognize, it
 forwards to *its own* configured Gateway. Sometimes a Gateway needs explicit
 extra instructions to route traffic correctly; this is a **Static Route** (see
 [Configuring a Static Route](#configuring-a-static-route)).

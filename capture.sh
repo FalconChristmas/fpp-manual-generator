@@ -5,7 +5,7 @@
 #   --only    capture just these shots instead of the whole shotlist (comma
 #             separated) -- handy for touching up one screenshot without
 #             re-shooting everything else. Each token can be either the output
-#             image name (e.g. "network.png") or the page it's captured from
+#             image name (e.g. "multiSync.png") or the page it's captured from
 #             (e.g. "networkconfig.php", or "settings.php" to match every tab
 #             of that page at once) -- see tools/filter_shotlist.py.
 #   base_url  default http://localhost   (use http://<fpp-host> for a remote FPP)

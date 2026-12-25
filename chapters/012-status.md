@@ -3,7 +3,7 @@
 ## Player Status Page
 
 There are several sections on the Player Status page.
-![The Status page in Player mode.](images/Status-Playing.png)
+![The Status page in Player mode.](images/status-playing.png)
 
 ### Scheduler Status
 
@@ -12,7 +12,7 @@ that is playing.
 **Note: This screenshot is showing Abnormal Conditions and this is not a normal
 status. You should remedy any abnormal conditions.**
 
-![Scheduler Status in Player mode.](images/Status-Scheduler.png)
+![Scheduler Status in Player mode.](images/status-scheduler.png)
 
 1. **Current Playlist** – shows the currently playing playlist. If nothing is
    playing it shows **Idle**. If the playlist was started by hand it shows
@@ -47,7 +47,7 @@ status. You should remedy any abnormal conditions.**
 
 ### Player Status
 
-![Player Status in Player mode.](images/Status-Player.png)
+![Player Status in Player mode.](images/status-player.png)
 
 1. **Player Status** – lists the sequence/song currently playing. It also shows a
    "breadcrumb" when an inserted playlist is playing — for example when using
@@ -59,15 +59,16 @@ status. You should remedy any abnormal conditions.**
 3. **Repeat** – if ticked when you manually start a playlist or sequence, it
    keeps playing until stopped manually.
 4. **Player controls** – control the currently queued playlist:
-    a. **Play** – play the queued playlist from the selected element. If
+
+    - a. **Play** – play the queued playlist from the selected element. If
        **Repeat** is ticked it keeps playing until stopped manually or a
        scheduled playlist starts.
-    b. **Previous** – step to the previous playlist item.
-    c. **Next** – step to the next playlist item.
-    d. **Stop Gracefully** – finish the current song, then stop.
-    e. **Stop After Loop** – stop when the end of the current playlist loop is
-       reached.
-    f. **Stop Now** – stop immediately.
+    - b. **Previous** – step to the previous playlist item.
+    - c. **Next** – step to the next playlist item.
+    - d. **Stop Gracefully** – finish the current song, then stop. **Previous** and
+       **Next** still work while a playlist is stopping.
+    - e. **Stop After Loop** – stop when the end of the current playlist loop is reached.
+    - f. **Stop Now** – stop immediately.
 5. **Song Status** – shows how long the current song has been playing and how
    much time remains; it also indicates if the playlist is set to random order.   
 6. **Volume** – controls the output volume for the currently playing sequence.
@@ -86,7 +87,7 @@ is shutting down gracefully (finishing the song, then stopping).
 This section shows the details of the currently selected/playing playlist (see the
 [Playlists](#playlists) chapter for more).
 
-![Player Status in Player mode.](images/Status-Playlist.png)
+![Player Status in Player mode.](images/status-playlist.png)
 
 1. **Lead In** – any Lead In items, with total items and per‑item durations. If there are
    no Lead In items, this section is not shown.
@@ -104,9 +105,9 @@ This section shows the details of the currently selected/playing playlist (see t
 ## Remote Mode Status Page
 
 When **FPP Mode** is set to **Remote**, the Status page instead reflects
-synchronisation with a player:
+synchronization with a player:
 
-![Player Status in Remote mode.](images/Status-Remote.png)
+![Player Status in Remote mode.](images/status-remote.png)
 
 1. **Abnormal Conditions** – as above, any conditions that need remedying.
 2. **Remote Status** – the Remote‑mode sync status: whether it is actively
@@ -137,7 +138,7 @@ If you have **Channel Inputs** enabled (see the [Channel Inputs](#channel-inputs
 has received input data, an additional panel appears in the lower part of the
 Status page 
 
-![Player Status Channel Inputs.](images/Status-ChannelInputs.png)
+![Player Status Channel Inputs.](images/status-channelInputs.png)
 
 It shows the configured universes / DDP data and packet statistics per row:
 **Universe**, **Start Address**, **Packets**, **Bytes** and **Errors**. 

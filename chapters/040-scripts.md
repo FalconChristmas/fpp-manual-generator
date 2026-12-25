@@ -14,12 +14,12 @@ change described below.
 category and install them for you. In FPP 10 that in‑app browser has been
 **deprecated**, and the page now shows only a notice explaining the change.
 
-![The Script Repository page in FPP 10.](images/scriptbrowser.png)
+![The Script Repository page in FPP 10.](images/scriptBrowser.png)
 
 Scripts contributed to the FPP‑sanctioned `fpp-scripts` repository over the years
 were often never revisited or updated for later FPP versions, and most of what
 they did has since been replaced by **FPP Commands**, **Pixel Overlay Models** and
-better‑maintained **plugins** — so keeping a separate catalogue and installer
+better‑maintained **plugins** — so keeping a separate catalog and installer
 around no longer made sense.
 
 The [fpp-scripts GitHub repository](https://github.com/FalconChristmas/fpp-scripts)

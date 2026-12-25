@@ -21,8 +21,8 @@ higher in the list has a higher priority and preempts lower ones.
 ## Understanding the schedule (Preview)
 
 **Preview** shows a graphical view of the saved schedule for the week, which helps
-identify problems. Each entry is colour‑coded by start/stop time and stop mode. If
-the colours are not in pairs it *may* indicate a problem — but not always, if you
+identify problems. Each entry is color‑coded by start/stop time and stop mode. If
+the colors are not in pairs it *may* indicate a problem — but not always, if you
 are using priorities. Items skipped due to a priority conflict are marked in red;
 if a higher‑priority schedule ends while a lower‑priority one should still be
 playing, the lower‑priority schedule starts when the higher one finishes. Hover
@@ -36,11 +36,11 @@ that a holiday entry lands on the right date. Open it from the **Calendar View**
 button on the Scheduler page, or from the **Preview** drop‑down on the Status
 page.
 
-![The Schedule Preview calendar.](images/schedule-calendar.png)
+![The Schedule Preview calendar.](images/scheduler-calendarModal.png)
 
 - Switch between **Month**, **Week**, **Day** and **List** views with the buttons
   at the top right, and move around with the **‹** / **›** arrows and **Today**.
-- Entries are colour‑coded by type — **Playlist**, **Sequence**, **Command** — plus
+- Entries are color‑coded by type — **Playlist**, **Sequence**, **Command** — plus
   **Overridden** (an entry a higher‑priority one preempts) and **Disabled**.
 - **Show disabled entries** adds inactive entries to the view; **Hide overridden**
   (on by default) removes the ones that will not actually run, so you see what
@@ -61,7 +61,7 @@ page.
   configured **Locale**. They can then be picked by name in an entry's Start/End
   Date.
 
-  ![Editing user-defined holidays.](images/holiday-editor.png)
+  ![Editing user-defined holidays.](images/scheduler-holidaysModal.png)
 
   **+ Add Holiday** adds a row, where you give the holiday a **Display Name** (what
   you see in the date lists), a **Config Name** (the identifier FPP stores), and
@@ -74,6 +74,16 @@ page.
 > wrong — and a scheduled playlist that has problems of its own is flagged too.
 > The same command check runs on the Command Presets, GPIO Inputs and Recurring
 > Tasks pages. Flagged entries can still be saved.
+
+> **Note:** FPP also puts a **warning icon** (⚠) on entries that will never run:
+>
+> - the **End Date** is before the **Start Date**, or has already passed;
+> - the **Start Time** and **End Time** are the same. For an entry that runs all
+>   day, end it at midnight (24:00) instead.
+>
+> A playlist or sequence that has been deleted or renamed stays in its entry, marked
+> **(missing)**, so that saving does not lose it.
+
 - **Add** – create a new entry, then fill in its columns.
 
 ## Schedule entry fields

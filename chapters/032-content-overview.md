@@ -4,6 +4,6 @@ The **Content Setup** menu manages everything your show plays: uploaded media an
 sequences, playlists, the scheduler, scripts, plugins and optional packages, and
 the variables/recurring‑tasks automation added in FPP 10. Its first entry is the
 **File Manager**, where sequences, audio, video and other show files are uploaded
-and organised.
+and organized.
 
-![Content Setup Navigation](images/nav-content-setup.png)
+![The Content Setup menu.](images/menu-contentSetup.png)

@@ -13,7 +13,7 @@ series of single‑board computers.
 the cost of more CPU usage.
 
 **Channel** – An identifier for a component in a lighting display — commonly a
-pixel's colour/brightness, but also DMX channels for other devices.
+pixel's color/brightness, but also DMX channels for other devices.
 
 **DHCP** – Dynamic Host Configuration Protocol; automatically assigns IP addresses
 to devices. Addresses are not permanent. Requires a DHCP server (most routers have
@@ -57,23 +57,23 @@ route it — usually your router, or an FPP bridging two subnets.
 **Multicast** – Sending the same data only to devices that requested it.
 
 **MultiSync** – FPP's mechanism to discover relevant FPP instances in a
-Player/Remote configuration and keep them synchronised.
+Player/Remote configuration and keep them synchronized.
 
 **Netmask** – A mask defining a subnet's size; typically `255.255.255.0` on home
 networks.
 
 **Network** – A group of devices connected to share data.
 
-**NTP** – Network Time Protocol; keeps system clocks synchronised to accurate time.
+**NTP** – Network Time Protocol; keeps system clocks synchronized to accurate time.
 
 **P10/P5 panel** – Display panels (typically 6″×12″) whose pixel spacing matches
 the type (P5 = 5 mm apart). Combined into larger matrices, often used for "Tune To"
 signs.
 
-**Pixel** – An individually addressable LED whose colour is independent of the
+**Pixel** – An individually addressable LED whose color is independent of the
 other pixels in the string.
 
-**Player/Remote** – An FPP method to synchronise several FPP devices via small sync
+**Player/Remote** – An FPP method to synchronize several FPP devices via small sync
 signals — useful for large or widespread displays where Ethernet cabling is
 impractical.
 

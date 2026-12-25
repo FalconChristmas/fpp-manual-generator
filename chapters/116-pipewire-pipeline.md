@@ -4,7 +4,7 @@ FPP 10 replaces the simple audio/video handling of the 9.x series with a flexibl
 pipeline built on **PipeWire** (the audio/video graph), **WirePlumber** (which
 links the graph together) and **GStreamer** (which decodes media and handles
 network streaming). This lets FPP route one audio or video source to **multiple
-simultaneous outputs**, each with its own volume, delay, equalisation and format —
+simultaneous outputs**, each with its own volume, delay, equalization and format —
 and to send and receive audio and video over the network.
 
 Everything in this chapter is reached from the buttons on **FPP Settings →
@@ -21,7 +21,7 @@ buttons (Apply regenerates the pipeline and re‑links it).
 
 *Audio/Video → Configure Sound Card Aliases.*
 
-![Sound Card Aliases.](images/sound-card-aliases.png)
+![Sound Card Aliases.](images/soundCardAliases.png)
 
 Audio devices have long, cryptic system names (for example
 `usb-Creative_Technology_Ltd_Sound_Blaster_Play__3...`). This page lets you give
@@ -32,7 +32,7 @@ throughout the audio pages, making groups much easier to configure.
 
 *Audio/Video → Configure Output Audio Groups.*
 
-![PipeWire Audio Output Groups, with per‑card channel mapping, delay and parametric EQ.](images/pw-audio.png)
+![PipeWire Audio Output Groups, with per‑card channel mapping, delay and parametric EQ.](images/pipewireAudio.png)
 
 An **audio output group** is a virtual sink that plays the same audio through
 several sound cards at once. Click **Add Group**, name it, and add the sound cards
@@ -62,7 +62,7 @@ the per‑card delays.
 
 *Audio/Video → Configure Input Mixing.*
 
-![PipeWire Input Mixing — input groups and their sources.](images/pw-input-mixing.png)
+![PipeWire Input Mixing — input groups and their sources.](images/pipewireInputMixing.png)
 
 An **input group** (mix bus) gathers one or more audio **sources** and routes them
 to output groups. For each input group you set its name, whether it is **Enabled**,
@@ -76,7 +76,7 @@ view).
 
 *Audio/Video → Open Routing Matrix.*
 
-![The Routing Matrix — audio input×output grid with per‑path volume, input‑group EQ, and video routing.](images/pw-routing-matrix.png)
+![The Routing Matrix — audio input×output grid with per‑path volume, input‑group EQ, and video routing.](images/pipewireRoutingMatrix.png)
 
 The **Routing Matrix** is the single place to connect everything:
 
@@ -117,11 +117,11 @@ had made them on the corresponding settings page.
 
 *Audio/Video → Visualise Current Pipeline.*
 
-![The live PipeWire pipeline graph.](images/pw-graph.png)
+![The live PipeWire pipeline graph.](images/pipewireGraph.png)
 
 This page draws the **live PipeWire graph** — the media streams, combine sinks,
 filter chains (delay/EQ), sound cards and video nodes, and the links between them.
-Producers and consumers are colour‑coded. It is a valuable troubleshooting view for
+Producers and consumers are color‑coded. It is a valuable troubleshooting view for
 confirming that audio and video are flowing where you expect.
 
 ## AES67 Audio‑over‑IP
@@ -129,9 +129,9 @@ confirming that audio and video are flowing where you expect.
 *Audio/Video → Configure AES67 Instances.*
 
 ![AES67 Audio‑over‑IP configuration: the global PTP clock settings above a send and
-a receive instance.](images/aes67-config.png)
+a receive instance.](images/aes67.png)
 
-**AES67** streams uncompressed, PTP‑synchronised audio over the network as
+**AES67** streams uncompressed, PTP‑synchronized audio over the network as
 multicast RTP — the professional standard used by many consoles, DSPs and powered
 speakers. Each **AES67 instance** you define appears in the PipeWire graph as a
 virtual sink (Send) or a virtual source (Receive), so you can add it to an audio
@@ -151,10 +151,10 @@ streams have been **discovered** on the network. It refreshes every ten seconds,
 it is worth watching for the first minute after FPPD starts — PTP moves from
 *listening* to master or follower as the clock election settles.
 
-### PTP clock synchronisation
+### PTP clock synchronization
 
 **PTP** (IEEE 1588 Precision Time Protocol) provides sample‑accurate clock
-synchronisation between AES67 devices. These settings apply to the whole device,
+synchronization between AES67 devices. These settings apply to the whole device,
 not to a single instance:
 
 - **Enable PTP** – run the PTP clock. Enable it when you need tight sync between
@@ -216,7 +216,7 @@ are:
   output group feeding a Send stream must be set to the same channel count.
 - **Network Interface** – the wired interface used for the multicast traffic;
   **(Default)** uses the PTP interface set above.
-- **Packet Time (ptime)** – the packetisation interval: **1 ms** (the default —
+- **Packet Time (ptime)** – the packetization interval: **1 ms** (the default —
   mandatory for every AES67 device, the only packet time Dante transmits, and it
   gives tighter timing) or **4 ms** (optional, less CPU, stereo only — wider
   streams would not fit in one packet). It must match at both ends.
@@ -231,7 +231,7 @@ are:
 
 *Audio/Video → Configure Opus RTP Instances.*
 
-![Opus RTP audio streaming configuration.](images/opus-rtp-config.png)
+![Opus RTP audio streaming configuration.](images/opusRtp.png)
 
 **Opus RTP** streams **compressed** (Opus‑encoded) audio over the network — far
 lower bandwidth than AES67 and tolerant of packet loss, which makes it the right
@@ -266,18 +266,18 @@ Each instance has:
 - **Forward Error Correction** – Opus in‑band FEC, which adds redundancy so lost
   packets can be reconstructed. Recommended on WiFi.
 - **Discontinuous Transmission (DTX)** – send fewer packets during silence to save
-  bandwidth, at the cost of slight artefacts when audio resumes.
+  bandwidth, at the cost of slight artifacts when audio resumes.
 - **Expected Packet Loss** – tunes the FEC encoder for the loss rate you expect;
   5% is typical for WiFi, 0–1% for wired.
 
 > **Note:** Opus RTP audio is marked **AF41** (DSCP 34) automatically, so switches
-> and access points that honour QoS give it priority over bulk traffic.
+> and access points that honor QoS give it priority over bulk traffic.
 
 ## VBAN Audio Streaming {#vban}
 
 *Audio/Video → Configure VBAN Streams.*
 
-![VBAN audio streaming configuration.](images/vban-config.png)
+![VBAN audio streaming configuration.](images/vban.png)
 
 **VBAN** (VB‑Audio Network) carries uncompressed audio over UDP on your local
 network. It is the protocol spoken by **Voicemeeter**, VBAN Talkie and the other
@@ -329,7 +329,7 @@ matching packet arrives), **Not applied** or **Disabled**.
 
 *Audio/Video → Configure Video Output Groups.*
 
-![PipeWire Video Output Groups.](images/pw-video.png)
+![PipeWire Video Output Groups.](images/pipewireVideo.png)
 
 A **video output group** fans a single video stream out to several destinations at
 once. (The primary HDMI display is always driven directly by GStreamer for
@@ -366,7 +366,7 @@ between the source and output shapes.
 
 *Audio/Video → Configure RTSP Outputs.*
 
-![RTSP Video Outputs — the server settings and the streams it is serving.](images/rtsp-outputs.png)
+![RTSP Video Outputs — the server settings and the streams it is serving.](images/pipewireRtspOutputs.png)
 
 FPP can serve video, **with its audio**, as an **RTSP** stream that a player opens
 by URL — point VLC, ffplay, OBS or a video wall at it and it negotiates the rest.
@@ -393,14 +393,14 @@ page lists the streams currently being served, with their URLs.
 
 *Audio/Video → Configure Video Input Sources.*
 
-![PipeWire Video Input Sources.](images/pw-video-inputs.png)
+![PipeWire Video Input Sources.](images/pipewireVideoInputs.png)
 
 **Video input sources** are persistent video producers that video output groups can
 route from (they survive consumers connecting and disconnecting). Supported types
 include:
 
 - **Test Pattern** (`videotestsrc`) – e.g. SMPTE bars, a moving ball or a solid
-  colour at a chosen size/frame rate.
+  color at a chosen size/frame rate.
 - **USB Camera** (`v4l2src`) – a connected camera or capture card
   (`/dev/video0`, …). FPP lists the modes the device actually supports
   (resolution, frame rate and format — raw, Motion JPEG and so on) to choose
@@ -417,7 +417,7 @@ check framing and exposure on the page itself. Define a source here, then select
 it as the **Video Source** of a video output group to send a live camera or test
 pattern to HDMI, an overlay model, or the network.
 
-## A note on remote synchronisation
+## A note on remote synchronization
 
 When FPP runs as a **remote**, the GStreamer pipeline continuously fine‑adjusts its
 playback rate to converge on the player's position, keeping audio and video

@@ -71,12 +71,12 @@ reports it; the version in the header refreshes by itself.
 If a cape/hat is installed, **Help → Cape Info** shows information about it and
 lets you upgrade or sign the EEPROM.
 
-![The Cape Info page.](images/cape-info.png)
+![The Cape Info page.](images/capeInfo.png)
 
 The page has four tabs:
 
 - **About** – **Name**, **Version**, **Serial Number**, **Designer**, **Licensed
-  Outputs** (and licence status), **Output Driver**, and **Vendor Name/URL/E‑mail**.
+  Outputs** (and license status), **Output Driver**, and **Vendor Name/URL/E‑mail**.
 - **EEPROM Signature** – sign your EEPROM once you have an **Order number** and
   **License Key** for the pixel‑string outputs (see [Pixel Port Licensing](#pixel-port-licensing)). This
   is also where **Off‑Line Signing** is done, for a device with no internet access
@@ -85,7 +85,9 @@ The page has four tabs:
   shop.falconplayer.com to sign your EEPROM.
 - **EEPROM Upgrade** – upgrade the cape's firmware/EEPROM from a file, or restore
   it from a previous backup. An option lets you **reset the configuration to
-  defaults** as part of the restore. FPP streams the progress and keeps the dialog
+  defaults** as part of the restore. The tab shows the hardware and EEPROM versions
+  you have now. The **Version** list puts the images that match your cape first and
+  selects the newest of them. FPP streams the progress and keeps the dialog
   open until the flash finishes.
 
   > **Warning:** Do not power off or reboot the device while a cape firmware
@@ -136,9 +138,9 @@ useful, **Donate to FPP** links to support the developers.
 The **System Health Check** (**Help → System Health Check**) is a consolidated
 dashboard, new in FPP 10, that checks the device and surfaces anything wrong.
 
-![The System Health Check (Health and Status) page.](images/system-health.png)
+![The System Health Check (Health and Status) page.](images/systemHealth.png)
 
-A **System Health** panel runs checks and summarises them as **Passed / Warnings /
+A **System Health** panel runs checks and summarizes them as **Passed / Warnings /
 Issues**, including: **FPPD Daemon** and **FPPD Warnings**; **Unique Hostname** and
 **Root Filesystem** usage; **Time Sync (NTP)** and **Browser Time Sync**;
 **PipeWire Audio** and **GStreamer**; **Scheduler**; and network checks (**Default
@@ -172,7 +174,7 @@ are investigating:
 
 | Tab | What it shows |
 |---|---|
-| **Networking** | Interfaces, addresses, routes, DNS and connectivity |
+| **Networking** | Interfaces, addresses, the ARP / neighbor table (devices this one has talked to), routes, DNS and connectivity |
 | **Disk** | Mounted file systems, free space and partition layout |
 | **Date / Time** | System clock, time zone and time-sync (chrony) status |
 | **Memory / CPU** | Memory use, load and processor information |
@@ -183,7 +185,7 @@ are investigating:
 | **Media Backend** | The raw state of the media backend (PipeWire/GStreamer) behind those answers |
 | **Media Files** | A report of what is in your music, video and image folders (see below) |
 | **Midi** | Detected MIDI devices |
-| **Video** | Video outputs, displays and modes |
+| **Video** | Video outputs, displays and modes. On a Raspberry Pi, also what the connected display reports about itself (**Display EDID**), the kernel's display state (**DRM State**) and **Display Engine Load** |
 | **OS, Kernel, and SD image** | OS release, kernel version and the image FPP was installed from |
 | **Plugins** | The plugin install history, and settings and packages left behind by removed plugins |
 | **i2c** | Devices on the I2C bus — useful for OLED displays and capes |
@@ -191,6 +193,7 @@ are investigating:
 | **Boot** | Boot configuration and boot-time messages |
 | **Git** | The FPP source checkout's branch and status |
 | **Dev Tools** | NOCC distributed‑compile helpers FPP can see, and the Developer settings in use *(Developer UI level only)* |
+| **Outputs** | What FPP is sending and the hardware sending it: player status and sensors, the per‑port monitor on capes that have one, and the PRUs on BeagleBone boards |
 | **GPIO** | GPIO pin state and configuration |
 | **PHP** | The PHP environment behind the web UI |
 | **RPI Utils** | Raspberry Pi specific tools — throttling, firmware and, on a Pi 5, an **RPI Power Supply** readout (input voltage, core voltage/current, estimated power, the USB‑C supply's negotiated current limit, under‑voltage flags and the RTC battery voltage) |
@@ -234,7 +237,7 @@ press **F8** on any page — or use the **Diagnostic Report** button on the Get 
 page, at the top right of Troubleshooting Commands, or on File Manager → Logs. The
 Diagnostic Report replaces the older *Download Support Bundle* / logs‑zip buttons.
 
-![The Diagnostic Report wizard.](images/diagnostic-report-modal.png)
+![The Diagnostic Report wizard.](images/global-diagnosticReportModal.png)
 
 The wizard has three steps, shown as buttons across the top (a finished step gets
 a green tick and can be revisited); the green button at the bottom moves you on:

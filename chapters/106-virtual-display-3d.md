@@ -2,18 +2,18 @@
 
 New in FPP 10, the **3D Virtual Display** renders your entire show as a live,
 true‑3D model in the browser. It reads the geometry your props actually have —
-including their depth (the Z axis) — and streams the sequenced pixel colours to it
+including their depth (the Z axis) — and streams the sequenced pixel colors to it
 in real time, so you can preview a running sequence from any angle without any
 lights connected. It is ideal for testing at your desk, for demonstrating a show,
 or for driving a dedicated on‑screen display.
 
-![The 3D Virtual Display showing a running sequence in true 3D space.](images/virtual-display-3d.png)
+![The 3D Virtual Display showing a running sequence in true 3D space.](images/virtualDisplay3d.png)
 
 ## 2D vs. 3D virtual display
 
 FPP has long offered a **2D Virtual Display**, which groups pixels by their
 on‑screen X/Y position — pixels that sit at the same place on a flat plane share a
-colour, so depth is lost. The new 3D display treats **every pixel independently**
+color, so depth is lost. The new 3D display treats **every pixel independently**
 using the Z‑axis data from your layout, so pixels at the same X/Y but different
 depth (for example the front and back faces of a mega‑tree) light up separately.
 The result is a faithful three‑dimensional preview you can orbit around.
@@ -90,7 +90,7 @@ with `&`):
 
 | Parameter | Effect |
 |-----------|--------|
-| `standalone=true` | **Full‑window visualiser with no FPP UI** — perfect for a dedicated display. |
+| `standalone=true` | **Full‑window visualizer with no FPP UI** — perfect for a dedicated display. |
 | `cameraX`, `cameraY`, `cameraZ` | Set the exact camera position. |
 | `cameraAngleH`, `cameraAngleV` | Set the horizontal/vertical camera angles (degrees). |
 | `targetX`, `targetY`, `targetZ` | Set the point the camera looks at. |

@@ -37,7 +37,7 @@ or higher. If a setting described here is not visible, raise your UI Level.
 
 ## Playback {#playback}
 
-Configures general playback behaviour.
+Configures general playback behavior.
 
 ![Settings — Playback tab.](images/settings-playback.png)
 
@@ -85,17 +85,10 @@ Configures general playback behaviour.
 The **Audio/Video** tab is substantially expanded in FPP 10, which uses a
 **PipeWire**‑based audio/video pipeline (with GStreamer) for flexible routing.
 
-![Settings — Audio/Video tab (PipeWire pipeline).](images/settings-av.png)
+![Settings — Audio/Video tab with the default Simple media backend.](images/settings-av.png)
 
 - **A/V Mode → Media Backend** – selects the media backend. **Simple Pipewire** is the default setting for most systems. **PipeWire (Advanced)** enables the full routing capabilities but is an advanced concept. See [PipeWire](#pipewire)
-- **Audio Output Device** – which device audio plays through: on‑board analogue
-  audio, a Raspberry Pi's HDMI output, or a USB sound card. FPP stores the choice
-  by the sound card's stable ALSA name rather than its index, so it survives cards
-  being probed in a different order (for example a USB device being added or
-  removed).
-- **Default Video Output Device** – where video plays by defaul
-  (Advanced)** enables the full routing capabilities below.
-- **Audio Output Device** – which device audio plays through: on‑board analogue
+- **Audio Output Device** – which device audio plays through: on‑board analog
   audio, a Raspberry Pi's HDMI output, or a USB sound card. FPP stores the choice
   by the sound card's stable ALSA name rather than its index, so it survives cards
   being probed in a different order (for example a USB device being added or
@@ -104,8 +97,8 @@ The **Audio/Video** tab is substantially expanded in FPP 10, which uses a
   system a video in a playlist can be shown on a Pixel Overlay model; on a
   Raspberry Pi it can also go to the HDMI or composite outputs.
 - **Audio Sample Rate** – the rate PipeWire's audio graph runs at. The **Default**
-  uses 44100 unless the selected sound card clocks at something else; 44100, 48000
-  and 96000 can be forced. The bit depth is not set here — FPP probes the card and
+  uses 44100 unless the selected sound card clocks at something else. The list
+  shows only the rates your sound card supports. The bit depth is not set here — FPP probes the card and
   uses the widest format that holds the rate. *(Advanced.)*
 - **Audio Period Size** – how many samples PipeWire hands the sound card at a time
   (the graph quantum), from 1024 up to 8192. Smaller values lower latency; larger
@@ -115,26 +108,15 @@ The **Audio/Video** tab is substantially expanded in FPP 10, which uses a
 > PipeWire Audio Groups settings instead — see [PipeWire Audio & Video
 > Pipeline](#pipewire)
 
-- **Force Audio Card ID** – override the card ID that FPP normally reads from the
-  sound card's `id` file. Occasionally that ID is wrong; setting it by hand can
-  clear the error *"Could not open audio device — ALSA: Couldn't open audio
-  device: Invalid argument"*. *(Experimental.)*
 - **Hardware Decoding** – use the hardware video decoder. Turning it off greatly
   increases CPU use but can give finer control over the video output.
   *(Advanced.)*
-- **Force HDMI Display** – force a Raspberry Pi to treat HDMI as the default
-  display. Sometimes needed when the display is not detected properly, or is not
-  powered on when the Pi boots. While this is on, the Pi's composite output cannot
-  be used.
-- **Force HDMI Resolution** (and **Force Port 2 HDMI Resolution** on a Pi with two
-  HDMI ports) – pin the output to a given resolution instead of whatever the
-  monitor reports at boot.
-- **General Audio** – master audio behaviour, including **Global Audio/Sequence
+- **General Audio** – master audio behavior, including **Global Audio/Sequence
   Offset** (a fine sync trim in ms) and **Disable Volume Slider**. **Configure
   Sound Card Aliases** gives friendly names to audio devices.
 - **Keep Audio Output Open** – keep FPP's audio output running all the time,
   instead of starting it when media is about to play and stopping it a few seconds
-  afterwards. Media that starts with no warning — a sound effect triggered by a
+  afterward. Media that starts with no warning — a sound effect triggered by a
   GPIO input, a command or the API — then plays without the start‑up delay, which
   can be most of a second on a BeagleBone. Scheduled playlists and back‑to‑back
   media already avoid that delay, so most shows do not need it; it costs a little
@@ -170,7 +152,49 @@ The **Audio/Video** tab is substantially expanded in FPP 10, which uses a
   video‑to‑pixel mapping and serving a video output (with its audio) as an RTSP
   stream.
 
-> **Note:** Each of these buttons opens a dedicated configuration page with
+- **AES67 Sets the Audio Clock Rate** – runs the audio graph at AES67's 48 kHz even
+  when a sound card shares an output group with an AES67 send. The network stream
+  then needs no conversion, and the sound card converts instead. It helps most on a
+  cape whose sound card is fixed at 88.2 kHz. Leave it off for the best local
+  sound. Takes effect the next time you apply the Output Audio Groups.
+  *(Advanced.)*
+
+The PipeWire sections above appear only when **Media Backend** is set to
+**PipeWire (Advanced)**.
+
+![Settings — Audio/Video tab with the Advanced (Full PipeWire) media backend.](images/settings-av-pipewire.png)
+
+**HDMI Display** sub‑settings (Raspberry Pi and BeagleBone Black, with either media
+backend). All of them need a reboot:
+
+- **Force HDMI Display** – force a Raspberry Pi to treat HDMI as the default
+  display. Sometimes needed when the display is not detected properly, or is not
+  powered on when the Pi boots. While this is on, the Pi's composite output cannot
+  be used.
+- **Enable HDMI Display** *(BeagleBone Black)* – turns on the board's HDMI port.
+  Many GPIO pins are disabled while it is on, which stops most capes from working.
+  *(Advanced.)*
+- **Force HDMI Resolution** (and **Force Port 2 HDMI Resolution** on a Pi 4 or 5) –
+  pin the output to a given resolution instead of whatever the monitor reports at
+  boot. The list shows the modes your board can drive.
+- **Force HDMI Mode Timing** (and **Force Port 2 HDMI Mode Timing**) – how the
+  signal is timed when you force a resolution the display does not list itself, as
+  is common with LED wall senders above 60 Hz. *(Advanced.)*
+    - **Auto** – the default.
+    - **Standard VESA (CVT)** – try this first if a forced resolution gives no
+      picture.
+    - **CVT Reduced Blanking** – for a high refresh rate at a large resolution. Some
+      displays refuse it.
+
+> **Tip:** For an LED wall sender, choose a refresh rate that is a whole multiple of
+> your sequence's frame rate, such as 80 Hz for a 40 fps sequence. Scrolling text
+> and other movement then looks smoothest.
+
+> **Note:** Some projectors and displays report a screen shape that does not match
+> the mode they are running, and video may not play on them. FPP shows a banner
+> naming the **Force HDMI Resolution** value that fixes it.
+
+> **Note:** Each of the PipeWire buttons opens a dedicated configuration page with
 > substantial functionality of its own. The whole pipeline — sound card aliases,
 > audio output groups (delay/EQ per card), input mixing, the routing matrix, the
 > live pipeline graph, AES67, Opus RTP and VBAN audio streaming, video input/output
@@ -223,7 +247,7 @@ Clock (RTC) or internet the time resets on reboot.
 
 ## UI {#ui}
 
-Changes the appearance and behaviour of the web interface.
+Changes the appearance and behavior of the web interface.
 
 ![Settings — UI tab.](images/settings-ui.png)
 
@@ -274,9 +298,9 @@ Changes the appearance and behaviour of the web interface.
 
 **UI Colors:**
 
-- **Header Background Color** – colour the header to tell devices apart at a
+- **Header Background Color** – color the header to tell devices apart at a
   glance.
-- **Color Pairs** – the colours used in tables such as the Schedule Preview,
+- **Color Pairs** – the colors used in tables such as the Schedule Preview,
   making scheduling problems easier to spot.
 
 ### Keyboard Shortcuts {#keyboard-shortcuts}
@@ -290,7 +314,7 @@ FPP has a few **system shortcuts** that work on every page:
 | **F8** | Open or close the [Diagnostic Report](#diagnostic-report) wizard — unless you assign a custom shortcut to F8. |
 | **Esc** | Close the Help or Diagnostic Report window. Cannot be changed. |
 
-![The Configure Key Bindings dialog.](images/keybindings-modal.png)
+![The Configure Key Bindings dialog.](images/settings-ui-keyBindingsModal.png)
 
 *(Advanced.)* **Configure Key Bindings** opens a dialog listing those system
 shortcuts and your own **custom shortcuts**, which also work on every page. For
@@ -406,7 +430,7 @@ records *that* you made the choice (a withdrawal is recorded just like a consent
 
 Global input/output settings *(Advanced UI Level or higher)*.
 
-![Settings — Input/Output tab.](images/settings-output.png)
+![Settings — Input/Output tab.](images/settings-inputOutput.png)
 
 **Input Control:**
 
@@ -422,7 +446,7 @@ Global input/output settings *(Advanced UI Level or higher)*.
 
 - **Bridge Input Source Priority** – when several senders transmit to the same
   input universe, lock onto one source and suppress the others. For **E1.31** the
-  priority byte in the packet header is honoured, so a higher‑priority source
+  priority byte in the packet header is honored, so a higher‑priority source
   always wins; for **ArtNet**, which has no priority field, the first source seen
   wins. In both cases, if the active source stops sending for longer than the
   input timeout, the next packet from any source takes over. **DDP** is
@@ -557,6 +581,11 @@ change the location FPP offers to copy all existing files across.
   open on it, FPP lists the processes holding them so you can see what is in the
   way.
 
+> **Warning:** This list can also include the SD card FPP is running from — for
+> example `mmcblk0p1` mounted at `/boot/firmware` and `mmcblk0p2` mounted at `/`,
+> followed by a very long list of open files. Do **not** use **Force Unmount** on
+> those. Use it only on a USB device you plugged in.
+
 ## System {#settingsSystem}
 
 System‑wide settings; the page varies with the SBC and its hardware (there are
@@ -579,7 +608,7 @@ separate Raspberry Pi and BeagleBone variants).
   Select your OLED model here — 128×32 and 128×64 SSD1306/SH1106 displays, and
   128×128 **SH1107** displays, each in normal and flipped orientations.
 - **FPPD Boot Delay** – delay FPP's startup, useful if you power everything on
-  together and want routers/switches to initialise first. The **Auto** setting
+  together and want routers/switches to initialize first. The **Auto** setting
   waits for a valid time source before booting (falling back to internal time
   after 10 minutes).
 - **Prevent HDMI CEC at Boot** – stop the Raspberry Pi firmware sending the HDMI
@@ -622,7 +651,7 @@ separate Raspberry Pi and BeagleBone variants).
 **Reset FPP Config** opens a dialog where you choose exactly what to clear, rather
 than resetting everything blindly.
 
-![Choosing what to reset.](images/reset-config-modal.png)
+![Choosing what to reset.](images/settings-system-resetConfigModal.png)
 
 Three shortcut buttons set the tick boxes for you: **Everything** (everything
 below *except* network), **Common** (sequences, media and playlists), and

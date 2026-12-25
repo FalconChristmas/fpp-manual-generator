@@ -1,8 +1,12 @@
 # FPP v10 manual — screenshot capture list.
 # Columns (tab-separated): outfile.png <TAB> path_or_url <TAB> settle_ms
-#   [ <TAB> js_to_run_after_load [ <TAB> fixed_clip_height_px ] ]
+#   [ <TAB> js_to_run_after_load [ <TAB> fixed_clip_height_px [ <TAB> crop_css_selector ] ] ]
 # Lines starting with # are ignored. Settings tabs use a #hash so the page's
 # onload JS selects the right tab (the driver forces a fresh load each shot).
+#
+# Output names follow page[-part][-detail].png - see "Image names" in CLAUDE.md.
+# Set the FPP being captured to the Advanced UI level first, so one shot per page
+# shows the Advanced settings too (they carry their own icon).
 #
 # Requires a running FPP reachable at the base URL (default http://localhost).
 # Screens that need cape hardware or an xLights-uploaded show are noted below.
@@ -15,7 +19,14 @@
 # accordingly; edit them to match your device.
 
 # ---- Initial Setup ----
-initial-setup.png	initialSetup.php	4500
+# One shot per wizard step. Changing step saves nothing (only Finish Setup does), so
+# this is safe on a configured player. The wizard pre-fills real data, so each shot
+# first blanks the installed SSH keys, passwords and e-mail address, or shows example
+# coordinates, in the browser only. Keep that if you edit these lines.
+initialSetup-location.png	initialSetup.php	4500	$('#TimeZone').val('America/New_York');$('#Latitude').val('40.7128');$('#Longitude').val('-74.0060')		.pageContent
+initialSetup-device.png	initialSetup.php	4500	$('#setupSSHKeys,#password,#passwordVerify,#osPassword,#osPasswordVerify,#privacyTable input[type=text],#privacyTable input[type=email]').val('');new Promise(function(r){refreshCapeDefaults(function(){applyPrivacyPresentation();$('#setupSSHKeys,#password,#passwordVerify,#osPassword,#osPasswordVerify,#privacyTable input[type=text],#privacyTable input[type=email]').val('');$('#uiLevel').val('1');showSetupStep(2);r()})})		.pageContent
+initialSetup-privacy.png	initialSetup.php	4500	$('#setupSSHKeys,#password,#passwordVerify,#osPassword,#osPasswordVerify,#privacyTable input[type=text],#privacyTable input[type=email]').val('');new Promise(function(r){refreshCapeDefaults(function(){applyPrivacyPresentation();$('#setupSSHKeys,#password,#passwordVerify,#osPassword,#osPasswordVerify,#privacyTable input[type=text],#privacyTable input[type=email]').val('');showSetupStep(3);r()})})		.pageContent
+initialSetup-security.png	initialSetup.php	4500	$('#setupSSHKeys,#password,#passwordVerify,#osPassword,#osPasswordVerify,#privacyTable input[type=text],#privacyTable input[type=email]').val('');new Promise(function(r){refreshCapeDefaults(function(){applyPrivacyPresentation();$('#setupSSHKeys,#password,#passwordVerify,#osPassword,#osPasswordVerify,#privacyTable input[type=text],#privacyTable input[type=email]').val('');showSetupStep(4);r()})})		.pageContent
 
 # ---- Status / Control ----
 status.png	index.php	4500
@@ -23,124 +34,150 @@ status.png	index.php	4500
 # (10-marker) annotation numbering for the header/nav-bar walkthrough in
 # 008-overview-navigation.md — see annotations/status-nav.yaml.
 status-nav.png	index.php	4500
+# Network icons in the page header, one per state. Example interface data is handed to
+# FPP's own header code in the capture browser only, so no real addresses are shown. The rest of the header
+# is hidden so neighbouring items don't show at the edges of the crop.
+status-header-ethernet.png	index.php	4500	$('<style>').text('body *,body *::before,body *::after{visibility:hidden!important}.ipTooltip,.ipTooltip *,.ipTooltip *::before{visibility:visible!important}html,body{background:#171720!important}').appendTo('head');lastStatusJSON=Object.assign({},lastStatusJSON,{interfaces:[{ifname:'eth0',operstate:'UP',flags:[],addr_info:[{family:'inet',local:'192.168.1.101',prefixlen:24}]}]});headerCache.Interfaces='';RefreshHeaderBar();window.RefreshHeaderBar=function(){}		#header_IPs .ipTooltip
+status-header-ethernetLinkLocal.png	index.php	4500	$('<style>').text('body *,body *::before,body *::after{visibility:hidden!important}.ipTooltip,.ipTooltip *,.ipTooltip *::before{visibility:visible!important}html,body{background:#171720!important}').appendTo('head');lastStatusJSON=Object.assign({},lastStatusJSON,{interfaces:[{ifname:'eth0',operstate:'UP',flags:['DYNAMIC'],addr_info:[{family:'inet',local:'169.254.10.20',prefixlen:16}]}]});headerCache.Interfaces='';RefreshHeaderBar();window.RefreshHeaderBar=function(){}		#header_IPs .ipTooltip
+status-header-ethernetDown.png	index.php	4500	$('<style>').text('body *,body *::before,body *::after{visibility:hidden!important}.ipTooltip,.ipTooltip *,.ipTooltip *::before{visibility:visible!important}html,body{background:#171720!important}').appendTo('head');lastStatusJSON=Object.assign({},lastStatusJSON,{interfaces:[{ifname:'eth0',operstate:'DOWN',flags:['STATIC'],addr_info:[{family:'inet',local:'192.168.1.101',prefixlen:24}]}]});headerCache.Interfaces='';RefreshHeaderBar();window.RefreshHeaderBar=function(){}		#header_IPs .ipTooltip
+status-header-wifi.png	index.php	4500	$('<style>').text('body *,body *::before,body *::after{visibility:hidden!important}.ipTooltip,.ipTooltip *,.ipTooltip *::before{visibility:visible!important}html,body{background:#171720!important}').appendTo('head');lastStatusJSON=Object.assign({},lastStatusJSON,{interfaces:[{ifname:'wlan0',operstate:'UP',flags:[],addr_info:[{family:'inet',local:'192.168.1.102',prefixlen:24}],wifi:{level:-57,unit:'dBm',desc:'good'}}]});headerCache.Interfaces='';RefreshHeaderBar();window.RefreshHeaderBar=function(){}		#header_IPs .ipTooltip
+status-header-accessPoint.png	index.php	4500	$('<style>').text('body *,body *::before,body *::after{visibility:hidden!important}.ipTooltip,.ipTooltip *,.ipTooltip *::before{visibility:visible!important}html,body{background:#171720!important}').appendTo('head');lastStatusJSON=Object.assign({},lastStatusJSON,{interfaces:[{ifname:'wlan0',operstate:'UP',flags:[],addr_info:[{family:'inet',local:'192.168.8.1',prefixlen:24}]}]});headerCache.Interfaces='';RefreshHeaderBar();window.RefreshHeaderBar=function(){}		#header_IPs .ipTooltip
+# Update indicators. The update state is handed to FPP's own code in the capture browser
+# only, so no update has to be pending; the versions shown are examples.
+status-header-updateIcon.png	index.php	4500	$('.versionHead').text('v9.5.1').parent().attr('id','shotVersion').css({display:'inline-flex',width:'auto'});Object.assign(FPP_UPDATE_STATE,{branchUpgradeAvailable:false,commitUpdateAvailable:true,checked:true});publishFppUpdateState()		#shotVersion
+global-upgradeBanner.png	index.php	4500	Object.assign(FPP_UPDATE_STATE,{branchUpgradeAvailable:true,isMajorVersionUpgrade:false,branchUpgradeTarget:'v10.6',branchUpgradeVersion:'10.6',checked:true});publishFppUpdateState();$('#upgradeFlag').css('width','640px')		#upgradeFlag
 # networkconfig.php has three primary tabs (Interface Settings, Global Network
 # Settings, Tethering); Interface Settings has one secondary tab per detected
 # interface (eth0, wlan0, ...). Unlike settings.php this page does not read
 # location.hash to pick a tab on load, so non-default tabs are captured by
-# clicking the tab link via js_after_load. Naming convention:
-#   network-<primary tab>[-<secondary tab>].png
-network-interface-settings-eth0.png	networkconfig.php	4500
+# clicking the tab link via js_after_load.
+network-interface-eth0.png	networkconfig.php	4500
 # wlan0 sub-tab under Interface Settings (default tab is eth0). Clicking the
 # link (rather than driving bootstrap.Tab directly) also fires its onclick
 # handler, which AJAX-loads the wlan0 config -- give it a moment to arrive.
-network-interface-settings-wlan0.png	networkconfig.php	4500	document.getElementById('wlan0-tab').click()
-network-global-network-settings.png	networkconfig.php	4500	document.getElementById('tab-global-network-tab').click()
+# The real Wi-Fi name is replaced with "YourNetwork" and neighbouring networks are
+# dropped from the scan, in the capture browser only. Keep that if you edit this line.
+network-interface-wlan0.png	networkconfig.php	4500	$.get('api/network/interface/wlan0').then(function(c){var own=[c.SSID,c.BACKUPSSID].filter(Boolean);$.ajaxPrefilter(function(o){if(o.url.indexOf('api/network')<0)return;o.dataFilter=function(t){try{return JSON.stringify(JSON.parse(t,function(k,v){if(typeof v==='string')own.forEach(function(n){v=v.split(n).join('YourNetwork')});if(k==='networks'&&Array.isArray(v))v=v.filter(function(n){return n.SSID==='YourNetwork'});return v}))}catch(e){return t}}});document.getElementById('wlan0-tab').click()})
+network-global.png	networkconfig.php	4500	document.getElementById('tab-global-network-tab').click()
 network-tethering.png	networkconfig.php	4500	document.getElementById('tab-tethering-tab').click()
-multisync.png	multisync.php	4500
+multiSync.png	multisync.php	4500
 backup.png	backup.php	4500
 proxies.png	proxies.php	4000
-command-presets.png	commandPresets.php	4000
+commandPresets.png	commandPresets.php	4000
 # The FPP Command Editor, opened directly with a command pre-selected so its
 # argument fields are visible.
-command-editor-modal.png	commandPresets.php	6000	ShowCommandEditor('demo',{command:'Start Playlist'},function(){})	1150
+global-commandEditorModal.png	commandPresets.php	6000	ShowCommandEditor('demo',{command:'Start Playlist'},function(){})	1150
 # The bottom bar's Run FPP Command popup (opens with an empty command list).
-run-command-popup.png	index.php	9000	ShowRunCommandPopup()	1050
+global-runCommandModal.png	index.php	9000	ShowRunCommandPopup()	1050
 effects.png	effects.php	4000
 # The Start Effect dialog - clicks the first Start button in the effects library.
-start-effect-modal.png	effects.php	5500	$('#tblEffectLibraryBody .buttons').first().click()	900
+effects-startModal.png	effects.php	5500	$('#tblEffectLibraryBody .buttons').first().click()	900
 testing.png	testing.php	4500
 
 # ---- FPP Settings (one shot per tab, via hash) ----
 settings-playback.png	settings.php#settings-playback	4500
-settings-av.png	settings.php#settings-av	4500
+# Audio/Video tab, once per Media Backend. Each shot sets the dropdown in the browser
+# and calls the page's own show/hide function; nothing is saved, so the device keeps
+# its real backend. Don't trigger the dropdown's change event - that saves it.
+settings-av.png	settings.php#settings-av	4500	$('#MediaBackend').val('pipewire-simple');UpdateMediaBackendChildren(0)
+settings-av-pipewire.png	settings.php#settings-av	4500	$('#MediaBackend').val('pipewire');UpdateMediaBackendChildren(0)
 settings-localization.png	settings.php#settings-localization	4000
 settings-ui.png	settings.php#settings-ui	4000
 settings-email.png	settings.php#settings-email	4000
 settings-mqtt.png	settings.php#settings-mqtt	4000
 settings-privacy.png	settings.php#settings-privacy	4000
-settings-output.png	settings.php#settings-output	4000
+settings-inputOutput.png	settings.php#settings-output	4000
 settings-logging.png	settings.php#settings-logs	4000
 settings-services.png	settings.php#settings-services	4000
-settings-storage.png	settings.php#settings-storage	4000
+# Clipped above "Mounted USB Device Actions": since FPP 10.1 that section also
+# lists the SD card FPP runs from, with every open file on it (>20000px tall).
+settings-storage.png	settings.php#settings-storage	5000		735
 settings-system.png	settings.php#settings-system	4500
 # The Reset FPP Config dialog (Settings -> System -> Reset FPP Config).
-reset-config-modal.png	settings.php#settings-system	5500	ShowResetConfigPopup()	1150
-keybindings-modal.png	settings.php#settings-ui	5500	OpenKeyBindingsDialog()	1100
-diagnostic-report-modal.png	troubleshooting.php	5500	DisplayErrorReportDialog()	1100
+settings-system-resetConfigModal.png	settings.php#settings-system	5500	ShowResetConfigPopup()	1150
+settings-ui-keyBindingsModal.png	settings.php#settings-ui	5500	OpenKeyBindingsDialog()	1100
+global-diagnosticReportModal.png	troubleshooting.php	5500	DisplayErrorReportDialog()	1100
 settings-developer.png	settings.php#settings-developer	4000
 
 # ---- PipeWire audio/video pipeline (Settings -> Audio/Video buttons) ----
-pw-routing-matrix.png	pipewire-routing-matrix.php	6000
-pw-graph.png	pipewire-graph.php	6000
-pw-input-mixing.png	pipewire-input-mixing.php	5500
-pw-audio.png	pipewire-audio.php	6000
-pw-video.png	pipewire-video.php	5500
-pw-video-inputs.png	pipewire-video-inputs.php	5500
-aes67-config.png	aes67-config.php	5000
-opus-rtp-config.png	opus-rtp-config.php	5000
-vban-config.png	vban-config.php	5000
-rtsp-outputs.png	pipewire-rtsp-outputs.php	5000
-sound-card-aliases.png	audio-card-aliases.php	5000
+pipewireRoutingMatrix.png	pipewire-routing-matrix.php	6000
+pipewireGraph.png	pipewire-graph.php	6000
+pipewireInputMixing.png	pipewire-input-mixing.php	5500
+pipewireAudio.png	pipewire-audio.php	6000
+pipewireVideo.png	pipewire-video.php	5500
+pipewireVideoInputs.png	pipewire-video-inputs.php	5500
+aes67.png	aes67-config.php	5000
+opusRtp.png	opus-rtp-config.php	5000
+vban.png	vban-config.php	5000
+pipewireRtspOutputs.png	pipewire-rtsp-outputs.php	5000
+soundCardAliases.png	audio-card-aliases.php	5000
 
 # ---- Content Setup ----
-filemanager.png	filemanager.php	4500
+fileManager.png	filemanager.php	4500
 # The Images tab. filemanager.php does not read location.hash on load, so the
 # tab is selected by clicking its link via js_after_load (as with networkconfig.php).
-filemanager-images.png	filemanager.php	4500	document.getElementById('tab-images-tab').click()
+# The Audio tab, showing Listen and Normalize.
+fileManager-audio.png	filemanager.php	4500	document.getElementById('tab-audio-tab').click()
+fileManager-images.png	filemanager.php	4500	document.getElementById('tab-images-tab').click()
 playlists.png	playlists.php	4500
 # The playlist entry dialog. ?playlist= must name a playlist that exists on this
 # device - change it to one of yours.
-playlist-entry-modal.png	playlists.php?playlist=test	7000	$('.playlistEntriesAddNewBtn').first().click()	1300
+playlists-entryModal.png	playlists.php?playlist=test	7000	$('.playlistEntriesAddNewBtn').first().click()	1300
 scheduler.png	scheduler.php	4500
 # The Edit User-Defined Holidays dialog.
-holiday-editor.png	scheduler.php	5500	$('#holidayEditorModal').modal('show')	1000
+scheduler-holidaysModal.png	scheduler.php	5500	$('#holidayEditorModal').modal('show')	1000
 # Calendar view of the schedule (new in FPP 10). scheduleCalendar.php is only a
 # fragment loaded into a modal, so shoot it via the Scheduler page's Calendar
 # View button; FullCalendar is lazy-loaded on first use, hence the long settle.
-schedule-calendar.png	scheduler.php	9000	ScheduleCalendar()	1200
+scheduler-calendarModal.png	scheduler.php	9000	ScheduleCalendar()	1200
 # The script list is fetched from the online repository, so it needs a longer
 # settle (and working DNS) before the page has anything to show.
-scriptbrowser.png	scriptbrowser.php	12000
+scriptBrowser.png	scriptbrowser.php	12000
 plugins.png	plugins.php	5000
 packages.png	packages.php	4500
 # New in FPP 10 (Advanced UI level): scripted variables and recurring tasks.
 variables.png	variables.php	4500
-recurring-tasks.png	recurringtasks.php	4500
+recurringTasks.png	recurringtasks.php	4500
 
 # ---- Input / Output Setup ----
-channel-inputs.png	channelinputs.php	4500
-channel-outputs.png	channeloutputs.php	5000
-output-processors.png	outputprocessors.php	4500
-gpio-inputs.png	gpio.php	4500
+channelInputs.png	channelinputs.php	4500
+# Fills in one example DDP row so the per-row controls (Ping / Open) are visible.
+# Nothing is saved: the row only exists in the browser until Save is clicked.
+channelOutputs.png	channeloutputs.php	5000	$('#txtUniverseCount').val(1);SetUniverseCount(0);$('#E131Enabled').prop('checked',true);$('.universeType').val(4).trigger('change');$('.txtDesc').val('Mega Tree');$('.txtIP').val('192.168.1.50').trigger('change');$('#outputOffWarning').hide()
+outputProcessors.png	outputprocessors.php	4500
+gpioInputs.png	gpio.php	4500
 # The Configure GPIO Trigger dialog. Needs at least one trigger already defined
 # (openEditModal(0) edits the first); use openAddModal() on a device with none.
-gpio-edit-modal.png	gpio.php	5500	openEditModal(0)	1250
+gpioInputs-editModal.png	gpio.php	5500	openEditModal(0)	1250
 # Overlay models page clipped to the top (full page can be >12000px tall):
-pixel-overlay-models.png	pixeloverlaymodels.php	5000		1500
+pixelOverlayModels.png	pixeloverlaymodels.php	5000		1500
 # Overlay preview modals below use model/submodel names present on this device;
 # edit them if your reference device's models differ.
-pov-model-preview.png	pixeloverlaymodels.php	5500	showModelPreview('PixelMatrix')	950
+pixelOverlayModels-previewModal.png	pixeloverlaymodels.php	5500	showModelPreview('PixelMatrix')	950
 # No model on this device has a submodel defined yet, so there's nothing for
 # showSubModelPreview() to show. Re-enable once one exists:
-# pov-submodel-preview.png	pixeloverlaymodels.php	5500	showSubModelPreview('<model>','<submodel>')	950
+# pixelOverlayModels-submodelPreviewModal.png	pixeloverlaymodels.php	5500	showSubModelPreview('<model>','<submodel>')	950
 # 3D Virtual Display needs the "HTTP Virtual Display 3D" output enabled (Channel
 # Outputs -> Virtuals) and an xLights "Models" upload (virtualdisplaymap). Enable
 # on a device that has both; the WebGL scene needs extra settle time to render.
-virtual-display-3d.png	virtualdisplaywrapper3d.php	8000
+virtualDisplay3d.png	virtualdisplaywrapper3d.php	8000
 
 # ---- Help ----
 about.png	about.php	5000
 help.png	help.php	4000
 # API explorer (Help -> REST API). Rendered by Scalar inside an iframe, so it
 # needs a long settle for the spec to load and the reference to draw.
-api-explorer.png	api/	9000
+apiExplorer.png	api/	9000
 credits.png	credits.php	4000
-system-health.png	system-stats.php	5000
-troubleshooting.png	troubleshooting.php	4500
+# The checks run one after another; shoot too early and some still say Checking.
+systemHealth.png	system-stats.php	14000
+# Clipped to the tabs and command links: the output below them contains MAC
+# addresses, neighbouring Wi-Fi networks and other details of the local network.
+troubleshooting.png	troubleshooting.php	6000		500
 
 # ---- Cape-hardware screens (capture on a cape-enabled device) ----
 # Cape Info renders on any device with a cape/hat fitted.
-cape-info.png	cape-info.php	5000
+capeInfo.png	cape-info.php	5000
 # Port Status (renamed from Current Monitor in FPP 10) only appears on capes
 # whose cape-info advertises "currentMonitoring".
 # port-status.png	currentmonitor.php	5000

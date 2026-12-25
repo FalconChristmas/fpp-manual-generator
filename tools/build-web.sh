@@ -21,6 +21,9 @@ if ! command -v mkdocs >/dev/null 2>&1; then
     exit 1
 fi
 
+# Stop on badly named images or wrong-case references; missing ones only warn.
+python3 "$HERE/check-images.py" "$MANUAL_DIR"
+
 # --- Stage the chapters ----------------------------------------------------
 # Rebuild web/docs/ from scratch so removed chapters/images don't linger.
 rm -rf "$DOCS_DIR"

@@ -21,7 +21,7 @@ or by a plugin, with its status (**Installed** or **Missing**), who requires it
 - **Reinstall** – put back a package that is reported installed but broken, or
   is missing.
 - **Uninstall** – remove a package you installed, together with the dependencies
-  its install pulled in. Packages owned by a plugin are greyed out (hover for the
+  its install pulled in. Packages owned by a plugin are grayed out (hover for the
   reason) — uninstall the plugin instead. FPP refuses a removal that would take
   other packages with it.
 - **Install All Missing** – shown when one or more listed packages are missing

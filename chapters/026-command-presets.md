@@ -6,7 +6,7 @@ used directly in playlists and on GPIO inputs, you no longer *need* to create a
 preset first — but if you will use the same command in more than one place, a
 preset makes it easier to reuse. Open **Status/Control → Command Presets**.
 
-![The Command Presets page.](images/command-presets.png)
+![The Command Presets page.](images/commandPresets.png)
 
 ## How presets are triggered
 
@@ -54,7 +54,7 @@ triggers, GPIO and MQTT commands, testing, pixel‑overlay commands, and the
 > field in the FPP Command Editor to find out what it expects — including the
 > newer *ifNotRunning* and MultiSync arguments.
 
-## Available FPP Commands (selection)
+## Available FPP Commands (selection) {#fpp-commands}
 
 The command list is extensive; commonly used commands include:
 
@@ -74,13 +74,13 @@ The command list is extensive; commonly used commands include:
 - **Insert Playlist After Current** – queue a playlist to run after the current one
   finishes (with optional start/stop items), then resume.
 - **Insert Playlist Immediate** – start a playlist immediately, stopping the
-  current one, then resume it afterwards.
+  current one, then resume it afterward.
 - **Insert Random Item From Playlist** – insert a random item (immediately or after
   the current song).
 - **Next / Prev / Restart Playlist Item** – navigate within a playing playlist.
 - **Outputs On / Off** – turn outputs on/off (on capable devices).
 - **Overlay Model Clear / Fill / State** – clear an overlay model, fill it with a
-  colour, or set its state (Enabled, Disabled, Transparent, Transparent RGB).
+  color, or set its state (Enabled, Disabled, Transparent, Transparent RGB).
 - **Overlay Model Effect** – apply an effect to an overlay model: **Bars**,
   **Blink**, **Color Fade**, **Text**, **Images** (draw or scroll an image across
   the model — new in FPP 10), **WLED Effects** (some sound‑reactive, marked with a
@@ -89,8 +89,8 @@ The command list is extensive; commonly used commands include:
   brightness adjustment, and can be laid out radially or angularly (see [Polar
   Buffers](#polar-buffers)). The **Text** effect has optional **Color Effects**:
   a **Color Mode** (Single, Gradient, Per Letter / Word / Line, Random Letter /
-  Word, Sparkle or Chase), a **Palette** (Custom colours, Rainbow or a ready‑made
-  set) and a **Color Speed** for moving colours (Sparkle and Chase need it above
+  Word, Sparkle or Chase), a **Palette** (Custom colors, Rainbow or a ready‑made
+  set) and a **Color Speed** for moving colors (Sparkle and Chase need it above
   0).
 - **Pause / Resume Playlist** – pause or resume the current playlist.
 - **Play Media** – play a media file (optionally onto an overlay model). It can
@@ -136,7 +136,7 @@ FPP has some built-in commands that are triggered by system events. These comman
 Wherever FPP lets you choose a command — a preset, a playlist entry, a GPIO
 trigger, a scheduler entry — it opens the same **FPP Command Editor** dialog.
 
-![The FPP Command Editor, with the *Start Playlist* command selected.](images/command-editor-modal.png)
+![The FPP Command Editor, with the *Start Playlist* command selected.](images/global-commandEditorModal.png)
 
 Pick the **Command** at the top and the dialog rebuilds itself to show just that
 command's arguments — in the example above, *Start Playlist* offers **Playlist
@@ -153,7 +153,7 @@ Hover the **?** beside any argument for help on what it expects.
 > **Tip:** The bottom bar's **Run FPP Command** button opens a cut‑down version of
 > this dialog on any page, for firing a command by hand.
 
-![The Run FPP Command popup.](images/run-command-popup.png)
+![The Run FPP Command popup.](images/global-runCommandModal.png)
 
 > Choose a **Command** and the same argument fields appear beneath it. **Run Now**
 > runs it and leaves the popup open, **Run and Close** runs it and closes.

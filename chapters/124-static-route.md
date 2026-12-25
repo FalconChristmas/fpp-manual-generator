@@ -28,7 +28,7 @@ router manufacturers and interfaces, the exact steps vary; look for an
 advanced section called *Routing*, *Advanced Routing* or *Static Routing*. The
 fields will be similar to this:
 
-![A router's Static Routing configuration page.](images/static-route-router.png)
+![A router's Static Routing configuration page.](images/router-staticRoute.png)
 
 - **Network Destination** – the *subnet* of your controller — in this example
   `192.168.101.0` (note the last number is `0`, **not** the controller's own

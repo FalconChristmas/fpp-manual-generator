@@ -1,34 +1,34 @@
 # Pixel Port Licensing {#pixel-port-licensing}
 
-Two pixel‑output protocols need a licence to use their advanced features:
-**DPIPixels** and **BBBStrings48**. No other use of FPP requires a licence. The
+Two pixel‑output protocols need a license to use their advanced features:
+**DPIPixels** and **BBBStrings48**. No other use of FPP requires a license. The
 advanced features are **more than 50 pixels per port** and support for **remote
 receivers**.
 
 > **Note:** If you are not using these protocols, or do not need their advanced
-> functionality, you do **not** need a licence. There is a licensing FAQ at
+> functionality, you do **not** need a license. There is a licensing FAQ at
 > `https://shop.falconplayer.com/faqs/`.
 
-## Do I need a licence?
+## Do I need a license?
 
 ### Raspberry Pi based controllers
 
 - Using a Pi hat for **up to 3 ports** (or pixels straight on the GPIO pins) with
-  the **PiHat** protocol — **no licence**. (This uses the Pi's PWM, so on‑board
+  the **PiHat** protocol — **no license**. (This uses the Pi's PWM, so on‑board
   audio is unavailable; use a USB audio adapter such as the SoundBlaster Play 3 —
   a very common setup.)
 - Using a hat that drives **more than 3 ports**, or wanting on‑board audio with a
-  2‑port hat — **licence required**, *unless* you use **50 pixels or fewer per
+  2‑port hat — **license required**, *unless* you use **50 pixels or fewer per
   port**.
 
 ### BeagleBone based controllers
 
-- **50 pixels or fewer per port** — no licence (but Differential Remotes cannot be
+- **50 pixels or fewer per port** — no license (but Differential Remotes cannot be
   used without one).
-- **More than 50 pixels on any port**, or using remote receivers — **licence
+- **More than 50 pixels on any port**, or using remote receivers — **license
   required**.
 
-## Getting a licence
+## Getting a license
 
 The vendor you bought your controller from may have supplied a **voucher** — if so,
 see *Redeeming a Voucher* below. Otherwise decide how many ports you need, go to
@@ -37,18 +37,18 @@ it to your cart (the *How To Guides* at the top of the shop are helpful; click a
 key for more detail).
 
 > **Note:** For a **DIY board**, choose the appropriate key and enter the relevant
-> **coupon code** at checkout to get the licence for free.
+> **coupon code** at checkout to get the license for free.
 
-### Purchasing a licence
+### Purchasing a license
 
-Add the licence to your cart and pay with PayPal/Venmo, or **Proceed to
+Add the license to your cart and pay with PayPal/Venmo, or **Proceed to
 checkout** for other methods. On completion you receive an **Order Number** and
 **License Key** on the confirmation page and by email. You can then sign your
 EEPROM as below.
 
-## Applying a licence key
+## Applying a license key
 
-There are two ways to apply a licence:
+There are two ways to apply a license:
 
 - **On‑Line Signing** – easiest; use it if your FPP has internet access.
 - **Off‑Line Signing** – a few more steps, for when the FPP network has no
@@ -94,13 +94,13 @@ A vendor may supply a voucher when you buy a controller (this does **not** apply
 Falcon or KulpLights controllers, which are pre‑signed). There are two ways to
 redeem it:
 
-- **FPP Redemption** *(easiest, needs internet on the FPP)* – get the licence and
+- **FPP Redemption** *(easiest, needs internet on the FPP)* – get the license and
   sign the EEPROM directly from the FPP interface: go to **Help → Cape Info**, open
   the **Voucher Redemption** tab, fill in the details, and click **Redeem
   Voucher**.
 - **shop.falcon Redemption** – log in at `https://shop.falconplayer.com/`, redeem
   the voucher there to get your key, then apply the key on your FPP device as in
-  *Applying a Licence Key*.
+  *Applying a License Key*.
 
 > **Screenshots pending — cape hardware required.** The signing screens appear on
 > the Cape Info and Pixel Strings pages, which need a cape/Virtual EEPROM present;
