@@ -187,6 +187,9 @@ backend). All of them need a reboot:
 - **Enable HDMI Display** *(BeagleBone Black)* – turns on the board's HDMI port.
   Many GPIO pins are disabled while it is on, which stops most capes from working,
   so only turn it on if you are not using a cape. *(Advanced.)*
+
+  ![The HDMI Display section on a BeagleBone Black.](images/settings-av-beagleBoneHdmi.png)
+
 - **Force HDMI Resolution** (and **Force Port 2 HDMI Resolution** on a Pi 4 or 5) –
   pin the output to a given resolution instead of whatever the monitor reports at
   boot. The list shows the modes your board can drive.
@@ -550,19 +553,24 @@ supported):
 Configures where sequences and media are stored, and manages the device's storage
 media *(Advanced UI Level or higher)*.
 
-![Settings — Storage tab.](images/settings-storage.png)
+![Settings — Storage tab on a Raspberry Pi.](images/settings-storage.png)
 
 **Flash FPP to Another Device:**
 
 FPP 10 replaced the old platform-specific eMMC/USB flashing pages with one flow
 that works on Raspberry Pi, BeagleBone and BeagleBone 64 alike. Each detected
-target device is listed with its own buttons:
+target device is listed with its own buttons. FPP never lists the device it is
+running from, so to flash a BeagleBone Black's built‑in eMMC, boot it from an SD
+card first.
+
+![Settings — Storage tab on a BeagleBone Black, with its eMMC as a target.](images/settings-storage-beagleBone.png)
 
 - **Create** – write a clean FPP install to the target, leaving your media,
   sequences and settings behind.
 - **Copy** – the same, but bring your media, sequences and settings along.
 - **Create (BTRFS)** – as *Create*, using BTRFS, which compresses the file system
-  but may slow the device slightly.
+  but may slow the device slightly. Only offered for the eMMC on a BeagleBone Black.
+  *(Advanced.)*
 
 Either way the copy is given its **own SSH host keys**, so it can safely run as a
 separate player alongside this one.
@@ -604,7 +612,9 @@ change the location FPP offers to copy all existing files across.
 System‑wide settings; the page varies with the SBC and its hardware (there are
 separate Raspberry Pi and BeagleBone variants).
 
-![Settings — System tab.](images/settings-system.png)
+![Settings — System tab on a Raspberry Pi.](images/settings-system.png)
+
+![Settings — System tab on a BeagleBone Black.](images/settings-system-beagleBone.png)
 
 - **GPIO 14 Fan Control** – PWM fan control on GPIO 14. *(Pi only, Advanced.)*
 - **Fan On Temperature** – the temperature above which that cooling fan switches

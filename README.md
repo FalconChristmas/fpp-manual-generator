@@ -65,6 +65,7 @@ tools/
   filter_shotlist.py  Resolves capture.sh --only tokens (image name or page)
                       to shotlist lines
   shotlist.txt      The list of pages to screenshot
+  shotlist-beaglebone.txt  Extra screenshots that need a BeagleBone Black
   reference.docx    Pandoc reference document (Word styles/template)
   settings-coverage.py  Reports FPP settings the manual doesn't mention yet, by
                     diffing a local FPP checkout's settings.json against
@@ -372,6 +373,8 @@ Some screens require hardware or data that a given device may not have:
   Current Monitor) only render on a device with the relevant cape/hat. Their lines
   are commented at the bottom of `tools/shotlist.txt`; enable them on a
   cape‑enabled device.
+- **BeagleBone screens** are listed in `tools/shotlist-beaglebone.txt`. Capture them
+  with `./capture.sh http://<beaglebone-address> tools/shotlist-beaglebone.txt`.
 - **Pixel Overlay preview modals** reference example model/submodel names; edit
   them to models present on your device, or remove those lines.
 

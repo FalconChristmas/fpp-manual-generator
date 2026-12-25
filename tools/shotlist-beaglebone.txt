@@ -1,0 +1,16 @@
+# FPP v10 manual — screenshots that need a BeagleBone Black.
+# Same columns and rules as shotlist.txt, kept apart because a normal capture run
+# points at a Raspberry Pi, which does not show these settings. Run with:
+#   ./capture.sh http://<beaglebone-address> tools/shotlist-beaglebone.txt
+#
+# Set the BeagleBone to the Developer UI level and boot it from an SD card: FPP only
+# offers to flash the eMMC when it is not running from it. Nothing here saves a setting
+# or presses a flash button. The long settle times are for the slower board.
+
+# Blanks the installed SSH keys in the browser only.
+settings-system-beagleBone.png	settings.php#settings-system	15000	$('#sshKeys').val('')
+# Only the HDMI Display section, the one part of this tab that differs from a Pi. A
+# see-through box laid over it gives the crop its area.
+settings-av-beagleBoneHdmi.png	settings.php#settings-av	15000	(function(){var h=$('#settings-av h2').filter(function(){return $(this).text().trim()=='HDMI Display'})[0].getBoundingClientRect(),r=$('#EnableBBBHDMIRow')[0].getBoundingClientRect();$('<div id="hdmiCrop">').css({position:'absolute',pointerEvents:'none',left:h.left+scrollX,top:h.top+scrollY,width:480,height:r.bottom-h.top}).appendTo('body')})()		#hdmiCrop
+# Clipped above "Mounted USB Device Actions", as in shotlist.txt.
+settings-storage-beagleBone.png	settings.php#settings-storage	17000		812

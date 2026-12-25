@@ -76,6 +76,7 @@ effects-startModal.png	effects.php	5500	$('#tblEffectLibraryBody .buttons').firs
 testing.png	testing.php	4500
 
 # ---- FPP Settings (one shot per tab, via hash) ----
+# The BeagleBone versions of some tabs are in shotlist-beaglebone.txt.
 # Shoot these at the Developer UI level: the Developer tab only exists at that level.
 # Title and search bar only. A see-through box is laid over both to give the crop its
 # area; the page itself is not changed.
