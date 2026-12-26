@@ -114,7 +114,11 @@ For each output row:
 ## Pixel Strings
 
 The Pixel Strings tab (named for the detected cape) configures WS281x pixels wired
-to the hat/cape or GPIO. Common controls:
+to the hat/cape or GPIO.
+
+![Channel Outputs — the Pixel Strings tab for a K8‑B cape.](images/channelOutputs-pixelStrings.png)
+
+Common controls:
 
 - **Enable (Cape Type)** – enable the pixel‑string output (untick to disable
   without losing the configuration).

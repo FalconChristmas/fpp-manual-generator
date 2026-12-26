@@ -71,9 +71,9 @@ reports it; the version in the header refreshes by itself.
 If a cape/hat is installed, **Help → Cape Info** shows information about it and
 lets you upgrade or sign the EEPROM.
 
-![The Cape Info page.](images/capeInfo.png)
+![The Cape Info page for a K8‑B cape.](images/capeInfo.png)
 
-The page has four tabs:
+The tabs depend on the cape and whether it needs signing:
 
 - **About** – **Name**, **Version**, **Serial Number**, **Designer**, **Licensed
   Outputs** (and license status), **Output Driver**, and **Vendor Name/URL/E‑mail**.
@@ -82,7 +82,10 @@ The page has four tabs:
   is also where **Off‑Line Signing** is done, for a device with no internet access
   (see [Pixel Port Licensing → Off‑Line Signing](#off-line-signing)).
 - **Voucher Redemption** – redeem a voucher from your vendor or
-  shop.falconplayer.com to sign your EEPROM.
+  shop.falconplayer.com to sign your EEPROM. This tab is hidden if a voucher has
+  already been redeemed on this device, or if the cape does not need signing.
+- **Offline Signing** – takes the place of **Voucher Redemption** when a cape can be
+  signed but the device has no internet access.
 - **EEPROM Upgrade** – upgrade the cape's firmware/EEPROM from a file, or restore
   it from a previous backup. An option lets you **reset the configuration to
   defaults** as part of the restore. The tab shows the hardware and EEPROM versions

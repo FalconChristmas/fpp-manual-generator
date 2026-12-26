@@ -179,6 +179,7 @@ It will also list Available Networks if your Wi-Fi adapter can scan the networks
   create persistent names. 
   
   Best practice:
+
     1. Power down the device.
     2. Ensure only the primary Wi-fi interface is installed.
     3. Power up the device.
@@ -220,6 +221,14 @@ This tab assigns the device's **host name** and DNS settings.
   module. Choosing External switches the onboard antenna off completely, so only
   select it with an antenna connected to the socket — otherwise Wi‑Fi has almost
   no range. Only shown on modules that support it; requires a reboot.
+- **Reboot If USB WiFi Adapter Fails** – on by default. Some USB Wi‑Fi adapters
+  intermittently lose their USB connection while booting: the adapter is detected
+  and the interface appears, but the radio never connects, leaving FPP running
+  normally yet unreachable over the network. When FPP detects this specific
+  failure it reboots to recover. It will only do so when USB errors are present
+  *and* no other connection has an IP address — so an access point being switched
+  off or out of range will not trigger one — and it gives up after two attempts so
+  it can never boot‑loop. *(Advanced.)*
 
 ## Tethering {#tethering}
 
@@ -232,7 +241,8 @@ computer by USB cable.
 ### Wi‑Fi Tethering
 > **Note:** Due to the number of various USB Wi-Fi adapters, the Wi-Fi Tethering might 
 > not work using some USB Wi-Fi adapters. They have to support AP mode.
-> (this does not apply to the **internal** Wi-Fi adapters on the Raspberry Pis or BeagleBones). 
+> (this does not apply to the **internal** Wi-Fi adapters on the Raspberry Pis or BeagleBones
+>as they work out of the box). 
 
 Wi‑Fi Tethering lets you reach FPP when nothing is connected to the Ethernet or
 Wi‑Fi interfaces — especially useful on a Raspberry Pi whose on‑board Wi‑Fi
